@@ -68,8 +68,8 @@ window.ADOPT_PEOPLE = [
     ],
     "links": [
       {
-        "label": "INAF research profile",
-        "url": "https://openaccess.inaf.it/entities/person/6da0b169-dc60-4f12-a4a7-83495cf2dd9f"
+        "label": "EKARUS first light — Media INAF",
+        "url": "https://www.media.inaf.it/2026/09/17/prima-luce-ekarus/"
       },
       {
         "label": "DAO4MATTO presentation",

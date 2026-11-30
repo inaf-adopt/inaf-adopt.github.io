@@ -17,6 +17,7 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 - Portrait: [MAVIS consortium](https://mavis-ao.org/consortium/); remote image link.
 
 ### Mamoon Asghar
+- ORCiD: [0009-0003-6570-8528](https://orcid.org/0009-0003-6570-8528), supplied 30 November 2026.
 - Display label: Doctoral researcher · University of Padova
 - Focus: Doctoral work in adaptive-optics systems and components; a 2026 research presentation discusses EKARUS.
 - Linked projects: EKARUS
@@ -26,11 +27,11 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 
 ### Alessandro Ballone
 - Display label: Technologist · INAF Padova
-- Focus: Develops control and test-bench approaches for multi-conjugate adaptive optics, including the MATTO laboratory and DAO4MATTO.
-- Linked projects: MATTO, MORFEO
+- Focus: Develops MATTO and DAO4MATTO; contributes to MORFEO optical design and fine-alignment tests using Ansys Zemax; manages the EKARUS software work package (profile update supplied 30 November 2026).
+- Linked projects: MATTO, MORFEO, EKARUS
 - Source: [INAF research profile](https://openaccess.inaf.it/entities/person/6da0b169-dc60-4f12-a4a7-83495cf2dd9f)
 - Source: [DAO4MATTO presentation](https://indico.ict.inaf.it/event/2870/contributions/20135/)
-- Portrait: initials-based fallback; no verified photo attached.
+- Portrait: supplied for the ADOPT website on 30 November 2026; locally stored as `assets/people/alessandro-ballone.webp`.
 
 ### Federico Battaini
 - Display label: Doctoral researcher · INAF-associated

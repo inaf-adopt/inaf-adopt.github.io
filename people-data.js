@@ -51,17 +51,20 @@ window.ADOPT_PEOPLE = [
     ],
     "photo": "",
     "photoCredit": "",
-    "longBio": "Mamoon undertakes doctoral research in astronomical optics and adaptive-optics instrumentation, including work on EKARUS."
+    "longBio": "Mamoon undertakes doctoral research in astronomical optics and adaptive-optics instrumentation, including work on EKARUS.",
+    "orcid": "0009-0003-6570-8528",
+    "orcidSource": "https://orcid.org/0009-0003-6570-8528"
   },
   {
     "id": "alessandro-ballone",
     "name": "Alessandro Ballone",
     "role": "Technologist · INAF Padova",
     "tag": "Adaptive optics",
-    "bio": "Develops the MATTO multi-conjugate adaptive-optics test bench and its DAO4MATTO real-time control system.",
+    "bio": "Develops MATTO and its DAO4MATTO real-time control system, contributes to MORFEO optical design and alignment tests, and manages the EKARUS software work package.",
     "projects": [
       "MATTO",
-      "MORFEO"
+      "MORFEO",
+      "EKARUS"
     ],
     "links": [
       {
@@ -73,11 +76,12 @@ window.ADOPT_PEOPLE = [
         "url": "https://indico.ict.inaf.it/event/2870/contributions/20135/"
       }
     ],
-    "photo": "",
-    "photoCredit": "",
-    "longBio": "Alessandro develops the MATTO multi-conjugate adaptive-optics laboratory at INAF Padova. His work includes the DAO4MATTO real-time control architecture, combining laboratory hardware, wavefront sensing and deformable-mirror control. The facility is designed to test several MCAO configurations and compare new control approaches before they are adopted by astronomical observatories.",
+    "photo": "assets/people/alessandro-ballone.webp",
+    "photoCredit": "Portrait supplied for the ADOPT website (30 November 2026)",
+    "longBio": "Alessandro develops the MATTO multi-conjugate adaptive-optics laboratory at INAF Padova. His work includes the DAO4MATTO real-time control architecture, combining laboratory hardware, wavefront sensing and deformable-mirror control. The facility is designed to test several MCAO configurations and compare new control approaches before they are adopted by astronomical observatories. He is also involved in tests, primarily using Ansys Zemax software, for the optical design and fine alignment of MORFEO, the multi-conjugate adaptive-optics relay for the ELT. He manages the software work package for EKARUS, a single-conjugate adaptive-optics instrument operating in the visible at the 1.82-m Copernico Telescope in Asiago, Italy.",
     "orcid": "0000-0003-4893-2993",
-    "orcidSource": "https://orcid.org/0000-0003-4893-2993"
+    "orcidSource": "https://orcid.org/0000-0003-4893-2993",
+    "photoPosition": "center center"
   },
   {
     "id": "federico-battaini",

@@ -31,7 +31,7 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 - Linked projects: MATTO, MORFEO, EKARUS
 - Source: [EKARUS first light — Media INAF](https://www.media.inaf.it/2026/09/17/prima-luce-ekarus/)
 - Source: [DAO4MATTO presentation](https://indico.ict.inaf.it/event/2870/contributions/20135/)
-- Portrait: supplied for the ADOPT website on 30 November 2026; locally stored as `assets/people/alessandro-ballone.webp`.
+- Portrait: supplied for the ADOPT website on 30 November 2026; approved background-edited version locally stored as `assets/people/alessandro-ballone-portrait.webp`.
 
 ### Federico Battaini
 - Display label: Doctoral researcher · INAF-associated

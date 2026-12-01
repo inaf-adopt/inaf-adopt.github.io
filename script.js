@@ -71,7 +71,32 @@
     '<p class="header-search-help" id="header-search-help">Search this website without leaving the page.</p>'+
     '<div class="header-search-results" aria-live="polite" aria-label="Search results"></div></div>');
   const footer=document.querySelector('[data-footer]');
-  if(footer)footer.innerHTML=`<div class="container"><div class="footer-top"><div><div class="footer-brand"><img src="assets/adopt-mark.svg" alt=""/><span class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></span></div><p>Adaptive Optics and Astronomical Instrumentation Group.<br/>INAF · Osservatorio Astronomico di Padova</p><a class="footer-inaf-mark" href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica"><img src="assets/logos/inaf-logo.webp" alt="INAF logo" width="130" height="125" loading="lazy" decoding="async"></a></div><div class="footer-links"><div><h4>Explore</h4><a href="news.html">News</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Facilities</a><a href="opportunities.html">Opportunities</a><a href="people.html">People</a></div><div><h4>Resources</h4><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="feedback.html">Website feedback</a><a href="https://www.oapd.inaf.it/" target="_blank" rel="noopener noreferrer">INAF OAPd ↗</a></div></div></div><div class="footer-bottom"><span>ADOPT · INAF Osservatorio Astronomico di Padova</span><span><a href="member-login.html">Member profile updates</a> · <a href="credits.html">Credits &amp; sources</a></span></div></div>`;
+  if(footer)footer.innerHTML=`<div class="container"><div class="footer-top"><div><div class="footer-brand"><img src="assets/adopt-mark.svg" alt=""/><span class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></span></div><p>Adaptive Optics and Astronomical Instrumentation Group.<br/>INAF · Osservatorio Astronomico di Padova</p><a class="footer-inaf-mark" href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica"><img src="assets/logos/inaf-logo.webp" alt="INAF logo" width="130" height="125" loading="lazy" decoding="async"></a></div><div class="footer-links"><div><h4>Explore</h4><a href="news.html">News</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Facilities</a><a href="opportunities.html">Opportunities</a><a href="people.html">People</a></div><div><h4>Resources</h4><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="feedback.html">Website feedback</a><a href="https://www.oapd.inaf.it/" target="_blank" rel="noopener noreferrer">INAF OAPd ↗</a></div></div></div><div class="footer-bottom"><span>ADOPT · INAF Osservatorio Astronomico di Padova</span><span><a href="member-login.html">Member profile updates</a> · <a href="credits.html">Credits &amp; sources</a><span data-visit-count hidden style="margin-inline-start:1rem;font-variant-numeric:tabular-nums;white-space:nowrap" title="Approximate visits since December 2026"></span></span></div></div>`;
+  // A single public cumulative visit count; no analytics scripts or tracking cookies.
+  (async function showVisitCount(){
+    if(location.hostname!=='inaf-adopt.github.io'||!footer||/^(member-login|member-edit|admin)([.-]|$)/i.test(path))return;
+    const target=footer.querySelector('[data-visit-count]');
+    if(!target)return;
+    const storageKey='adopt.visit-count.v1';
+    let action='get';
+    try{
+      if(!sessionStorage.getItem(storageKey)){
+        sessionStorage.setItem(storageKey,'1');
+        action='hit';
+      }
+    }catch(error){ /* If session storage is unavailable, read only. */ }
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),4500);
+    try{
+      const response=await fetch('https://abacus.jasoncameron.dev/'+action+'/inaf-adopt.github.io/visits-20261201',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+      if(!response.ok)return;
+      const data=await response.json();
+      if(!Number.isSafeInteger(data.value)||data.value<0)return;
+      target.textContent='Visits: '+new Intl.NumberFormat('en').format(data.value);
+      target.hidden=false;
+    }catch(error){ /* The footer stays unchanged if the counter is unavailable. */ }
+    finally{clearTimeout(timeout);}
+  })();
   protectProperNames(document.body);
   // Third-party translators insert their <select> asynchronously. Provide an
   // accessible name for screen-reader users whenever the control appears.

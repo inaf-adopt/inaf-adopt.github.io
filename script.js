@@ -578,10 +578,10 @@
 })();
 
 
-/* GA4: public measurement ID; leave empty until an INAF-approved property is ready.
+/* GA4: public measurement ID; clear this value to disable analytics.
    Never add API credentials or the group password here. */
 (function(){
-  const measurementId = '';
+  const measurementId = 'G-Y15QWG5SL1';
   if(!/^G-[A-Z0-9]+$/.test(measurementId))return;
   const path=location.pathname.split('/').pop()||'index.html';
   if(/^(statistics|member-login|member-edit|admin)([.-]|$)/i.test(path))return;

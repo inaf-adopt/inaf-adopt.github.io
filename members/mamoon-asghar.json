@@ -2,8 +2,8 @@
   "member_id": "mamoon-asghar",
   "role": "Doctoral researcher · University of Padova",
   "tag": "Optics & instrumentation",
-  "bio": "Doctoral research in adaptive-optics systems and components, including the EKARUS experimental platform.",
-  "long_bio": "Mamoon undertakes doctoral research in astronomical optics and adaptive-optics instrumentation, including work on EKARUS.",
+  "bio": "Contributes to EKARUS adaptive-optics instrumentation, opto-mechanical design, telescope pointing calibration, on-sky commissioning and optical simulations.",
+  "long_bio": "Mamoon works on adaptive optics (AO) instrumentation at INAF – Osservatorio Astronomico di Padova within EKARUS, the AO research and training platform at the 1.82-m Copernico telescope in Asiago. He contributes to the opto-mechanical design of EKARUS and has calibrated the telescope pointing to improve star acquisition on the AO bench. He participates in bench operations and on-sky commissioning, including observing nights dedicated to testing new AO control strategies. He is currently developing theoretical simulations of deformable-mirror calibration, the telescope simulator, and the visible and infrared optical paths to support optical alignment and future system upgrades.",
   "orcid": "0009-0003-6570-8528",
   "links": [
     {

@@ -19,11 +19,11 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 ### Mamoon Asghar
 - ORCiD: [0009-0003-6570-8528](https://orcid.org/0009-0003-6570-8528), supplied 30 November 2026.
 - Display label: Doctoral researcher · University of Padova
-- Focus: Doctoral work in adaptive-optics systems and components; a 2026 research presentation discusses EKARUS.
+- Focus: EKARUS opto-mechanical design, telescope pointing calibration, bench operations, on-sky commissioning, and simulations of deformable-mirror calibration, the telescope simulator and visible/infrared optical paths (research activities supplied by the member, 1 December 2026).
 - Linked projects: EKARUS
 - Source: [Doctoral programme](https://agenda.infn.it/event/53125/timetable/?view=standard_numbered)
 - Source: [Research topic](https://agenda.infn.it/event/49802/contributions/282615/attachments/143882/222432/Introduction_Coordinator_LNS.pdf)
-- Portrait: initials-based fallback; no verified photo attached.
+- Portrait: supplied for the ADOPT website on 1 December 2026; cropped and optimized as `assets/people/mamoon-asghar.webp`.
 
 ### Alessandro Ballone
 - Display label: Technologist · INAF Padova

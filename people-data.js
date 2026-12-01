@@ -35,7 +35,7 @@ window.ADOPT_PEOPLE = [
     "name": "Mamoon Asghar",
     "role": "Doctoral researcher · University of Padova",
     "tag": "Optics & instrumentation",
-    "bio": "Doctoral research in adaptive-optics systems and components, including the EKARUS experimental platform.",
+    "bio": "Contributes to EKARUS adaptive-optics instrumentation, opto-mechanical design, telescope pointing calibration, on-sky commissioning and optical simulations.",
     "projects": [
       "EKARUS"
     ],
@@ -49,11 +49,12 @@ window.ADOPT_PEOPLE = [
         "url": "https://agenda.infn.it/event/49802/contributions/282615/attachments/143882/222432/Introduction_Coordinator_LNS.pdf"
       }
     ],
-    "photo": "",
-    "photoCredit": "",
-    "longBio": "Mamoon undertakes doctoral research in astronomical optics and adaptive-optics instrumentation, including work on EKARUS.",
+    "photo": "assets/people/mamoon-asghar.webp",
+    "photoCredit": "Portrait supplied for the ADOPT website (1 December 2026)",
+    "longBio": "Mamoon works on adaptive optics (AO) instrumentation at INAF – Osservatorio Astronomico di Padova within EKARUS, the AO research and training platform at the 1.82-m Copernico telescope in Asiago. He contributes to the opto-mechanical design of EKARUS and has calibrated the telescope pointing to improve star acquisition on the AO bench. He participates in bench operations and on-sky commissioning, including observing nights dedicated to testing new AO control strategies. He is currently developing theoretical simulations of deformable-mirror calibration, the telescope simulator, and the visible and infrared optical paths to support optical alignment and future system upgrades.",
     "orcid": "0009-0003-6570-8528",
-    "orcidSource": "https://orcid.org/0009-0003-6570-8528"
+    "orcidSource": "https://orcid.org/0009-0003-6570-8528",
+    "photoPosition": "center center"
   },
   {
     "id": "alessandro-ballone",

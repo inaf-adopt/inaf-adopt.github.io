@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10253b">
+<title>Statistics — ADOPT | INAF Padova</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css?v=inline-search-20261103">
+<style>
+.stats-page {padding:40px 0 64px}
+.stats-page h1 {font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:10px}
+.stats-page h2 {font-size:1.35rem;letter-spacing:-.025em;margin-bottom:12px}
+.stats-toolbar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}
+.stats-toolbar select {font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+.stats-status {border-left:3px solid var(--teal-deep);padding:12px 16px;background:#fff;margin:16px 0 24px}
+.stats-status p {margin:0;font-size:.95rem}
+.stats-kpis,.stats-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.stats-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats-card {background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.stats-card h2 {font-size:1rem}
+.stats-number {font-size:2rem;font-weight:650;font-variant-numeric:tabular-nums;margin:0;color:var(--ink)}
+.stats-card p:last-child {margin:0}
+.stats-table {width:100%;border-collapse:collapse;font-size:.9rem}
+.stats-table th,.stats-table td {text-align:left;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.stats-table td:last-child,.stats-table th:last-child {text-align:right;padding-left:12px;font-variant-numeric:tabular-nums}
+.stats-empty {color:var(--muted);font-size:.9rem}
+.stats-page a:not(.btn) {text-decoration:underline;text-underline-offset:3px}
+.stats-chart {display:flex;align-items:flex-end;gap:3px;min-height:110px;margin:10px 0}
+.stats-chart span {flex:1;background:var(--teal-deep);min-width:2px;border-radius:3px 3px 0 0}
+.stats-note {font-size:.85rem}
+@media(max-width:700px){.stats-grid{grid-template-columns:1fr}.stats-kpis{grid-template-columns:1fr}.stats-card{padding:16px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header></header>
+<main id="main" class="stats-page"><div class="container">
+<h1>Statistics</h1>
+<p>Website traffic and audience overview for the ADOPT group.</p>
+<div class="stats-toolbar"><label for="stats-period">Reporting period</label>
+<select id="stats-period" disabled><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></div>
+<div class="stats-status" role="status" id="stats-status"><p>Analytics is not connected yet. No visitor statistics are available, and no new visitor tracking has been enabled by this page.</p></div>
+<div class="stats-kpis" aria-label="Traffic overview">
+<section class="stats-card"><h2>Visits</h2><p class="stats-number" id="stats-visits">—</p><p class="stats-empty">Sessions on the website</p></section>
+<section class="stats-card"><h2>Unique visitors</h2><p class="stats-number" id="stats-visitors">—</p><p class="stats-empty">Estimated distinct visitors</p></section>
+<section class="stats-card"><h2>Page views</h2><p class="stats-number" id="stats-views">—</p><p class="stats-empty">Total pages viewed</p></section>
+</div>
+<section class="stats-card" style="margin-bottom:18px"><h2>Traffic over time</h2><p id="stats-trend-empty" class="stats-empty">Daily visits will appear here after analytics is connected.</p><div id="stats-chart" class="stats-chart" aria-hidden="true" hidden style="display:none"></div><details id="stats-trend-details" hidden><summary>Daily data table</summary><table class="stats-table"><thead><tr><th scope="col">Date</th><th scope="col">Visits</th></tr></thead><tbody id="stats-trend"></tbody></table></details></section>
+<div class="stats-grid">
+<section class="stats-card"><h2>Countries and regions</h2><table class="stats-table"><thead><tr><th scope="col">Location</th><th scope="col">Visits</th></tr></thead><tbody id="stats-countries"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+<section class="stats-card"><h2>Most visited pages</h2><table class="stats-table"><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody id="stats-pages"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+<section class="stats-card"><h2>Traffic sources</h2><table class="stats-table"><thead><tr><th scope="col">Source</th><th scope="col">Visits</th></tr></thead><tbody id="stats-sources"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+<section class="stats-card"><h2>Devices</h2><table class="stats-table"><thead><tr><th scope="col">Device type</th><th scope="col">Visits</th></tr></thead><tbody id="stats-devices"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+<section class="stats-card"><h2>Browsers</h2><table class="stats-table"><thead><tr><th scope="col">Browser</th><th scope="col">Visits</th></tr></thead><tbody id="stats-browsers"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+<section class="stats-card"><h2>Operating systems</h2><table class="stats-table"><thead><tr><th scope="col">Operating system</th><th scope="col">Visits</th></tr></thead><tbody id="stats-systems"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+</div>
+<p class="stats-note">Geographical information is approximate. Visitor counts are estimates, not identified individuals. A dash means unavailable, not zero.</p>
+<section class="stats-card"><h2>Analytics access</h2><p>The statistics page is currently open for setup. Live data should be served only through an approved analytics service. The preferred option for evaluation is <a href="https://webanalytics.italia.it/" target="_blank" rel="noopener noreferrer">Web Analytics Italia (AgID)</a>. Access protection can be enabled on the analytics service or an authenticated server once configured.</p><p class="stats-note">No password or private analytics data is stored in this public website repository.</p></section>
+</div></main>
+<footer class="site-footer" data-footer></footer>
+<script src="protected-names.js" defer></script><script src="site-data.js?v=20261101-audit" defer></script><script src="people-data.js?v=20261101-audit" defer></script><script src="project-papers.js?v=20261101-audit" defer></script><script src="instrument-science-papers.js" defer></script><script src="member-publications.js?v=20261101-audit" defer></script><script src="publication-catalogue.js?v=20261101-audit" defer></script><script src="search-index.js?v=20261101-audit" defer></script><script src="profile-live.js?v=20261101-audit" defer></script><script src="script.js?v=inline-search-20261103" defer></script><script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+</body></html>

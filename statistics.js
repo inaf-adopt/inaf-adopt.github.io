@@ -75,7 +75,7 @@
   function showPeriod(){
     const data=reports?.reports?.[period.value];
     render(data||{});
-    status(!reports?.configured?'Analytics collection is not active. The encrypted dashboard is ready; no visitor counts are available yet.':data?'Aggregate website statistics for the selected period.':'No report is available for this period.');
+    status(!reports?.configured?'Google Analytics tracking is configured on the public website. No encrypted GA4 report has been imported yet. Open Google Analytics to view available live reports.':data?'Aggregate website statistics for the selected period (latest imported report).':'No report is available for this period.');
   }
   function lock(){
     ++attempt;reports=null;render();byId('stats-dashboard').hidden=true;form.hidden=false;period.disabled=true;byId('stats-password').value='';byId('stats-error').textContent='';byId('stats-unlock').disabled=false;

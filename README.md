@@ -78,3 +78,7 @@ The public `feedback.html` page is linked from the main navigation, footer and C
 The form deliberately starts **disabled** until a valid endpoint is configured. It never claims to deliver a message before an HTTP successful response. A successful HTTP response means the service accepted the submission; actual inbox delivery must be separately tested.
 
 The page discloses third-party handling, provides accessible input labels and status messages, checks required inputs, avoids posting to the website itself, and preserves the visitor's message when submission fails. A `_gotcha` field adds basic spam protection. Formspree processes and may retain submitted content, so avoid asking for sensitive personal information.
+
+## News page
+
+Edit `news.html` to add new articles in reverse chronological order, grouped by year. Each entry has a stable unique ID, a machine-readable ISO date, a category, a headline, a short description and verified source or project links. Optional images require meaningful alt text and visible source/licence attribution. Update the two homepage previews in `index.html` when adding news; keep the dates and anchors consistent. Run `python3 build_search_index.py` after edits. The shared navigation, footer and sitemap include the archive. Publish only verified or approved announcements; do not treat internal project plans as public milestones.

@@ -503,6 +503,7 @@ window.ADOPT_PEOPLE = [
       }
     ],
     "photo": "assets/people/kalyan-radhakrishnan.jpg",
+    "directoryPhoto": "assets/people/kalyan-radhakrishnan-centered.svg",
     "photoCredit": "Photo supplied by the member (2026)",
     "longBio": "Kalyan is a technologist at the INAF Astronomical Observatory of Padova, specialising in adaptive optics, systems engineering and the assembly, integration and verification of ground-based astronomical instruments. He completed his PhD in Astronomy and Astrophysics at Heidelberg University in 2017, working at the Max Planck Institute for Astronomy on the LINC-NIRVANA multi-conjugate adaptive-optics system for the Large Binocular Telescope. He leads AIV activities and serves as Deputy System Engineer for SOXS, including its integration, installation and commissioning at ESO's La Silla Observatory. His work also spans MAVIS adaptive-optics calibration, MORFEO instrument integration planning, NIRVANA-VIS system engineering, and laboratory development of the Ingot wavefront sensor. His experience bridges optical alignment, system verification, observatory commissioning and science-enabling instrumentation.",
     "photoPosition": "center 35%",

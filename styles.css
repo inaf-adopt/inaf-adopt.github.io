@@ -859,9 +859,11 @@ p{line-height:1.7}.container{max-width:1200px}.section{padding:70px 0}
   border-radius: 12px;
 }
 .profile-portrait img[src$="kalyan-radhakrishnan.jpg"] {
-  object-position: left 20% !important;
-  transform: translateX(12%) scale(1.24);
-  transform-origin: center center;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center center !important;
+  transform: none;
 }
 
 

@@ -853,11 +853,7 @@ p{line-height:1.7}.container{max-width:1200px}.section{padding:70px 0}
 
 /* Kalyan's portrait: keep the original photograph, centre the subject in
    the landscape directory card and the narrower individual profile. */
-#kalyan-kumar-radhakrishnan-santhakumari .team-photo {
-  object-position: center 10% !important;
-  transform: translateX(20%) scale(1.4);
-  transform-origin: center center;
-}
+/* Directory portraits use the shared uncropped layout below. */
 .profile-portrait:has(img[src$="kalyan-radhakrishnan.jpg"]) {
   overflow: hidden;
   border-radius: 12px;
@@ -979,4 +975,30 @@ main .news-links {
 main .news-links a, main .section-header > a.text-link {
   display: inline-block;
   min-height: 24px;
+}
+
+/* People directory: show the complete original portrait, never crop or zoom.
+   A neutral matte accommodates differing aspect ratios. Individual profile
+   portraits retain their own independent styles. */
+.team-directory .team-portrait {
+  height: clamp(280px, 25vw, 320px);
+}
+.team-directory .team-portrait.has-photo:not(.photo-unavailable) {
+  background: #e8eeed;
+}
+.team-directory .team-portrait.has-photo:not(.photo-unavailable)::before {
+  display: none;
+}
+.team-directory .team-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center !important;
+  transform: none;
+  background: #e8eeed;
+}
+@media (max-width: 680px) {
+  .team-directory .team-portrait {
+    height: clamp(260px, 85vw, 340px);
+  }
 }

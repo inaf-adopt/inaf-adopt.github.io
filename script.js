@@ -133,6 +133,8 @@
   const people=window.ADOPT_PEOPLE||[];
   const peopleGrid=document.querySelector('[data-people-grid]');
   if(peopleGrid){
+    // Directory visibility is independent of historical profiles and publication records.
+    const directoryPeople=people.filter(p=>!p.hideFromDirectory);
     const peopleSearch=document.querySelector('#people-search');
     const peopleCount=document.querySelector('[data-people-count]');
     const peopleEmpty=document.querySelector('[data-people-empty]');
@@ -156,9 +158,9 @@
     }
     function renderPeople(){
       const q=(peopleSearch?.value||'').trim().toLocaleLowerCase();
-      const matches=people.filter(p=>[p.name,p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ').toLocaleLowerCase().includes(q));
+      const matches=directoryPeople.filter(p=>[p.name,p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ').toLocaleLowerCase().includes(q));
       peopleGrid.innerHTML=matches.map(personCard).join('');
-      peopleCount.textContent=matches.length+' of '+people.length+' group members';
+      peopleCount.textContent=matches.length+' of '+directoryPeople.length+' group members';
       peopleEmpty.hidden=matches.length>0;
       protectProperNames(peopleGrid);
     }

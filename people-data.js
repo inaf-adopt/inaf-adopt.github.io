@@ -618,6 +618,7 @@ window.ADOPT_PEOPLE = [
   },
   {
     "id": "matteo-simioni",
+    "hideFromDirectory": true,
     "name": "Matteo Simioni",
     "role": "Research fellow · INAF Padova",
     "tag": "AO science & surveillance",

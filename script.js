@@ -71,7 +71,7 @@
     '<p class="header-search-help" id="header-search-help">Search this website without leaving the page.</p>'+
     '<div class="header-search-results" aria-live="polite" aria-label="Search results"></div></div>');
   const footer=document.querySelector('[data-footer]');
-  if(footer)footer.innerHTML=`<div class="container"><div class="footer-top"><div><div class="footer-brand"><img src="assets/adopt-mark.svg" alt=""/><span class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></span></div><p>Adaptive Optics and Astronomical Instrumentation Group.<br/>INAF · Osservatorio Astronomico di Padova</p><a class="footer-inaf-mark" href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica"><img src="assets/logos/inaf-logo.webp" alt="INAF logo" width="130" height="125" loading="lazy" decoding="async"></a></div><div class="footer-links"><div><h4>Explore</h4><a href="news.html">News</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Facilities</a><a href="opportunities.html">Opportunities</a><a href="people.html">People</a></div><div><h4>Resources</h4><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="feedback.html">Website feedback</a><a href="https://www.oapd.inaf.it/" target="_blank" rel="noopener noreferrer">INAF OAPd ↗</a></div></div></div><div class="footer-bottom"><span>ADOPT · INAF Osservatorio Astronomico di Padova</span><span><a href="member-login.html">Member profile updates</a> · <a href="credits.html">Credits &amp; sources</a> · <a href="statistics.html">Statistics</a></span></div></div>`;
+  if(footer)footer.innerHTML=`<div class="container"><div class="footer-top"><div><div class="footer-brand"><img src="assets/adopt-mark.svg" alt=""/><span class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></span></div><p>Adaptive Optics and Astronomical Instrumentation Group.<br/>INAF · Osservatorio Astronomico di Padova</p><a class="footer-inaf-mark" href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica"><img src="assets/logos/inaf-logo.webp" alt="INAF logo" width="130" height="125" loading="lazy" decoding="async"></a></div><div class="footer-links"><div><h4>Explore</h4><a href="news.html">News</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="facilities.html">Facilities</a><a href="opportunities.html">Opportunities</a><a href="people.html">People</a></div><div><h4>Resources</h4><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="feedback.html">Website feedback</a><a href="https://www.oapd.inaf.it/" target="_blank" rel="noopener noreferrer">INAF OAPd ↗</a></div></div></div><div class="footer-bottom"><span>ADOPT · INAF Osservatorio Astronomico di Padova</span><span><a href="member-login.html">Member profile updates</a> · <a href="credits.html">Credits &amp; sources</a></span></div></div>`;
   protectProperNames(document.body);
   // Third-party translators insert their <select> asynchronously. Provide an
   // accessible name for screen-reader users whenever the control appears.
@@ -575,51 +575,4 @@
     window.addEventListener('popstate',()=>{input.value=new URLSearchParams(location.search).get('q')||'';renderSearch()});
     renderSearch();
   }
-})();
-
-
-/* GA4: public measurement ID; clear this value to disable analytics.
-   Never add API credentials or the group password here. */
-(function(){
-  const measurementId = 'G-Y15QWG5SL1';
-  if(!/^G-[A-Z0-9]+$/.test(measurementId))return;
-  const path=location.pathname.split('/').pop()||'index.html';
-  if(/^(statistics|member-login|member-edit|admin)([.-]|$)/i.test(path))return;
-  const storageKey='adopt.analytics.consent.v1';
-  let choice=null,started=false;
-  try{choice=localStorage.getItem(storageKey);}catch(e){}
-  function start(){
-    if(started||choice!=='accepted')return;
-    started=true;window['ga-disable-'+measurementId]=false;
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){window.dataLayer.push(arguments);}
-    window.gtag=gtag;
-    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('js',new Date());
-    const referrer=(()=>{try{return document.referrer?new URL(document.referrer).origin:'';}catch(e){return '';}})();
-    gtag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:referrer});
-    gtag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:referrer,page_title:document.title});
-    const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(measurementId);document.head.append(tag);
-  }
-  function save(value){
-    const wasStarted=started;choice=value;
-    try{localStorage.setItem(storageKey,value);}catch(e){}
-    panel.hidden=true;
-    if(value==='accepted')start();
-    else {
-      window['ga-disable-'+measurementId]=true;
-      if(wasStarted){window.gtag?.('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-        for(const entry of document.cookie.split(';')){const name=entry.trim().split('=')[0];if(/^_ga($|_)/.test(name)){document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax';document.cookie=name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; SameSite=Lax';}}
-        location.reload();
-      }
-    }
-  }
-  const panel=document.createElement('section');panel.setAttribute('aria-label','Analytics preferences');panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:auto;background:#fff;border:1px solid #dbe3e3;border-radius:12px;padding:20px;box-shadow:0 6px 30px #10253b25;z-index:1000';
-  panel.innerHTML='<h2 style="font-size:1.15rem;margin:0 0 8px">Optional website analytics</h2><p style="font-size:.9rem;margin-bottom:12px">With your permission, Google Analytics measures visits and usage of this website. Analytics cookies are optional; refusing does not affect access. You can change your choice in the footer. <a style="text-decoration:underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy information</a>.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn btn-dark" data-choice="accepted">Accept analytics</button><button type="button" class="btn btn-dark" data-choice="rejected">Reject analytics</button></div>';
-  panel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>save(button.dataset.choice)));
-  panel.hidden=choice==='accepted'||choice==='rejected';
-  document.body.append(panel);
-  const footer=document.querySelector('.footer-bottom');
-  if(footer){const preferences=document.createElement('button');preferences.type='button';preferences.textContent='Analytics preferences';preferences.style.cssText='background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';preferences.addEventListener('click',()=>{panel.hidden=false;panel.querySelector('button').focus();});footer.append(preferences);}
-  if(choice==='accepted')start();
 })();

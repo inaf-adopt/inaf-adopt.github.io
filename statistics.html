@@ -31,6 +31,26 @@
 .stats-chart span {flex:1;background:var(--teal-deep);min-width:2px;border-radius:3px 3px 0 0}
 .stats-note {font-size:.85rem}
 @media(max-width:700px){.stats-grid{grid-template-columns:1fr}.stats-kpis{grid-template-columns:1fr}.stats-card{padding:16px}}
+
+.stats-page [hidden]{display:none!important}
+.stats-login{max-width:460px;margin:32px auto 60px}
+.stats-login label{display:block;font-weight:650;margin-bottom:8px}
+.stats-login input{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.stats-login .btn{width:100%}
+.stats-login #stats-error{color:#a12727;margin-top:12px;min-height:1.5em}
+.stats-bar-row{margin-bottom:13px}
+.stats-bar-label{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;overflow-wrap:anywhere}
+.stats-bar-track{height:9px;border-radius:6px;background:#edf1f0;overflow:hidden;margin-top:5px}
+.stats-bar-track div{height:100%;background:var(--teal-deep);border-radius:6px}
+.stats-visual{margin:12px 0 18px;font-size:.9rem;color:var(--muted)}
+.stats-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.stats-donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none}
+.stats-donut>span{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:white;color:var(--ink);font-weight:700;font-size:1.05rem}
+.stats-legend{list-style:none;padding:0;margin:0;flex:1;min-width:120px}
+.stats-legend li{display:flex;gap:8px;align-items:baseline;margin:6px 0;overflow-wrap:anywhere}
+.stats-swatch{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.stats-card details summary{cursor:pointer;color:var(--teal-deep);font-size:.9rem}
+.stats-toolbar .btn{padding:9px 16px}
 </style>
 </head>
 <body>
@@ -39,27 +59,28 @@
 <main id="main" class="stats-page"><div class="container">
 <h1>Statistics</h1>
 <p>Website traffic and audience overview for the ADOPT group.</p>
-<div class="stats-toolbar"><label for="stats-period">Reporting period</label>
-<select id="stats-period" disabled><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></div>
+<form id="stats-login" class="stats-card stats-login"><h2>Restricted access</h2><p>Enter the statistics password to unlock the encrypted report.</p><label for="stats-password">Password</label><input id="stats-password" type="password" autocomplete="current-password" required><button id="stats-unlock" type="submit" class="btn btn-dark">Unlock statistics</button><p id="stats-error" role="alert"></p><noscript>JavaScript is required to decrypt the report.</noscript></form>
+<div id="stats-dashboard" hidden><div class="stats-toolbar"><label for="stats-period">Reporting period</label>
+<select id="stats-period" disabled><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><button type="button" class="btn btn-dark" id="stats-lock">Lock statistics</button></div>
 <div class="stats-status" role="status" id="stats-status"><p>Analytics is not connected yet. No visitor statistics are available, and no new visitor tracking has been enabled by this page.</p></div>
 <div class="stats-kpis" aria-label="Traffic overview">
 <section class="stats-card"><h2>Visits</h2><p class="stats-number" id="stats-visits">—</p><p class="stats-empty">Sessions on the website</p></section>
 <section class="stats-card"><h2>Unique visitors</h2><p class="stats-number" id="stats-visitors">—</p><p class="stats-empty">Estimated distinct visitors</p></section>
 <section class="stats-card"><h2>Page views</h2><p class="stats-number" id="stats-views">—</p><p class="stats-empty">Total pages viewed</p></section>
 </div>
-<section class="stats-card" style="margin-bottom:18px"><h2>Traffic over time</h2><p id="stats-trend-empty" class="stats-empty">Daily visits will appear here after analytics is connected.</p><div id="stats-chart" class="stats-chart" aria-hidden="true" hidden style="display:none"></div><details id="stats-trend-details" hidden><summary>Daily data table</summary><table class="stats-table"><thead><tr><th scope="col">Date</th><th scope="col">Visits</th></tr></thead><tbody id="stats-trend"></tbody></table></details></section>
+<section class="stats-card" style="margin-bottom:18px"><h2>Traffic over time</h2><p id="stats-trend-empty" class="stats-empty">Daily visits will appear here after analytics is connected.</p><div id="stats-chart" class="stats-chart" hidden style="display:none"></div><details id="stats-trend-details" hidden><summary>Daily data table</summary><table class="stats-table"><thead><tr><th scope="col">Date</th><th scope="col">Visits</th></tr></thead><tbody id="stats-trend"></tbody></table></details></section>
 <div class="stats-grid">
-<section class="stats-card"><h2>Countries and regions</h2><table class="stats-table"><thead><tr><th scope="col">Location</th><th scope="col">Visits</th></tr></thead><tbody id="stats-countries"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
-<section class="stats-card"><h2>Most visited pages</h2><table class="stats-table"><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody id="stats-pages"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
-<section class="stats-card"><h2>Traffic sources</h2><table class="stats-table"><thead><tr><th scope="col">Source</th><th scope="col">Visits</th></tr></thead><tbody id="stats-sources"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
-<section class="stats-card"><h2>Devices</h2><table class="stats-table"><thead><tr><th scope="col">Device type</th><th scope="col">Visits</th></tr></thead><tbody id="stats-devices"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
-<section class="stats-card"><h2>Browsers</h2><table class="stats-table"><thead><tr><th scope="col">Browser</th><th scope="col">Visits</th></tr></thead><tbody id="stats-browsers"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
-<section class="stats-card"><h2>Operating systems</h2><table class="stats-table"><thead><tr><th scope="col">Operating system</th><th scope="col">Visits</th></tr></thead><tbody id="stats-systems"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></section>
+<section class="stats-card"><h2>Countries and regions</h2><div class="stats-visual" id="viz-countries"></div><details><summary>View exact counts</summary><table class="stats-table"><thead><tr><th scope="col">Location</th><th scope="col">Visits</th></tr></thead><tbody id="stats-countries"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></details></section>
+<section class="stats-card"><h2>Most visited pages</h2><div class="stats-visual" id="viz-pages"></div><details><summary>View exact counts</summary><table class="stats-table"><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody id="stats-pages"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></details></section>
+<section class="stats-card"><h2>Traffic sources</h2><div class="stats-visual" id="viz-sources"></div><details><summary>View exact counts</summary><table class="stats-table"><thead><tr><th scope="col">Source</th><th scope="col">Visits</th></tr></thead><tbody id="stats-sources"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></details></section>
+<section class="stats-card"><h2>Devices</h2><div class="stats-visual" id="viz-devices"></div><details><summary>View exact counts</summary><table class="stats-table"><thead><tr><th scope="col">Device type</th><th scope="col">Visits</th></tr></thead><tbody id="stats-devices"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></details></section>
+<section class="stats-card"><h2>Browsers</h2><div class="stats-visual" id="viz-browsers"></div><details><summary>View exact counts</summary><table class="stats-table"><thead><tr><th scope="col">Browser</th><th scope="col">Visits</th></tr></thead><tbody id="stats-browsers"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></details></section>
+<section class="stats-card"><h2>Operating systems</h2><div class="stats-visual" id="viz-systems"></div><details><summary>View exact counts</summary><table class="stats-table"><thead><tr><th scope="col">Operating system</th><th scope="col">Visits</th></tr></thead><tbody id="stats-systems"><tr><td colspan="2" class="stats-empty">No data available.</td></tr></tbody></table></details></section>
 </div>
 <p class="stats-note">Geographical information is approximate. Visitor counts are estimates, not identified individuals. A dash means unavailable, not zero.</p>
-<section class="stats-card"><h2>Analytics access</h2><p>The statistics page is currently open for setup. Live data should be served only through an approved analytics service. The preferred option for evaluation is <a href="https://webanalytics.italia.it/" target="_blank" rel="noopener noreferrer">Web Analytics Italia (AgID)</a>. Access protection can be enabled on the analytics service or an authenticated server once configured.</p><p class="stats-note">No password or private analytics data is stored in this public website repository.</p></section>
-</div></main>
+<section class="stats-card"><h2>Analytics access</h2><p>The report is encrypted and unlocked locally in your browser. Live data collection requires an approved analytics service. The preferred option for evaluation is <a href="https://webanalytics.italia.it/" target="_blank" rel="noopener noreferrer">Web Analytics Italia (AgID)</a>. A server-authenticated dashboard is recommended for live reporting.</p><p class="stats-note">No plaintext password or readable report is stored in the repository. Encrypted reports can be downloaded by anyone; their confidentiality depends on password strength.</p></section>
+</div></div></main>
 <footer class="site-footer" data-footer></footer>
 <script src="protected-names.js" defer></script><script src="site-data.js?v=20261101-audit" defer></script><script src="people-data.js?v=20261101-audit" defer></script><script src="project-papers.js?v=20261101-audit" defer></script><script src="instrument-science-papers.js" defer></script><script src="member-publications.js?v=20261101-audit" defer></script><script src="publication-catalogue.js?v=20261101-audit" defer></script><script src="search-index.js?v=20261101-audit" defer></script><script src="profile-live.js?v=20261101-audit" defer></script><script src="script.js?v=inline-search-20261103" defer></script><script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
-<script src="statistics.js" defer></script>
+<script src="statistics.js?v=20261201-charts" defer></script>
 </body></html>

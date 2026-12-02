@@ -50,11 +50,11 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 - Portrait: [MAVIS consortium](https://mavis-ao.org/consortium/); remote image link.
 
 ### Giovanni Boato
-- Display label: Research contributor · University of Padova
-- Focus: Co-author of technical work on the MezzoCielo wide-field telescope concept and its multichannel optical corrector.
+- Display label: PhD student · National PhD in Technologies for Fundamental Research in Physics and Astronomy | Astrophysics graduate · University of Padua
+- Focus: MezzoCielo prototype optical performance, fluid properties, tolerances, Zemax glass catalogue and refractometry; biography supplied 2 December 2026.
 - Linked projects: Mezzocielo
 - Source: [MezzoCielo optics publication](https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602283376911075)
-- Portrait: initials-based fallback; no verified photo attached.
+- Portrait: supplied for the ADOPT website on 2 December 2026; locally stored as `assets/people/giovanni-boato-portrait.webp`.
 
 ### Mohamed Bournane
 - Display label: Doctoral researcher · University of Padova / INAF collaboration

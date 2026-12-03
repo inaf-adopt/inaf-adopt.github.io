@@ -1,26 +1,41 @@
 {
   "member_id": "oleksandra-rebrysh",
-  "role": "Research contributor · INAF Padova",
-  "tag": "Optical design",
-  "bio": "Optical designer working on the final design and verification of the MAVIS adaptive-optics module.",
-  "long_bio": "Oleksandra works on optical design and performance verification for the MAVIS adaptive-optics module at the Very Large Telescope. Her research examines the post-focal relay and wavefront-sensor optical systems, including their design requirements and measured or simulated image quality. Public workshop materials present the final optical design and the supporting optical analyses.",
+  "role": "Technologist · INAF Padova | EKARUS Opto-mechanical WP Leader & MEZZOCIELO Optical WP Leader",
+  "tag": "Adaptive optics · Optical design",
+  "bio": "Adaptive-optics researcher and optical designer at INAF Padova, leading work packages on EKARUS and MEZZOCIELO and the optical design of the MAVIS verification test bench, with a research background in gravitational microlensing.",
+  "long_bio": "Oleksandra is a technologist at the INAF Astronomical Observatory of Padova, working on the optical design, analysis and verification of adaptive-optics instrumentation. She completed her PhD at the University of Padova in association with INAF in 2025 on the adaptive-optics module of MAVIS, from the design of its optics to the error budget that sets the astrometric accuracy of the instrument. She now leads the opto-mechanical work package of EKARUS and the optical and calibration work packages of MEZZOCIELO. She also leads the optical design of the MAVIS verification test bench and contributes to the opto-mechanical design, AIV and software of MATTO. Her earlier research, at V. N. Karazin Kharkiv National University, was on gravitational lensing: the statistics of microlensing events from the OGLE survey and strong lensing by ring-like mass distributions. Alongside the instrument work she develops open-source analysis software, has taught optical design at the University of Padova, and organises schools and workshops for early-career researchers — most recently as lead organiser of the 2026 Observing with Adaptive Optics school in Asiago, and on the scientific organising committee of the NYRIA workshops.",
   "orcid": "0009-0003-4546-8301",
   "links": [
     {
-      "label": "MAVIS AOM design presentation",
-      "url": "https://indico.ict.inaf.it/event/3479/attachments/11332/24569/ADONI_Abstract_Booklet%20final%20version.pdf"
+      "label": "Curriculum vitae (web version)",
+      "url": "https://inaf-adopt.github.io/oleksandra-rebrysh-cv.html"
     },
     {
-      "label": "MAVIS consortium",
-      "url": "https://mavis-ao.org/consortium/"
+      "label": "Personal website",
+      "url": "https://oleksandra-rebrysh.github.io/"
     },
     {
-      "label": "MAVIS research presentation",
-      "url": "https://indico.ict.inaf.it/event/2923/timetable/"
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=6pmY998AAAAJ&hl=en"
+    },
+    {
+      "label": "NASA ADS",
+      "url": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Rebrysh%2C%20O.%22"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/alphaCassi"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://it.linkedin.com/in/alexandra-rebrysh"
     }
   ],
   "projects": [
     "MAVIS",
-    "MezzoCielo"
+    "EKARUS",
+    "MezzoCielo",
+    "MATTO",
+    "INGOT"
   ]
 }

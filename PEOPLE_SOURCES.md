@@ -181,12 +181,13 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 - Portrait: initials-based fallback; no verified photo attached.
 
 ### Oleksandra Rebrysh
-- Display label: Research contributor · INAF Padova
-- Focus: Works on optical design and performance verification for the MAVIS adaptive-optics module and other precision optical systems.
-- Linked projects: MAVIS, Mezzocielo
+- Display label: Technologist · INAF Padova | EKARUS Opto-mechanical WP Leader & MEZZOCIELO Optical WP Leader
+- Focus: Adaptive optics, optical design, MAVIS verification test bench, EKARUS and MezzoCielo work-package leadership, MATTO and earlier INGOT work.
+- Linked projects: MAVIS, EKARUS, MezzoCielo, MATTO, INGOT
+- Source: Updated member-profile HTML and CV supplied 3 December 2026; CV dated 23 September 2026. Public CV web version omits private personal information.
+- Source: [Personal website](https://oleksandra-rebrysh.github.io/)
 - Source: [MAVIS consortium](https://mavis-ao.org/consortium/)
-- Source: [MAVIS research presentation](https://indico.ict.inaf.it/event/2923/timetable/)
-- Portrait: [MAVIS consortium](https://mavis-ao.org/consortium/); remote image link.
+- Portrait: [MAVIS consortium](https://mavis-ao.org/consortium/); existing remote image link retained.
 
 ### Matteo Simioni
 - Display label: Researcher · INAF Padova

@@ -316,15 +316,14 @@
         '<div class="shark-story">',
         storySections.map(([key,title])=>'<section class="shark-story-block"><h2>'+title+'</h2><p>'+escapeText(p.overview[key])+'</p></section>').join(''),
         '</div><aside class="shark-at-a-glance"><h2>At a glance</h2>'+specs+facility+'</aside></section>',
-        ...(p.id==='shark'||p.id==='mezzocielo'||p.id==='nirvana'||p.id==='mavis'||p.id==='soxs'||p.id==='matto'||p.id==='ekarus'||p.id==='ingot'||p.id==='vstpol'||p.id==='plato'||p.id==='lbcmos'||p.id==='cheops'?[
+        ...(p.id==='nirvana'?["<section class=\"container shark-figures\" id=\"nirvana-aiv-video\" aria-labelledby=\"nirvana-aiv-heading\">\n  <h2 id=\"nirvana-aiv-heading\">Instrument assembly, integration and verification (AIV)</h2>\n  <figure class=\"shark-figure\" style=\"max-width:960px;margin:0 auto\">\n    <video controls playsinline preload=\"metadata\" width=\"1280\" height=\"720\" style=\"display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101820\" aria-label=\"NIRVANA-VIS instrument during laboratory AIV at INAF Padova\" src=\"assets/nirvana-vis-aiv.mp4\">Your browser does not support embedded video.</video>\n    <figcaption>NIRVANA-VIS during assembly, integration and verification at the INAF – Osservatorio Astronomico di Padova laboratory. Video: Kalyan Radhakrishnan. <a href=\"assets/nirvana-vis-aiv.mp4\">Open video directly</a>.</figcaption>\n  </figure>\n</section>"]:[]),
+        ...(p.id==='shark'||p.id==='mezzocielo'||p.id==='mavis'||p.id==='soxs'||p.id==='matto'||p.id==='ekarus'||p.id==='ingot'||p.id==='vstpol'||p.id==='plato'||p.id==='lbcmos'||p.id==='cheops'?[
           '<section class="container shark-figures" aria-labelledby="shark-figures-heading"><h2 id="shark-figures-heading">Figures</h2><div class="shark-figure-grid">',
           (p.figures||[]).map((f,i)=>'<figure class="shark-figure"><img loading="lazy" decoding="async" src="'+escapeText(f.src)+'" alt="'+escapeText(f.alt)+'"><figcaption><strong>Figure '+(i+1)+'.</strong> '+escapeText(f.caption)+'<span class="shark-figure-credit">Credit: '+(f.source?'<a href="'+escapeText(f.source)+'" target="_blank" rel="noopener noreferrer" title="'+escapeText(f.credit)+'">'+escapeText(f.shortCredit||f.credit)+' ↗</a>':'<span title="'+escapeText(f.credit)+'">'+escapeText(f.shortCredit||f.credit)+'</span>')+'</span></figcaption></figure>').join(''),
           '</div>',
           p.id==='shark'
             ? '<p class="shark-source-caption">A SHARK-NIR image showing the four known planets around HR 8799 is published in the <a href="https://www.lbto.org/wp-content/uploads/2024/05/LBT-annual-report-2023-final-web.pdf#page=25" target="_blank" rel="noopener noreferrer">LBTO 2023 annual report ↗</a>.</p></section>'
-            : p.id==='nirvana'
-              ? '<p class="shark-source-caption">The first image is an explanatory concept diagram; the second shows hardware from the earlier LINC-NIRVANA instrument, not the NIRVANA-VIS camera.</p></section>'
-              : p.id==='mavis'
+            : p.id==='mavis'
               ? '<p class="shark-source-caption">Both illustrations show design concepts, not photographs of an installed or operational MAVIS instrument.</p></section>'
               : p.id==='ekarus'
               ? '<p class="shark-source-caption">The optical schematic shows EKARUS; the telescope photograph shows its host facility, not the instrument bench.</p></section>'

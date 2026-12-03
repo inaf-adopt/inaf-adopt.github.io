@@ -607,10 +607,6 @@ window.ADOPT_PEOPLE = [
         "url": "https://inaf-adopt.github.io/assets/cv/Oleksandra_Rebrysh_CV.pdf"
       },
       {
-        "label": "Curriculum vitae (web version)",
-        "url": "https://inaf-adopt.github.io/oleksandra-rebrysh-cv.html"
-      },
-      {
         "label": "Personal website",
         "url": "https://oleksandra-rebrysh.github.io/"
       },

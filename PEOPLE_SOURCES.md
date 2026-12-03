@@ -184,7 +184,7 @@ Thirteen individual portraits remain linked from the official [MAVIS consortium 
 - Display label: Technologist · INAF Padova | EKARUS Opto-mechanical WP Leader & MEZZOCIELO Optical WP Leader
 - Focus: Adaptive optics, optical design, MAVIS verification test bench, EKARUS and MezzoCielo work-package leadership, MATTO and earlier INGOT work.
 - Linked projects: MAVIS, EKARUS, MezzoCielo, MATTO, INGOT
-- Source: Updated member-profile HTML and CV supplied 3 December 2026; CV dated 23 September 2026. Professional web CV retained; the original supplied PDF is intended for publication at `assets/cv/Oleksandra_Rebrysh_CV.pdf` at the member’s request, as communicated by the group website maintainer.
+- Source: Updated member-profile HTML and CV supplied 3 December 2026; CV dated 23 September 2026. Original supplied PDF published at `assets/cv/Oleksandra_Rebrysh_CV.pdf` at the member’s request, as communicated by the group website maintainer.
 - Source: [Personal website](https://oleksandra-rebrysh.github.io/)
 - Source: [MAVIS consortium](https://mavis-ao.org/consortium/)
 - Portrait: [MAVIS consortium](https://mavis-ao.org/consortium/); existing remote image link retained.

@@ -141,7 +141,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "giovanni-boato",
     "name": "Giovanni Boato",
-    "role": "PhD student · National PhD in Technologies for Fundamental Research in Physics and Astronomy | Astrophysics graduate · University of Padua",
+    "role": "Doctoral researcher · National PhD in Technologies for Fundamental Research in Physics and Astronomy | Astrophysics graduate · University of Padua",
     "tag": "Telescope optics",
     "bio": "Studies optical performance and tolerances of the 80 cm MezzoCielo telescope prototype and is developing a refractometry setup to characterise its optical fluid.",
     "projects": [

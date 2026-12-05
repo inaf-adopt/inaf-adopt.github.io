@@ -31,7 +31,7 @@ if (typeof require==='function' && require.main===module) {
  // Verify that every generated or curated project page has usable metadata
  // and a matching project container. Exact byte comparisons are unsuitable:
  // these static pages may contain richer, manually maintained project sections.
- const curated=new Set(['shark','nirvana']);
+ const curated=new Set(['shark','nirvana','tdt']);
  for(const p of window.ADOPT_PROJECTS){
    const target=path.join(root,'project-'+p.id+'.html');
    if(check){

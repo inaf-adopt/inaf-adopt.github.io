@@ -739,9 +739,38 @@ window.ADOPT_PROJECT_PAPERS = {
     "note": "OSCAR is an ambiguous project acronym; a bibliography would risk linking an unrelated programme. Please supply the intended full project name or URL."
   },
   "tdt": {
-    "recent": [],
-    "foundational": [],
-    "note": "TDT has multiple possible meanings. Papers will be added after the ADOPT-specific project is confirmed."
+    "recent": [
+      {
+        "title": "The Time Domain Telescope: A Global Spectroscopic Array",
+        "authors": "Groot et al.",
+        "year": 2026,
+        "type": "Preprint / conference contribution",
+        "journal": "IAU Symposium 406; arXiv:2611.27758",
+        "url": "https://arxiv.org/abs/2611.27758",
+        "note": "Science case, array architecture and predicted performance."
+      },
+      {
+        "title": "The Time Domain Telescope",
+        "authors": "Paul Groot",
+        "year": 2026,
+        "type": "Conference presentation",
+        "journal": "ESO Expanding Horizons 2026",
+        "url": "https://doi.org/10.5281/zenodo.21841545",
+        "doi": "10.5281/zenodo.21841545",
+        "note": "Presentation of the proposed observatory concept."
+      }
+    ],
+    "foundational": [
+      {
+        "title": "TDT Letter of Intent for the ESO Expanding Horizons Program",
+        "authors": "TDT consortium",
+        "year": 2026,
+        "type": "Proposal document",
+        "url": "https://www.astro.dur.ac.uk/~simo/TDTelescope/papers/Letter_Of_Intent_Time_Domain_Telescope.pdf",
+        "note": "Consortium letter of intent dated 30 November 2026."
+      }
+    ],
+    "note": "These are concept and proposal references, not scientific results obtained with an operational TDT."
   },
   "haydin": {
     "recent": [],

@@ -1030,6 +1030,103 @@ window.ADOPT_PROJECTS = [
     ]
   },
   {
+    "id": "tdt",
+    "name": "TDT",
+    "category": "Instrumentation",
+    "telescope": "Proposed ESO core array and international partner stations",
+    "accent": "blue",
+    "icon": "◉",
+    "overline": "Time-domain astronomy · Adaptive-optics spectroscopy",
+    "blurb": "The Time Domain Telescope: a proposed global array of robotic telescopes for rapid, sensitive optical and near-infrared spectroscopy.",
+    "description": "The Time Domain Telescope (TDT) is a proposed facility for ESO’s Expanding Horizons programme, designed to obtain spectra of variable and transient objects with unprecedented flexibility and sensitivity.",
+    "science": [
+      "Rapid spectroscopy of supernovae, kilonovae and gamma-ray bursts.",
+      "Time-resolved studies of accretion, stellar binaries and exoplanets.",
+      "Follow-up of gravitational-wave alerts and other time-critical discoveries."
+    ],
+    "technical": "The proposed core comprises 100 independently steerable 2 m telescopes with visible-wavelength extreme adaptive optics, feeding fibre-coupled spectrographs with very low read-noise detectors. Telescopes may be assigned individually or in groups; combining collecting areas does not imply coherent interferometry.",
+    "specs": [
+      [
+        "Core array",
+        "100 × 2 m telescopes"
+      ],
+      [
+        "Geometric collecting area",
+        "≈314 m² (20 m equivalent aperture)"
+      ],
+      [
+        "Spectral coverage",
+        "0.35–1.8 µm"
+      ],
+      [
+        "Resolving power",
+        "R = 1,000–100,000"
+      ],
+      [
+        "AO design target",
+        "≥80% enclosed energy within 0.12 arcsec at 400 nm"
+      ],
+      [
+        "Sensitivity goal",
+        "g ≈ 25 mag in 30 min; R = 5,000, S/N = 10"
+      ],
+      [
+        "Array reconfiguration",
+        "<1 minute (goal)"
+      ]
+    ],
+    "contribution": "INAF’s 2025 Expanding Horizons workshop included discussion of TDT. The 2026 TDT white paper identifies MezzoCielo, under development at INAF Padova and partner institutions, as a possible complementary discovery and alert system at TDT sites. Such a combination would pair wide-field transient detection with rapid spectroscopy. This is a proposed synergy; specific ADOPT work packages and formal responsibilities have not yet been publicly established.",
+    "refs": [
+      [
+        "Official TDT project website",
+        "https://www.astro.dur.ac.uk/~simo/TDTelescope/"
+      ],
+      [
+        "TDT concept and technical architecture",
+        "https://www.astro.dur.ac.uk/~simo/TDTelescope/pages/concept.html"
+      ],
+      [
+        "TDT white paper (2026)",
+        "https://arxiv.org/abs/2611.27758"
+      ],
+      [
+        "INAF Expanding Horizons workshop (2025)",
+        "https://indico.ict.inaf.it/event/3202/"
+      ],
+      [
+        "ESO Expanding Horizons 2026 programme",
+        "https://www.eso.org/sci/meetings/2026/ExpH/programme.html"
+      ],
+      [
+        "MezzoCielo project",
+        "https://inaf-adopt.github.io/project-mezzocielo.html"
+      ]
+    ],
+    "status": "current",
+    "source": "https://www.astro.dur.ac.uk/~simo/TDTelescope/",
+    "pending": false,
+    "contributionHeading": "INAF Padova research context",
+    "phase": "Concept design and technology development",
+    "reviewed": "5 December 2026",
+    "partial": false,
+    "overview": {
+      "context": "The Time Domain Telescope (TDT) is an international proposal for a flexible spectroscopic observatory in the 2040s, developed within ESO’s Expanding Horizons initiative. A central array at ESO and geographically distributed partner stations would provide rapid access to the changing sky. The independently steerable telescope units could be allocated to one faint object, several targets or many simultaneous observations.",
+      "objectives": "TDT addresses the need for repeated, prompt spectra of objects discovered by wide-field surveys and multi-messenger observatories. Its proposed science includes stellar explosions and compact-object mergers, accretion onto stars and black holes, variable stellar systems, exoplanet atmospheres and the cosmic expansion history.",
+      "design": "The baseline concept uses 100 two-metre telescopes, each with adaptive optics optimised for blue optical wavelengths. Light from corrected focal planes would be coupled through fibres into spectrographs spanning the near-ultraviolet to near-infrared. Small fibre apertures reduce sky background; low-noise detectors and automated scheduling enable faint-target spectroscopy and short-cadence observations. The combined geometric collecting area corresponds to a 20 m aperture, not a 20 m diffraction-limited image.",
+      "development": "The consortium released its scientific white paper on 20 November 2026 and published its letter of intent on 30 November 2026. A proposed precursor, Proto-TDT/FAROS, would adapt the four 1.8 m Auxiliary Telescopes at Paranal to test key technologies alongside their interferometric use. The full proposal is due on 1 December 2027. The array is not approved for construction or operational; all performance figures are design goals or predictions."
+    },
+    "figures": [
+      {
+        "src": "assets/tdt-array-concept.svg",
+        "alt": "Schematic showing individually steerable telescope groups feeding shared fibre-fed spectrographs",
+        "caption": "Modular TDT observing concept: multiple telescope groups can observe different targets or combine their collecting areas for a single source. Schematic, not a final site layout.",
+        "source": "https://www.astro.dur.ac.uk/~simo/TDTelescope/pages/concept.html",
+        "credit": "Original ADOPT schematic based on the public TDT concept",
+        "shortCredit": "ADOPT illustration · TDT concept"
+      }
+    ]
+  },
+  {
     "id": "linc-nirvana",
     "name": "LINC-NIRVANA",
     "status": "past",

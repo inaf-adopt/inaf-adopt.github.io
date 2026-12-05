@@ -42,46 +42,6 @@
     "source": ""
   },
   {
-    "id": "tdt",
-    "name": "TDT",
-    "category": "More projects",
-    "telescope": "Candidate: Time Domain Telescope concept",
-    "accent": "sand",
-    "icon": "◉",
-    "overline": "Time-domain astronomy · Identity to confirm",
-    "blurb": "A possible match is the Time Domain Telescope concept for rapid optical spectroscopy.",
-    "description": "A publicly documented project called the Time Domain Telescope (TDT) proposes a coordinated array of robotic telescopes dedicated to rapid, repeated observations. It is a plausible match for this directory entry, but the ADOPT team should confirm that it is the intended TDT before treating this identification as definitive.",
-    "science": [
-      "If this is the Time Domain Telescope: fast transient follow-up, accretion variability, compact-object binaries and short-timescale spectroscopy."
-    ],
-    "technical": "The published concept describes multiple 1–2 m class robotic unit telescopes feeding fibre-coupled spectrographs, with time-resolved photon-counting detection as a major technology goal. These are conceptual specifications for the candidate project, not verified ADOPT commitments.",
-    "specs": [
-      [
-        "Possible expansion",
-        "Time Domain Telescope (unconfirmed)"
-      ],
-      [
-        "Conceptual unit size",
-        "Approximately 1–2 m"
-      ],
-      [
-        "Observing concept",
-        "Coordinated robotic array; high-cadence spectroscopy"
-      ]
-    ],
-    "contribution": "Please confirm whether the ADOPT TDT entry refers to this international concept.",
-    "refs": [
-      [
-        "Potential match: Time Domain Telescope",
-        "https://www.astro.dur.ac.uk/~simo/TDTelescope/"
-      ]
-    ],
-    "partial": true,
-    "status": "current",
-    "source": "https://www.astro.dur.ac.uk/~simo/TDTelescope/",
-    "pending": false
-  },
-  {
     "id": "haydin",
     "name": "HAYDIN",
     "category": "More projects",

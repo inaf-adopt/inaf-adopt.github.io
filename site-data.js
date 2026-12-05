@@ -595,37 +595,45 @@ window.ADOPT_PROJECTS = [
         "April 2027 (planned)"
       ]
     ],
-    "contribution": "ADOPT researchers at INAF Padova, including Demetrio Magrin and Roberto Ragazzoni, contributed to the optical design of the PLATO telescope units. Related work by Davide Greggio and collaborators addresses structural, thermal, optical and performance analysis, while other Padova contributors have worked on alignment, verification and the mission’s scientific preparation. These activities form part of the wider international PLATO Mission Consortium.",
+    "contribution": "The PLATO optical concept originated in 2008 with Roberto Ragazzoni and Demetrio Magrin at INAF Padova. The group introduced the four-group camera architecture to balance sky coverage and overlap. INAF documented the work-package responsibilities of Demetrio Magrin (optical design), Jacopo Farinato (alignment and integration procedures), Valentina Viotto (systems engineering) and Simonetta Chinellato (product assurance), with Roberto Ragazzoni as telescope instrument scientist. Davide Greggio and collaborators contributed structural, thermal, optical and performance (STOP) analysis. This work was carried out within the international PLATO consortium and with industrial and institutional partners.",
     "refs": [
       [
         "ESA PLATO mission",
-        "https://www.esa.int/Science_Exploration/Space_Science/Plato"
+        "https://www.esa.int/missions/about-us/directorates/science/plato"
       ],
       [
         "ESA PLATO factsheet",
-        "https://www.esa.int/Science_Exploration/Space_Science/Plato_factsheet"
+        "https://www.esa.int/articles/about-us/directorates/science/plato-factsheet"
       ],
       [
         "ESA: PLATO’s 2026 environmental tests",
-        "https://www.esa.int/Science_Exploration/Space_Science/Plato/Plato_aces_space-like_tests"
+        "https://www.esa.int/articles/about-us/directorates/science/plato/plato-aces-space-like-tests"
       ],
       [
         "Padova optical-design background (INAF)",
         "https://www.media.inaf.it/2018/10/05/alla-ricerca-di-esopianeti-con-learth-factor/"
+      ],
+      [
+        "ESA: electromagnetic compatibility testing (July 2026)",
+        "https://www.esa.int/media/plato-s-electronics-ready-for-space"
+      ],
+      [
+        "INAF: first flight telescope and Padova team responsibilities",
+        "https://www.media.inaf.it/2022/12/12/plato-first-telescope-ready/"
       ]
     ],
     "status": "current",
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/Plato",
+    "source": "https://www.esa.int/missions/about-us/directorates/science/plato",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Pre-launch verification / space photometry",
-    "reviewed": "4 November 2026",
+    "phase": "Pre-launch preparation following environmental verification",
+    "reviewed": "5 December 2026",
     "partial": false,
     "overview": {
       "context": "PLATO (PLAnetary Transits and Oscillations of stars) is the European Space Agency’s exoplanet-hunting mission. It will monitor the light from more than 200,000 stars, looking for the slight, periodic dimming produced when a planet crosses in front of its star. The same precise measurements will reveal stellar oscillations, allowing astronomers to investigate the structure and age of the stars that host planetary systems.",
       "objectives": "PLATO aims to find and characterise rocky planets, including Earth-sized worlds in orbits extending into the habitable zones of Sun-like stars. Transit light curves provide planetary radii; complementary ground-based radial-velocity observations can provide masses and hence densities. Asteroseismology helps establish the ages and other fundamental properties of host stars. Combining these measurements will clarify how planetary systems form and evolve.",
       "optics": "PLATO carries 26 wide-field, refractive telescope cameras on a common optical bench: 24 normal cameras arranged in four groups and two fast cameras. Normal cameras collect measurements every 25 seconds, while fast cameras operate at 2.5-second cadence. The array covers more than 2,000 square degrees simultaneously. Achieving precise, stable photometry requires careful optical design, alignment, focus control and verification of structural, thermal and optical behaviour.",
-      "development": "PLATO’s spacecraft assembly was completed in October 2025. It passed an extensive thermal-vacuum test campaign in ESA’s Large Space Simulator in April 2026, with analysis and further verification continuing before launch. ESA currently plans launch aboard Ariane 6 in April 2027, followed by operations near the Sun–Earth L2 point. PLATO has not yet begun astronomical observations; the scientific capabilities described here are mission goals, not on-orbit results."
+      "development": "The spacecraft was completed in October 2025. Thermal-vacuum testing was successfully completed in April 2026, followed by electromagnetic compatibility testing reported by ESA in July 2026. ESA’s current mission page lists a planned launch in April 2027 aboard Ariane 6, followed by operations in a halo orbit around the Sun–Earth L2 point. PLATO is still in pre-launch preparation; its scientific capabilities are mission goals, not flight results."
     },
     "figures": [
       {
@@ -984,55 +992,6 @@ window.ADOPT_PROJECTS = [
     "partial": false
   },
   {
-    "id": "einstein-telescope",
-    "name": "Einstein Telescope",
-    "category": "Space & observatories",
-    "telescope": "Proposed underground gravitational-wave observatory",
-    "accent": "violet",
-    "icon": "✧",
-    "overline": "Gravitational-wave astronomy · Future infrastructure",
-    "blurb": "A next-generation underground observatory for signals from cosmic mergers.",
-    "description": "The Einstein Telescope is a proposed European, third-generation gravitational-wave observatory. Its extremely sensitive laser interferometers are designed to detect the tiny changes in distance caused by passing gravitational waves, extending observations much farther into the Universe.",
-    "science": [
-      "Investigating collisions of black holes and neutron stars.",
-      "Testing gravity and the behaviour of matter under extreme conditions.",
-      "Studying cosmic history and triggering multi-messenger follow-up."
-    ],
-    "technical": "Design studies investigate underground interferometers, ultra-stable laser optics, cryogenic mirrors, advanced quantum-noise suppression and vibration isolation. In 2026 both a 10-km triangular design and a pair of 15-km L-shaped detectors remain under consideration.",
-    "specs": [
-      [
-        "Configuration",
-        "10-km triangle or 2 × 15-km L shapes under study"
-      ],
-      [
-        "Environment",
-        "Underground low-vibration infrastructure"
-      ],
-      [
-        "Optics",
-        "Laser interferometry; cryogenic technologies"
-      ]
-    ],
-    "contribution": "Optical measurement and precision instrumentation connect this research area with the group’s interests. The official project website describes the observatory and its collaboration.",
-    "refs": [
-      [
-        "Einstein Telescope organisation",
-        "https://einsteintelescope.eu/"
-      ],
-      [
-        "2026 detector geometry comparison",
-        "https://einsteintelescope.eu/news/over-200-contributors-deliver-einstein-telescope-geometry-comparison-report/"
-      ]
-    ],
-    "status": "current",
-    "source": "https://einsteintelescope.eu/",
-    "pending": false,
-    "contributionHeading": "Research context",
-    "phase": "Observatory development",
-    "reviewed": "31 October 2026",
-    "partial": false
-  },
-  {
     "id": "lbcmos",
     "name": "LBCmos",
     "category": "Instrumentation",
@@ -1319,50 +1278,5 @@ window.ADOPT_PROJECTS = [
         "source": "https://www.esa.int/ESA_Multimedia/Images/2018/08/Cheops_telescope"
       }
     ]
-  },
-  {
-    "id": "plato-2-0",
-    "name": "PLATO 2.0",
-    "status": "past",
-    "category": "Past projects",
-    "telescope": "Earlier ESA PLATO mission design phase",
-    "accent": "coral",
-    "icon": "⌁",
-    "overline": "Previous involvement · Historical mission concept",
-    "blurb": "The earlier PLATO 2.0 development concept preceding today’s ESA PLATO configuration.",
-    "description": "PLATO 2.0 was an earlier programme name and design phase within the development of ESA’s exoplanet photometry mission. Historic presentations discussed optical camera architectures that were subsequently revised; it is not a separate contemporary space mission alongside PLATO.",
-    "science": [
-      "Planning wide-field transit searches for Earth-like planets around bright stars.",
-      "Defining stellar-oscillation science to measure host-star properties.",
-      "Developing camera optical systems and early instrument requirements."
-    ],
-    "technical": "Earlier PLATO 2.0 literature included studies with more cameras than the present 26-camera PLATO baseline. Historical figures must not be mistaken for the current design: the active PLATO project page provides today’s ESA specifications.",
-    "specs": [
-      [
-        "Project type",
-        "Historical PLATO design/programme phase"
-      ],
-      [
-        "Current successor",
-        "ESA PLATO mission (26-camera baseline)"
-      ]
-    ],
-    "contribution": "This entry documents the earlier optical-development and mission-preparation context. See PLATO for the current instrument design.",
-    "refs": [
-      [
-        "Historical INAF article on PLATO 2.0",
-        "https://www.media.inaf.it/2014/12/02/a-taormina-va-in-scena-plato/"
-      ],
-      [
-        "ESA current PLATO mission",
-        "https://www.esa.int/Science_Exploration/Space_Science/Plato"
-      ]
-    ],
-    "source": "https://www.media.inaf.it/2014/12/02/a-taormina-va-in-scena-plato/",
-    "pending": false,
-    "contributionHeading": "Research context",
-    "phase": "Previous group involvement",
-    "reviewed": "31 October 2026",
-    "partial": false
   }
 ];

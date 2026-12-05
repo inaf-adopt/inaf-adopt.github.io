@@ -87,9 +87,9 @@ window.ADOPT_PEOPLE = [
   {
     "id": "federico-battaini",
     "name": "Federico Battaini",
-    "role": "Doctoral researcher · INAF-associated",
+    "role": "Technologist · INAF Padova",
     "tag": "Instrumentation",
-    "bio": "Research contributor to adaptive-optics test benches and astronomical instrumentation, including MATTO and SOXS.",
+    "bio": "Technologist working on adaptive-optics test benches and astronomical instrumentation, including MATTO and SOXS.",
     "projects": [
       "MATTO",
       "SOXS"
@@ -106,7 +106,7 @@ window.ADOPT_PEOPLE = [
     ],
     "photo": "",
     "photoCredit": "",
-    "longBio": "Federico contributes to optical-instrument assembly, integration and verification, including SOXS at the New Technology Telescope. He has co-authored work on integrating and verifying the SOXS Common Path and participates in the wider MATTO laboratory collaboration. His research connects practical optomechanical testing with the commissioning of astronomical instruments.",
+    "longBio": "Federico Battaini is a technologist at INAF – Osservatorio Astronomico di Padova. He successfully defended his PhD thesis on 17 July 2026, entitled “Astronomical Instruments, from 4 to 40-meters-class Telescopes. Design, Assembly, Integration and Validation: challenges and tools.” Federico contributes to optical-instrument assembly, integration and verification, including SOXS at the New Technology Telescope. He has co-authored work on integrating and verifying the SOXS Common Path and participates in the wider MATTO laboratory collaboration. His research connects practical optomechanical testing with the commissioning of astronomical instruments.",
     "orcid": "0000-0002-6146-0364",
     "orcidSource": "https://doi.org/10.1051/0004-6361/202452832"
   },

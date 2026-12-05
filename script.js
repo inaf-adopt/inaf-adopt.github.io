@@ -178,6 +178,50 @@
   }
   const featured=document.querySelector('[data-featured-projects]');
   if(featured){featured.innerHTML=['mavis','morfeo','soxs'].map(id=>currentProjects.find(p=>p.id===id)).filter(Boolean).map(projectCard).join('');protectProperNames(featured);}
+  // Lifecycle grouping is independent of historical group-involvement metadata.
+  const lifecycleSections=document.querySelectorAll('[data-project-lifecycle]');
+  if(lifecycleSections.length){
+    const lifecycleById={
+      shark:'delivered', cheops:'delivered',
+      mavis:'ongoing', morfeo:'ongoing', nirvana:'ongoing', plato:'ongoing',
+      vstpol:'ongoing', soxs:'ongoing', 'micado-science':'ongoing', 'einstein-telescope':'ongoing',
+      ekarus:'rd', mezzocielo:'rd', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'rd',
+      'linc-nirvana':'past', waterfall:'past', 'plato-2-0':'past'
+    };
+    const labels={ongoing:'ONGOING PROJECT',delivered:'DELIVERED INSTRUMENT',rd:'RESEARCH & DEVELOPMENT',past:'PREVIOUS INVOLVEMENT'};
+    const lifecycle=p=>lifecycleById[p.id]||(p.status==='past'?'past':'ongoing');
+    const directory=document.querySelector('.projects-directory');
+    const count=directory.querySelector('[data-project-count]');
+    const topic=directory.querySelector('[data-project-topic]');
+    let active='All';
+    function renderLifecycle(){
+      let total=0;
+      lifecycleSections.forEach(section=>{
+        const key=section.dataset.projectLifecycle;
+        const entries=proj.filter(p=>lifecycle(p)===key && (active==='All'||active===key) && (!topic||topic.value==='All'||p.category===topic.value));
+        const grid=section.querySelector('[data-lifecycle-grid]');
+        grid.innerHTML=entries.map((p,i)=>projectCard(p,i).replace(/(<span class="art-mini">)[^<]*(<\/span>)/, '$1'+labels[key]+'$2')).join('');
+        section.hidden=entries.length===0;
+        section.querySelector('[data-lifecycle-total]').textContent=entries.length+' '+(entries.length===1?'project':'projects');
+        total+=entries.length;
+        protectProperNames(grid);
+      });
+      count.textContent='Showing '+total+' of '+proj.length+' projects';
+      directory.querySelector('[data-project-empty]').hidden=total!==0;
+      observeReveals();
+    }
+    directory.querySelectorAll('[data-lifecycle-filter]').forEach(button=>button.addEventListener('click',()=>{
+      active=button.dataset.lifecycleFilter;
+      directory.querySelectorAll('[data-lifecycle-filter]').forEach(el=>{
+        const selected=el===button;
+        el.classList.toggle('active',selected);
+        el.setAttribute('aria-pressed',String(selected));
+      });
+      renderLifecycle();
+    }));
+    topic?.addEventListener('change',renderLifecycle);
+    renderLifecycle();
+  }
   const grid=document.querySelector('[data-project-grid]');
   const pastGrid=document.querySelector('[data-past-project-grid]');
   if(grid&&pastGrid){

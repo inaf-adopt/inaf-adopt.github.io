@@ -185,7 +185,7 @@
       shark:'delivered', cheops:'delivered',
       mavis:'ongoing', morfeo:'ongoing', nirvana:'ongoing', plato:'ongoing',
       vstpol:'ongoing', soxs:'ongoing', 'micado-science':'ongoing',
-      ekarus:'rd', mezzocielo:'rd', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'rd',
+      ekarus:'rd', mezzocielo:'ongoing', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'ongoing',
       'linc-nirvana':'past', waterfall:'past'
     };
     const labels={ongoing:'ONGOING PROJECT',delivered:'DELIVERED INSTRUMENT',rd:'RESEARCH & DEVELOPMENT',past:'PREVIOUS INVOLVEMENT'};

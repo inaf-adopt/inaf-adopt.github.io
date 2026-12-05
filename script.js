@@ -242,6 +242,21 @@
     }));
     render('All');
   }
+  // All project layouts use the same membership source, including static pages.
+  const projectTeamMembers=project=>people.filter(person=>(person.projects||[]).some(name=>name.toLowerCase()===project.name.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+  const projectTeamEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const projectTeamMarkup=project=>{
+    const members=projectTeamMembers(project);
+    return members.length?`<div class="project-team"><h3>People connected with this work</h3><ul>${members.map(person=>`<li><a href="${encodeURIComponent(person.id)}.html" class="notranslate" translate="no">${projectTeamEscape(person.name)}</a></li>`).join('')}</ul></div>`:'';
+  };
+  document.querySelectorAll('.project-detail-static[data-project-id]').forEach(page=>{
+    const project=proj.find(p=>p.id===page.dataset.projectId);
+    const target=page.querySelector('.project-knowledge-main');
+    if(!project||!target)return;
+    target.querySelectorAll('.project-team').forEach(el=>el.remove());
+    target.insertAdjacentHTML('beforeend',projectTeamMarkup(project));
+    protectProperNames(target);
+  });
   const detail=document.querySelector('[data-project-detail]');
   if(detail){
     const requestedId=detail.dataset.projectId||new URLSearchParams(location.search).get('id');
@@ -281,8 +296,7 @@
       const specs=Array.isArray(p.specs)&&p.specs.length
         ?`<dl class="project-specs">${p.specs.map(([name,value])=>`<div><dt>${escapeText(name)}</dt><dd>${escapeText(value)}</dd></div>`).join('')}</dl>`
         :'';
-      const associatedPeople=people.filter(person=>(person.projects||[]).some(name=>name.toLowerCase()===p.name.toLowerCase()));
-      const teamLinks=associatedPeople.length?`<div class="project-team"><h3>People connected with this work</h3><ul>${associatedPeople.map(person=>`<li><a href="${encodeURIComponent(person.id)}.html">${escapeText(person.name)}</a></li>`).join('')}</ul></div>`:'';
+      const teamLinks=projectTeamMarkup(p);
       const references=(p.refs||[]).map(([name,url])=>referenceLink(name,url)).filter(Boolean);
       if(!references.length && p.source) references.push(referenceLink('Project reference',p.source));
       const links=references.length?`<ul class="project-source-list">${references.join('')}</ul>`:'<p>No official project webpage has been confirmed for this entry yet.</p>';

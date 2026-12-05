@@ -290,7 +290,8 @@ window.ADOPT_PEOPLE = [
     ],
     "photo": "",
     "photoCredit": "",
-    "longBio": "Luca participates in studies of space-object surveillance and characterisation. His research considers how optical polarimetry can help identify or describe the properties of geostationary satellites and other objects in orbit. His role illustrates the application of astronomical measurement techniques beyond traditional celestial science targets."
+    "longBio": "Luca participates in studies of space-object surveillance and characterisation. His research considers how optical polarimetry can help identify or describe the properties of geostationary satellites and other objects in orbit. His role illustrates the application of astronomical measurement techniques beyond traditional celestial science targets.",
+    "orcid": ""
   },
   {
     "id": "marco-dima",

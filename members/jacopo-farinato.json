@@ -18,6 +18,7 @@
   "projects": [
     "SHARK-NIR",
     "PLATO",
-    "MORFEO"
+    "MORFEO",
+    "CHEOPS"
   ]
 }

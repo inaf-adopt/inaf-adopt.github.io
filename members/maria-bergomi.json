@@ -18,6 +18,7 @@
   "projects": [
     "SHARK-NIR",
     "MAVIS",
-    "MORFEO"
+    "MORFEO",
+    "CHEOPS"
   ]
 }

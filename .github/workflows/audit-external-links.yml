@@ -1,0 +1,20 @@
+name: Audit external links (advisory)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-external-links.py'
+      - '.github/workflows/audit-external-links.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check external links and deployment
+        run: python3 -u scripts/audit-external-links.py

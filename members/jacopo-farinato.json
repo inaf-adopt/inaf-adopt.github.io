@@ -19,6 +19,13 @@
     "SHARK-NIR",
     "PLATO",
     "MORFEO",
-    "CHEOPS"
+    "CHEOPS",
+    "VSTPol",
+    "EKARUS",
+    "MATTO",
+    "MezzoCielo",
+    "TDT",
+    "INGOT",
+    "LBCmos"
   ]
 }

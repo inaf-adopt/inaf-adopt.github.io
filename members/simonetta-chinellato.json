@@ -18,6 +18,7 @@
   "projects": [
     "PLATO",
     "SHARK-NIR",
-    "MAVIS"
+    "MAVIS",
+    "MORFEO"
   ]
 }

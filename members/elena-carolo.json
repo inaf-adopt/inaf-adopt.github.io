@@ -18,6 +18,8 @@
   "projects": [
     "SHARK-NIR",
     "MAVIS",
-    "MORFEO"
+    "MORFEO",
+    "EKARUS",
+    "MezzoCielo"
   ]
 }

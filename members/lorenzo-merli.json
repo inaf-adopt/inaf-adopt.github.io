@@ -12,6 +12,8 @@
     }
   ],
   "projects": [
-    "MATTO"
+    "MATTO",
+    "SHARK-NIR",
+    "EKARUS"
   ]
 }

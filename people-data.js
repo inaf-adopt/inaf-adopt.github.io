@@ -8,7 +8,12 @@ window.ADOPT_PEOPLE = [
     "bio": "Works on adaptive-optics development, simulations and instrument science, including the MORFEO programme.",
     "projects": [
       "MORFEO",
-      "MATTO"
+      "MATTO",
+      "NIRVANA-VIS",
+      "Space Debris",
+      "INGOT",
+      "TDT",
+      "MezzoCielo"
     ],
     "links": [
       {
@@ -65,7 +70,9 @@ window.ADOPT_PEOPLE = [
     "projects": [
       "MATTO",
       "MORFEO",
-      "EKARUS"
+      "EKARUS",
+      "INGOT",
+      "MezzoCielo"
     ],
     "links": [
       {
@@ -92,7 +99,11 @@ window.ADOPT_PEOPLE = [
     "bio": "Technologist working on adaptive-optics test benches and astronomical instrumentation, including MATTO and SOXS.",
     "projects": [
       "MATTO",
-      "SOXS"
+      "SOXS",
+      "MORFEO",
+      "MezzoCielo",
+      "LBCmos",
+      "INGOT"
     ],
     "links": [
       {
@@ -120,7 +131,9 @@ window.ADOPT_PEOPLE = [
       "SHARK-NIR",
       "MAVIS",
       "MORFEO",
-      "CHEOPS"
+      "CHEOPS",
+      "NIRVANA-VIS",
+      "INGOT"
     ],
     "links": [
       {
@@ -202,7 +215,9 @@ window.ADOPT_PEOPLE = [
     "projects": [
       "SHARK-NIR",
       "MAVIS",
-      "MORFEO"
+      "MORFEO",
+      "EKARUS",
+      "MezzoCielo"
     ],
     "links": [
       {
@@ -228,7 +243,11 @@ window.ADOPT_PEOPLE = [
     "bio": "Works with the MAVIS adaptive-optics team and the MATTO multi-conjugate adaptive-optics test facility.",
     "projects": [
       "MAVIS",
-      "MATTO"
+      "MATTO",
+      "NIRVANA-VIS",
+      "MezzoCielo",
+      "SHARK-NIR",
+      "EKARUS"
     ],
     "links": [
       {
@@ -255,7 +274,8 @@ window.ADOPT_PEOPLE = [
     "projects": [
       "PLATO",
       "SHARK-NIR",
-      "MAVIS"
+      "MAVIS",
+      "MORFEO"
     ],
     "links": [
       {
@@ -280,7 +300,10 @@ window.ADOPT_PEOPLE = [
     "tag": "Observational astronomy",
     "bio": "Participates in space-surveillance research, including optical polarimetry for characterising geostationary satellites.",
     "projects": [
-      "Space Debris"
+      "Space Debris",
+      "NIRVANA-VIS",
+      "EKARUS",
+      "MORFEO"
     ],
     "links": [
       {
@@ -303,7 +326,8 @@ window.ADOPT_PEOPLE = [
       "INGOT",
       "MezzoCielo",
       "Space Debris",
-      "CHEOPS"
+      "CHEOPS",
+      "NIRVANA-VIS"
     ],
     "links": [
       {
@@ -331,7 +355,11 @@ window.ADOPT_PEOPLE = [
       "INGOT",
       "MATTO",
       "SHARK-NIR",
-      "SOXS"
+      "SOXS",
+      "VSTPol",
+      "MORFEO",
+      "MezzoCielo",
+      "EKARUS"
     ],
     "links": [
       {
@@ -361,7 +389,9 @@ window.ADOPT_PEOPLE = [
     "bio": "Studies the optomechanical design, optical materials and performance of the MezzoCielo telescope concept.",
     "projects": [
       "MezzoCielo",
-      "SOXS"
+      "SOXS",
+      "NIRVANA-VIS",
+      "EKARUS"
     ],
     "links": [
       {
@@ -385,7 +415,14 @@ window.ADOPT_PEOPLE = [
       "SHARK-NIR",
       "PLATO",
       "MORFEO",
-      "CHEOPS"
+      "CHEOPS",
+      "VSTPol",
+      "EKARUS",
+      "MATTO",
+      "MezzoCielo",
+      "TDT",
+      "INGOT",
+      "LBCmos"
     ],
     "links": [
       {
@@ -411,7 +448,8 @@ window.ADOPT_PEOPLE = [
     "bio": "Research on the Ingot laser-guide-star wavefront sensor, alongside SHARK-NIR instrumentation and science communication.",
     "projects": [
       "INGOT",
-      "SHARK-NIR"
+      "SHARK-NIR",
+      "MATTO"
     ],
     "links": [
       {
@@ -443,7 +481,11 @@ window.ADOPT_PEOPLE = [
       "MAVIS",
       "MATTO",
       "SHARK-NIR",
-      "CHEOPS"
+      "CHEOPS",
+      "EKARUS",
+      "MezzoCielo",
+      "NIRVANA-VIS",
+      "INGOT"
     ],
     "links": [
       {
@@ -522,7 +564,8 @@ window.ADOPT_PEOPLE = [
       "PLATO",
       "MORFEO",
       "MezzoCielo",
-      "CHEOPS"
+      "CHEOPS",
+      "VSTPol"
     ],
     "links": [
       {
@@ -550,7 +593,9 @@ window.ADOPT_PEOPLE = [
       "SHARK-NIR",
       "MORFEO",
       "MAVIS",
-      "CHEOPS"
+      "CHEOPS",
+      "NIRVANA-VIS",
+      "MezzoCielo"
     ],
     "links": [
       {
@@ -575,7 +620,9 @@ window.ADOPT_PEOPLE = [
     "tag": "Adaptive-optics research",
     "bio": "Research contributor to multi-conjugate adaptive-optics test-bench development, including MATTO.",
     "projects": [
-      "MATTO"
+      "MATTO",
+      "SHARK-NIR",
+      "EKARUS"
     ],
     "links": [
       {
@@ -673,7 +720,9 @@ window.ADOPT_PEOPLE = [
     "projects": [
       "MATTO",
       "SHARK-NIR",
-      "MAVIS"
+      "MAVIS",
+      "TDT",
+      "NIRVANA-VIS"
     ],
     "links": [
       {
@@ -701,7 +750,9 @@ window.ADOPT_PEOPLE = [
       "MAVIS",
       "PLATO",
       "INGOT",
-      "CHEOPS"
+      "CHEOPS",
+      "MATTO",
+      "MezzoCielo"
     ],
     "links": [
       {

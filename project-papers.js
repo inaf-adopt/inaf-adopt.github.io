@@ -743,50 +743,6 @@ window.ADOPT_PROJECT_PAPERS = {
     "foundational": [],
     "note": "TDT has multiple possible meanings. Papers will be added after the ADOPT-specific project is confirmed."
   },
-  "micado-science": {
-    "recent": [
-      {
-        "title": "The MICADO first light imager for the ELT: simulated observations of star forming clumps at cosmic noon",
-        "authors": "Simioni et al.",
-        "year": 2026,
-        "type": "Journal paper",
-        "url": "https://doi.org/10.1093/mnras/stag1714",
-        "doi": "10.1093/mnras/stag1714"
-      },
-      {
-        "title": "Towards First Light for MICADO: Validation of the PSF-R service with real data",
-        "authors": "Simioni et al.",
-        "year": 2026,
-        "type": "Preprint",
-        "url": "https://arxiv.org/abs/2609.11594"
-      },
-      {
-        "title": "The MICADO first light imager for the ELT: the PSF Reconstruction Software",
-        "authors": "Grazian et al.",
-        "year": 2026,
-        "type": "Preprint",
-        "url": "https://arxiv.org/abs/2609.11593"
-      }
-    ],
-    "foundational": [
-      {
-        "title": "The MICADO first light imager for the ELT: overview and current status",
-        "authors": "Sturm et al.",
-        "year": 2024,
-        "type": "Conference paper",
-        "url": "https://doi.org/10.1117/12.3017752",
-        "doi": "10.1117/12.3017752"
-      },
-      {
-        "title": "The MICADO first light imager for the ELT: overview, operation, simulation",
-        "authors": "Davies et al.",
-        "year": 2018,
-        "type": "Conference paper",
-        "url": "https://doi.org/10.1117/12.2311483",
-        "doi": "10.1117/12.2311483"
-      }
-    ]
-  },
   "haydin": {
     "recent": [],
     "foundational": [],
@@ -1122,11 +1078,6 @@ window.ADOPT_PUBLICATION_AUTHORSHIP = {
     ],
     "members": [
       {
-        "memberId": "matteo-simioni",
-        "name": "Matteo Simioni",
-        "position": 1
-      },
-      {
         "memberId": "carmelo-arcidiacono",
         "name": "Carmelo Arcidiacono",
         "position": 2
@@ -1240,11 +1191,6 @@ window.ADOPT_PUBLICATION_AUTHORSHIP = {
     ],
     "source": "https://arxiv.org/abs/2609.11594",
     "members": [
-      {
-        "memberId": "matteo-simioni",
-        "name": "Matteo Simioni",
-        "position": 1
-      },
       {
         "memberId": "luca-cortese",
         "name": "Luca Cortese",

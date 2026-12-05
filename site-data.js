@@ -943,55 +943,6 @@ window.ADOPT_PROJECTS = [
     "reviewed": "31 October 2026"
   },
   {
-    "id": "micado-science",
-    "name": "MICADO Science",
-    "category": "Space & observatories",
-    "telescope": "ESO Extremely Large Telescope",
-    "accent": "coral",
-    "icon": "⌁",
-    "overline": "ELT · High-resolution infrared science",
-    "blurb": "Scientific opportunities enabled by the MICADO infrared imager and MORFEO.",
-    "description": "MICADO is the high-resolution near-infrared camera and spectrograph planned for the ELT. Working with adaptive-optics correction from MORFEO, it is designed for exceptionally sharp imaging, accurate astrometry, coronagraphy and spectroscopy.",
-    "science": [
-      "Measuring precise motions of stars near the Galactic Centre.",
-      "Resolving stellar populations and star formation in nearby and distant galaxies.",
-      "Characterising exoplanets, disks and compact environments through high-resolution imaging."
-    ],
-    "technical": "MICADO includes high- and low-resolution imaging, near-infrared filters, coronagraphic capabilities and slit spectroscopy. The system uses a cryogenic opto-mechanical assembly and a nine-detector array.",
-    "specs": [
-      [
-        "Wavelength",
-        "0.8–2.4 µm"
-      ],
-      [
-        "Imager field",
-        "50.5 × 50.5 arcsec (wide); 19 × 19 arcsec (narrow)"
-      ],
-      [
-        "Pixel scales",
-        "4 mas and 1.5 mas/pixel"
-      ],
-      [
-        "Astrometric requirement",
-        "50 µas relative precision"
-      ]
-    ],
-    "contribution": "Research interests include reconstruction of the point-spread function: the way a point source appears in an image. This supports the interpretation of observations corrected by adaptive optics.",
-    "refs": [
-      [
-        "ESO MICADO specifications and science",
-        "https://elt.eso.org/instrument/MICADO/"
-      ]
-    ],
-    "status": "current",
-    "source": "https://elt.eso.org/instrument/MICADO/",
-    "pending": false,
-    "contributionHeading": "Our contribution",
-    "phase": "Science preparation",
-    "reviewed": "31 October 2026",
-    "partial": false
-  },
-  {
     "id": "lbcmos",
     "name": "LBCmos",
     "category": "Instrumentation",

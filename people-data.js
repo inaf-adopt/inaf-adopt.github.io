@@ -688,8 +688,7 @@ window.ADOPT_PEOPLE = [
     "tag": "Optical alignment",
     "bio": "Studies calibration and non-common-path aberration characterisation for NIRVANA-VIS, with wider adaptive-optics testing interests.",
     "projects": [
-      "NIRVANA-VIS",
-      "MAVIS"
+      "NIRVANA-VIS"
     ],
     "links": [
       {

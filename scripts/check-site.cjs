@@ -29,6 +29,7 @@ for(const project of projects){
 }
 const records=window.ADOPT_SEARCH_INDEX||[];
 const indexedUrls=records.map(r=>r.url);
+for(const url of indexedUrls)assert(fs.existsSync(path.join(root,url)),'Missing search target: '+url);
 assert.equal(new Set(indexedUrls).size,indexedUrls.length,'Duplicate search URLs');
 for(const url of indexedUrls)assert(!ids.has(url.replace(/\.html$/,''))&&!/^project-/.test(url),'Search index duplicates dynamic record: '+url);
 for(const pub of window.ADOPT_MEMBER_PUBLICATIONS||[]){

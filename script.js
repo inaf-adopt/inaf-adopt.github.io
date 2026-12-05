@@ -140,16 +140,11 @@
     const peopleEmpty=document.querySelector('[data-people-empty]');
     const initials=(name)=>name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('');
     const clean=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const projectNameToId={
-      'SHARK-NIR':'shark','MAVIS':'mavis','MORFEO':'morfeo','EKARUS':'ekarus','Mezzocielo':'mezzocielo',
-      'MATTO':'matto','NIRVANA-VIS':'nirvana','PLATO':'plato','VSTPol':'vstpol','INGOT':'ingot','SOXS':'soxs',
-      'Space Debris':'space-debris','TRACE-AO':'trace-ao','OSCAR':'oscar','TDT':'tdt',
-      'HAYDIN':'haydin','LBCmos':'lbcmos','LINC-NIRVANA':'linc-nirvana'
-    };
+    const projectNameToId=Object.fromEntries((window.ADOPT_PROJECTS||[]).map(p=>[p.name.toLocaleLowerCase('en'),p.id]));
     function personCard(p){
       const safeName=clean(p.name),letters=clean(initials(p.name));
       const photo=p.photo?`<img class="team-photo" src="${clean(p.directoryPhoto||p.photo)}" alt="Portrait of ${safeName}" loading="lazy" decoding="async"${p.photoPosition?` style="object-position:${clean(p.photoPosition)}"`:''} onerror="this.hidden=true;this.parentElement.classList.add('photo-unavailable')"/>`:'';
-      const chips=(p.projects||[]).slice(0,5).map(name=>{const id=projectNameToId[name];return id?`<a class="team-chip notranslate" translate="no" href="project-${encodeURIComponent(id)}.html">${clean(name)}</a>`:`<span class="team-chip notranslate" translate="no">${clean(name)}</span>`}).join('');
+      const chips=(p.projects||[]).slice(0,5).map(name=>{const id=projectNameToId[name.toLocaleLowerCase('en')];return id?`<a class="team-chip notranslate" translate="no" href="project-${encodeURIComponent(id)}.html">${clean(name)}</a>`:`<span class="team-chip notranslate" translate="no">${clean(name)}</span>`}).join('');
       const refs=(p.links||[]).slice(0,4).filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a class="team-reference" href="${clean(x.url)}" target="_blank" rel="noopener noreferrer">${clean(x.label)}<span aria-hidden="true"> ↗</span></a>`).join('');
       const orcidCard=p.orcid?`<a class="team-reference team-orcid-link" href="https://orcid.org/${clean(p.orcid)}" target="_blank" rel="noopener noreferrer" aria-label="ORCiD profile for ${safeName}">ORCiD <span aria-hidden="true">↗</span></a>`:'';
       const more=`<a class="team-profile-link" href="${encodeURIComponent(p.id)}.html">View profile <span aria-hidden="true">→</span></a>`;

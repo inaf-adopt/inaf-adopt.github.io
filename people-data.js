@@ -634,33 +634,6 @@ window.ADOPT_PEOPLE = [
     "orcidSource": "https://pub.orcid.org/v3.0/0009-0003-4546-8301/record"
   },
   {
-    "id": "matteo-simioni",
-    "hideFromDirectory": true,
-    "name": "Matteo Simioni",
-    "role": "Research fellow · INAF Padova",
-    "tag": "AO science & surveillance",
-    "bio": "Studies adaptive-optics point-spread-function reconstruction and optical surveillance of space objects.",
-    "projects": [
-      "MICADO Science",
-      "Space Debris"
-    ],
-    "links": [
-      {
-        "label": "INAF research profile",
-        "url": "https://openaccess.inaf.it/entities/person/81c61001-227a-47a1-93a5-c190757549d9"
-      },
-      {
-        "label": "Space surveillance programme",
-        "url": "https://indico.ict.inaf.it/event/2923/timetable/"
-      }
-    ],
-    "photo": "",
-    "photoCredit": "",
-    "longBio": "Matteo is a research fellow associated with INAF Padova. His research includes adaptive-optics point-spread-function reconstruction and methods for interpreting images corrected by complex AO systems. He also works on optical observation and analysis of artificial objects in Earth orbit.",
-    "orcid": "0000-0002-8830-1259",
-    "orcidSource": "https://doi.org/10.1093/mnras/stag1714"
-  },
-  {
     "id": "remon-vangaalen",
     "name": "Remon VanGaalen",
     "role": "Doctoral researcher · INAF Padova collaboration",

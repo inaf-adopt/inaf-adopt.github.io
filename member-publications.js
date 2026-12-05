@@ -577,7 +577,6 @@ window.ADOPT_MEMBER_PUBLICATIONS = [
     "year": 2026,
     "type": "Research paper",
     "members": [
-      "matteo-simioni",
       "carmelo-arcidiacono"
     ],
     "authors": "Matteo Simioni, Carmelo Arcidiacono, Andrea Grazian, et al.",
@@ -591,8 +590,7 @@ window.ADOPT_MEMBER_PUBLICATIONS = [
     "type": "Research paper",
     "members": [
       "carmelo-arcidiacono",
-      "roberto-ragazzoni",
-      "matteo-simioni"
+      "roberto-ragazzoni"
     ],
     "authors": "Eckhard Sturm, Richard Davies, João Alves, et al.",
     "source": "https://api.crossref.org/works/10.1117/12.3017752"
@@ -750,8 +748,7 @@ window.ADOPT_MEMBER_PUBLICATIONS = [
     "project": "space-debris",
     "members": [
       "luca-cortese",
-      "carmelo-arcidiacono",
-      "matteo-simioni"
+      "carmelo-arcidiacono"
     ],
     "source": "https://amostech.space/year/2026/polarimetric-signatures-for-geo-satellite-characterization-experimental-campaign-and-modeling/"
   },

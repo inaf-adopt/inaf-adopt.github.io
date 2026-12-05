@@ -33,7 +33,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "mamoon-asghar",
     "name": "Mamoon Asghar",
-    "role": "Doctoral researcher · University of Padova",
+    "role": "Doctoral researcher · University of Padova · INAF-Padova",
     "tag": "Optics & instrumentation",
     "bio": "Contributes to EKARUS adaptive-optics instrumentation, opto-mechanical design, telescope pointing calibration, on-sky commissioning and optical simulations.",
     "projects": [
@@ -167,7 +167,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "mohamed-bournane",
     "name": "Mohamed Bournane",
-    "role": "Doctoral researcher · University of Padova / INAF collaboration",
+    "role": "Doctoral researcher · University of Padova · INAF-Padova",
     "tag": "Optical design",
     "bio": "Research focuses on optical corrector design for the MezzoCielo wide-field telescope demonstrator.",
     "projects": [
@@ -223,7 +223,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "paolo-cerpelloni",
     "name": "Paolo Cerpelloni",
-    "role": "Research contributor · INAF Padova",
+    "role": "Doctoral researcher · University of Padova · INAF-Padova",
     "tag": "Adaptive optics",
     "bio": "Works with the MAVIS adaptive-optics team and the MATTO multi-conjugate adaptive-optics test facility.",
     "projects": [
@@ -276,7 +276,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "luca-cortese",
     "name": "Luca Cortese",
-    "role": "Research contributor · University of Padova",
+    "role": "Doctoral researcher · University of Padova · INAF-Padova",
     "tag": "Observational astronomy",
     "bio": "Participates in space-surveillance research, including optical polarimetry for characterising geostationary satellites.",
     "projects": [
@@ -405,7 +405,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "tania-sofia-gomes-machado",
     "name": "Tania Sofia Gomes Machado",
-    "role": "Research contributor · INAF / University of Padova",
+    "role": "Doctoral researcher · University of Padova · INAF-Padova",
     "tag": "Wavefront sensing",
     "bio": "Research on the Ingot laser-guide-star wavefront sensor, alongside SHARK-NIR instrumentation and science communication.",
     "projects": [
@@ -570,7 +570,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "lorenzo-merli",
     "name": "Lorenzo Merli",
-    "role": "Research contributor · University of Padova",
+    "role": "Researcher · INAF-Padova",
     "tag": "Adaptive-optics research",
     "bio": "Research contributor to multi-conjugate adaptive-optics test-bench development, including MATTO.",
     "projects": [
@@ -636,7 +636,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "remon-vangaalen",
     "name": "Remon VanGaalen",
-    "role": "Doctoral researcher · INAF Padova collaboration",
+    "role": "Doctoral researcher · University of Padova · INAF-Padova",
     "tag": "Optical alignment",
     "bio": "Studies calibration and non-common-path aberration characterisation for NIRVANA-VIS, with wider adaptive-optics testing interests.",
     "projects": [

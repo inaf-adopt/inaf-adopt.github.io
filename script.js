@@ -143,7 +143,7 @@
     const projectNameToId={
       'SHARK-NIR':'shark','MAVIS':'mavis','MORFEO':'morfeo','EKARUS':'ekarus','Mezzocielo':'mezzocielo',
       'MATTO':'matto','NIRVANA-VIS':'nirvana','PLATO':'plato','VSTPol':'vstpol','INGOT':'ingot','SOXS':'soxs',
-      'Space Debris':'space-debris','TRACE-AO':'trace-ao','OSCAR':'oscar','TDT':'tdt','MICADO Science':'micado-science',
+      'Space Debris':'space-debris','TRACE-AO':'trace-ao','OSCAR':'oscar','TDT':'tdt',
       'HAYDIN':'haydin','LBCmos':'lbcmos','LINC-NIRVANA':'linc-nirvana'
     };
     function personCard(p){
@@ -184,7 +184,7 @@
     const lifecycleById={
       shark:'delivered', cheops:'delivered',
       mavis:'ongoing', morfeo:'ongoing', nirvana:'ongoing', plato:'ongoing',
-      vstpol:'ongoing', soxs:'ongoing', 'micado-science':'ongoing',
+      vstpol:'ongoing', soxs:'ongoing',
       ekarus:'rd', mezzocielo:'ongoing', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'ongoing',
       'linc-nirvana':'past', waterfall:'past'
     };

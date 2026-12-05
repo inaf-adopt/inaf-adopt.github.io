@@ -493,6 +493,15 @@ window.ADOPT_PROJECT_PAPERS = {
         "url": "https://doi.org/10.1117/12.857237",
         "doi": "10.1117/12.857237",
         "note": "Foundational Padova optical study. Earlier camera counts reflect a historical design, not the final 26-camera baseline."
+      },
+      {
+        "title": "The PLATO 2.0 mission",
+        "authors": "Rauer et al.",
+        "year": 2014,
+        "type": "Journal paper",
+        "url": "https://doi.org/10.1007/s10686-014-9383-4",
+        "doi": "10.1007/s10686-014-9383-4",
+        "context": "Historical mission-design reference; its original title is preserved. Earlier technical configurations are not the current flight baseline."
       }
     ],
     "note": "PLATO is still pre-launch. These are instrument-development and mission-preparation publications, not discoveries made using PLATO flight data."
@@ -778,51 +787,6 @@ window.ADOPT_PROJECT_PAPERS = {
       }
     ]
   },
-  "einstein-telescope": {
-    "recent": [
-      {
-        "title": "A Broadband Room-Temperature Design for the Einstein Telescope",
-        "authors": "Zhang et al.",
-        "year": 2026,
-        "type": "Preprint",
-        "url": "https://arxiv.org/abs/2610.29863",
-        "note": "Preprint proposing an alternative optical design; not an adopted baseline."
-      },
-      {
-        "title": "Assessing the Impact of Instrumental Requirements on the Scientific Performance of the Einstein Telescope",
-        "authors": "Dupletsa et al.",
-        "year": 2026,
-        "type": "Preprint",
-        "url": "https://arxiv.org/abs/2607.27311"
-      },
-      {
-        "title": "The Science of the Einstein Telescope",
-        "authors": "Abac et al.",
-        "year": 2026,
-        "type": "Journal paper",
-        "url": "https://doi.org/10.1088/1475-7516/2026/03/081",
-        "doi": "10.1088/1475-7516/2026/03/081"
-      }
-    ],
-    "foundational": [
-      {
-        "title": "Science case for the Einstein telescope",
-        "authors": "Maggiore et al.",
-        "year": 2020,
-        "type": "Journal paper",
-        "url": "https://doi.org/10.1088/1475-7516/2020/03/050",
-        "doi": "10.1088/1475-7516/2020/03/050"
-      },
-      {
-        "title": "The Einstein Telescope: a third-generation gravitational wave observatory",
-        "authors": "Punturo et al.",
-        "year": 2010,
-        "type": "Journal paper",
-        "url": "https://doi.org/10.1088/0264-9381/27/19/194002",
-        "doi": "10.1088/0264-9381/27/19/194002"
-      }
-    ]
-  },
   "haydin": {
     "recent": [],
     "foundational": [],
@@ -977,20 +941,6 @@ window.ADOPT_PROJECT_PAPERS = {
         "note": "Foundational description of the spacecraft, operations and scientific programme."
       }
     ]
-  },
-  "plato-2-0": {
-    "recent": [],
-    "foundational": [
-      {
-        "title": "The PLATO 2.0 mission",
-        "authors": "Rauer et al.",
-        "year": 2014,
-        "type": "Journal paper",
-        "url": "https://doi.org/10.1007/s10686-014-9383-4",
-        "doi": "10.1007/s10686-014-9383-4"
-      }
-    ],
-    "note": "PLATO 2.0 refers to an earlier mission design phase. Current PLATO papers are listed on the separate PLATO project page, rather than mislabelled as new PLATO 2.0 research."
   }
 };
 

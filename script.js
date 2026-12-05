@@ -144,7 +144,7 @@
       'SHARK-NIR':'shark','MAVIS':'mavis','MORFEO':'morfeo','EKARUS':'ekarus','Mezzocielo':'mezzocielo',
       'MATTO':'matto','NIRVANA-VIS':'nirvana','PLATO':'plato','VSTPol':'vstpol','INGOT':'ingot','SOXS':'soxs',
       'Space Debris':'space-debris','TRACE-AO':'trace-ao','OSCAR':'oscar','TDT':'tdt','MICADO Science':'micado-science',
-      'Einstein Telescope':'einstein-telescope','HAYDIN':'haydin','LBCmos':'lbcmos','LINC-NIRVANA':'linc-nirvana'
+      'HAYDIN':'haydin','LBCmos':'lbcmos','LINC-NIRVANA':'linc-nirvana'
     };
     function personCard(p){
       const safeName=clean(p.name),letters=clean(initials(p.name));
@@ -184,9 +184,9 @@
     const lifecycleById={
       shark:'delivered', cheops:'delivered',
       mavis:'ongoing', morfeo:'ongoing', nirvana:'ongoing', plato:'ongoing',
-      vstpol:'ongoing', soxs:'ongoing', 'micado-science':'ongoing', 'einstein-telescope':'ongoing',
+      vstpol:'ongoing', soxs:'ongoing', 'micado-science':'ongoing',
       ekarus:'rd', mezzocielo:'rd', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'rd',
-      'linc-nirvana':'past', waterfall:'past', 'plato-2-0':'past'
+      'linc-nirvana':'past', waterfall:'past'
     };
     const labels={ongoing:'ONGOING PROJECT',delivered:'DELIVERED INSTRUMENT',rd:'RESEARCH & DEVELOPMENT',past:'PREVIOUS INVOLVEMENT'};
     const lifecycle=p=>lifecycleById[p.id]||(p.status==='past'?'past':'ongoing');
@@ -249,7 +249,8 @@
   }
   const detail=document.querySelector('[data-project-detail]');
   if(detail){
-    const id=detail.dataset.projectId||new URLSearchParams(location.search).get('id');
+    const requestedId=detail.dataset.projectId||new URLSearchParams(location.search).get('id');
+    const id=requestedId==='plato-2-0'?'plato':requestedId;
     const p=proj.find(x=>x.id===id);
     const escapeText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const referenceLink=(label,url)=>{

@@ -134,7 +134,7 @@
   const peopleGrid=document.querySelector('[data-people-grid]');
   if(peopleGrid){
     // Directory visibility is independent of historical profiles and publication records.
-    const directoryPeople=people.filter(p=>!p.hideFromDirectory);
+    const directoryPeople=people.filter(p=>!p.hideFromDirectory).sort((a,b)=>a.name.trim().localeCompare(b.name.trim(),'en',{sensitivity:'base'}));
     const peopleSearch=document.querySelector('#people-search');
     const peopleCount=document.querySelector('[data-people-count]');
     const peopleEmpty=document.querySelector('[data-people-empty]');

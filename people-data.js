@@ -270,10 +270,9 @@ window.ADOPT_PEOPLE = [
     "name": "Simonetta Chinellato",
     "role": "Senior technologist · INAF Padova",
     "tag": "Systems & assurance",
-    "bio": "Works in technical assurance and instrument development, with contributions to PLATO, SHARK-NIR and adaptive-optics projects.",
+    "bio": "Works in technical assurance and instrument development, with contributions to PLATO and adaptive-optics projects.",
     "projects": [
       "PLATO",
-      "SHARK-NIR",
       "MAVIS",
       "MORFEO"
     ],
@@ -289,7 +288,7 @@ window.ADOPT_PEOPLE = [
     ],
     "photo": "https://mavis-ao.org/assets/mugshots/simonetta_chinellato.jpg",
     "photoCredit": "https://mavis-ao.org/consortium/",
-    "longBio": "Simonetta works on technical and programme aspects of complex astronomical instrumentation at INAF Padova. Her published project associations include PLATO telescope development, SHARK-NIR and adaptive-optics initiatives. Her experience brings together instrument-development processes and coordination across participating teams.",
+    "longBio": "Simonetta works on technical and programme aspects of complex astronomical instrumentation at INAF Padova. Her published project associations include PLATO telescope development and adaptive-optics initiatives. Her experience brings together instrument-development processes and coordination across participating teams.",
     "orcid": "0000-0003-2249-8703",
     "orcidSource": "https://orcid.org/0000-0003-2249-8703"
   },

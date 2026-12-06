@@ -54,7 +54,7 @@ window.ADOPT_SEARCH_INDEX = [
     "section": "Projects",
     "url": "projects.html",
     "type": "Site page",
-    "text": "Our projects We contribute to astronomical instruments, optical technologies and research programmes through national and international collaborations. All projects Adaptive optics Wavefront sensing Instrumentation Imaging Space & observatories Previous involvement Projects and research programmes Previous group involvement Earlier activities and instrument development. This describes the group’s involvement, rather than the operating status of the wider mission or facility."
+    "text": "Our projects We contribute to astronomical instruments, optical technologies and research programmes through national and international collaborations. All projects Adaptive optics Wavefront sensing Instrumentation Imaging Space & observatories Past projects and research programmes Earlier activities and instrument development. This describes the group’s involvement, rather than the operating status of the wider mission or facility."
   },
   {
     "title": "Publications",

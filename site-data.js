@@ -1134,7 +1134,7 @@ window.ADOPT_PROJECTS = [
     "telescope": "Large Binocular Telescope",
     "accent": "teal",
     "icon": "◎",
-    "overline": "Previous involvement · Multi-conjugate AO and interferometry",
+    "overline": "Multi-conjugate AO and interferometry",
     "blurb": "Layer-oriented multi-conjugate adaptive optics and near-infrared imaging at the Large Binocular Telescope.",
     "description": "LINC-NIRVANA is a German–Italian near-infrared imager developed for the Large Binocular Telescope (LBT), whose two primary mirrors each measure 8.4 metres across. Installed at the telescope in 2016, it was conceived to combine multi-conjugate adaptive optics (MCAO) with eventual interferometric imaging. Its original Fizeau beam-combination concept aimed to exploit the LBT’s approximately 23-metre maximum baseline; this was a design objective rather than an established routine science mode. Each LBT arm has ground-layer and high-layer pyramid wavefront sensors. The ground-layer system can combine light from up to 12 natural guide stars in an annulus around the science field, driving the telescope’s 672-actuator adaptive secondary mirror. The high-layer sensor can use up to eight guide stars within the central two-arcminute field and drive a 349-actuator deformable mirror conjugated to about 7.1 km altitude. Commissioning demanded precise alignment of the large optical bench, multiple star probes, telescope interfaces and changing flexure.",
     "science": [
@@ -1201,7 +1201,7 @@ window.ADOPT_PROJECTS = [
     "telescope": "Ophthalmic optical metrology",
     "accent": "blue",
     "icon": "◇",
-    "overline": "Previous involvement · Pyramid sensing beyond astronomy",
+    "overline": "Pyramid sensing beyond astronomy",
     "blurb": "An optical metrology prototype applying pyramid wavefront sensing to ophthalmology.",
     "description": "WaterFall is described in a University of Padova doctoral thesis as an application of pyramid wavefront-sensing principles to optical measurements in the human eye. The prototype was developed to measure the dioptric power of intraocular lenses.",
     "science": [

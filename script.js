@@ -169,7 +169,7 @@
   function projectCard(p,i){
     const pending=!!p.pending;
     const projectPicture=p.id==='soxs'?'<img class="soxs-project-photo" src="assets/photos/soxs.jpg" alt="SOXS spectrograph installed on the New Technology Telescope at La Silla" width="1280" height="964" loading="lazy" decoding="async">':`<span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="art-core">${p.icon}</span>`;
-    return `<a class="project-card reveal${pending?' project-card-pending':''}" style="--stagger:${(i%6)*75}ms" href="project-${encodeURIComponent(p.id)}.html"><div class="project-art art-${p.accent}${p.id==='soxs'?' project-art-soxs':''}">${projectPicture}<span class="art-mini">${p.status==='past'?'PREVIOUS INVOLVEMENT':'RESEARCH PROJECT'}</span></div><div class="project-info"><span class="project-meta">${p.overline}</span><div class="project-card-title"><h3>${p.name}</h3><span class="circle-arrow" aria-hidden="true">↗</span></div><p>${p.blurb}</p></div></a>`;
+    return `<a class="project-card reveal${pending?' project-card-pending':''}" style="--stagger:${(i%6)*75}ms" href="project-${encodeURIComponent(p.id)}.html"><div class="project-art art-${p.accent}${p.id==='soxs'?' project-art-soxs':''}">${projectPicture}<span class="art-mini">${p.status==='past'?'PAST PROJECT':'RESEARCH PROJECT'}</span></div><div class="project-info"><span class="project-meta">${p.overline}</span><div class="project-card-title"><h3>${p.name}</h3><span class="circle-arrow" aria-hidden="true">↗</span></div><p>${p.blurb}</p></div></a>`;
   }
   const featured=document.querySelector('[data-featured-projects]');
   if(featured){featured.innerHTML=['mavis','morfeo','soxs'].map(id=>currentProjects.find(p=>p.id===id)).filter(Boolean).map(projectCard).join('');protectProperNames(featured);}
@@ -183,7 +183,7 @@
       tdt:'rd', ekarus:'rd', mezzocielo:'ongoing', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'ongoing',
       'linc-nirvana':'past', waterfall:'past'
     };
-    const labels={ongoing:'ONGOING PROJECT',delivered:'DELIVERED INSTRUMENT',rd:'RESEARCH & DEVELOPMENT',past:'PREVIOUS INVOLVEMENT'};
+    const labels={ongoing:'ONGOING PROJECT',delivered:'DELIVERED INSTRUMENT',rd:'RESEARCH & DEVELOPMENT',past:'PAST PROJECT'};
     const lifecycle=p=>lifecycleById[p.id]||(p.status==='past'?'past':'ongoing');
     const directory=document.querySelector('.projects-directory');
     const count=directory.querySelector('[data-project-count]');
@@ -233,7 +233,7 @@
       pastSection.hidden=!showPast;
       document.querySelector('[data-current-total]').textContent=entries.length+' projects';
       const n=entries.length+(showPast?pastProjects.length:0);
-      count.textContent=`Showing ${n} ${n===1?'project':'projects'}${showPast&&showCurrent?' · '+currentProjects.length+' main directory · '+pastProjects.length+' previous involvement':''}`;
+      count.textContent=`Showing ${n} ${n===1?'project':'projects'}${showPast&&showCurrent?' · '+currentProjects.length+' main directory · '+pastProjects.length+' past projects':''}`;
       protectProperNames(grid);protectProperNames(pastGrid);observeReveals();
     }
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
@@ -283,7 +283,7 @@
         const meta=document.querySelector('meta[name="description"]');
         if(meta)meta.content=p.blurb||p.description||'';
       }
-      const back=p.status==='past'?'projects.html#past-projects':'projects.html';
+      const back='projects.html';
       const note=p.pending
         ?'<p class="project-profile-note" role="note">This project’s public identity and technical baseline still need verification. The name is retained as supplied by the research group.</p>'
         :p.partial
@@ -396,14 +396,14 @@
       ].join('') : '';
       detail.innerHTML=`
         <section class="container inner-hero detail-hero">
-          <a class="back-link" href="${back}">← ${p.status==='past'?'Previous involvement':'All projects'}</a>
+          <a class="back-link" href="${back}">← All projects</a>
           ${isFeaturedProject?'':`<div class="eyebrow"><span class="small-line"></span> ${escapeText(p.overline)}</div>`}
           <h1>${escapeText(p.name)}</h1>
           <p class="page-lede">${escapeText(p.blurb)}</p>${note}
         </section>
         ${featuredOverview}
         <section class="container detail-grid${isFeaturedProject?' shark-superseded':''}" aria-label="Project background">
-          ${p.id==='soxs'?`<figure class="detail-photo"><img src="assets/photos/soxs.jpg" alt="SOXS on the New Technology Telescope at La Silla" width="1280" height="964"><figcaption>Credit: <a href="https://www.eso.org/public/images/ann25011b/">P. Schipani/INAF</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>`:`<div class="detail-visual art-${escapeText(p.accent)}"><span class="detail-ring ring-a"></span><span class="detail-ring ring-b"></span><span class="detail-symbol">${escapeText(p.icon)}</span><span class="detail-label">${p.status==='past'?'PREVIOUS INVOLVEMENT':'RESEARCH PROJECT'}</span></div>`}
+          ${p.id==='soxs'?`<figure class="detail-photo"><img src="assets/photos/soxs.jpg" alt="SOXS on the New Technology Telescope at La Silla" width="1280" height="964"><figcaption>Credit: <a href="https://www.eso.org/public/images/ann25011b/">P. Schipani/INAF</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>`:`<div class="detail-visual art-${escapeText(p.accent)}"><span class="detail-ring ring-a"></span><span class="detail-ring ring-b"></span><span class="detail-symbol">${escapeText(p.icon)}</span><span class="detail-label">${p.status==='past'?'PAST PROJECT':'RESEARCH PROJECT'}</span></div>`}
           <div class="detail-copy">
             <h2>About the project</h2><p>${escapeText(p.description)}</p>
             <h2>Scientific purpose</h2>${science}

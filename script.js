@@ -163,7 +163,7 @@
     renderPeople();
     if(location.hash){requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'}));}
   }
-  const proj=window.ADOPT_PROJECTS||[];
+  const proj=(window.ADOPT_PROJECTS||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
   const currentProjects=proj.filter(p=>p.status!=='past');
   const pastProjects=proj.filter(p=>p.status==='past');
   function projectCard(p,i){

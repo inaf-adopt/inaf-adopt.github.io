@@ -1,5 +1,6 @@
 // Check the public deployment itself, including real external image requests.
 const {chromium}=require('playwright');
+const crypto=require('node:crypto');
 const fs=require('node:fs');
 const base='https://inaf-adopt.github.io/';
 const origin=new URL(base).origin;
@@ -7,7 +8,19 @@ const sitemap=fs.readFileSync('sitemap.xml','utf8');
 const pages=[...new Set([...sitemap.matchAll(/<loc>https:\/\/inaf-adopt\.github\.io\/([^<]+)<\/loc>/g)].map(m=>m[1]))];
 const expectedCSS=fs.readFileSync('index.html','utf8').match(/href="(styles\.css\?[^"]+)"/)?.[1];
 const issues=[], external=new Set(), observations=[];
+const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+async function waitForPublishedAssets(){
+ const expected=hash(fs.readFileSync('site-data.js'));
+ for(let attempt=0;attempt<24;attempt++){
+  try{const response=await fetch(base+'site-data.js?deployment-check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+   if(response.ok&&hash(Buffer.from(await response.arrayBuffer()))===expected){console.log('DEPLOYED site-data.js matches checkout');return;}
+  }catch(e){console.log('DEPLOYMENT RETRY '+e.message);}
+  await new Promise(resolve=>setTimeout(resolve,5000));
+ }
+ throw Error('Public site-data.js does not match the repository checkout');
+}
 (async()=>{
+await waitForPublishedAssets();
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--no-sandbox']});
 try {
 const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
@@ -51,6 +64,6 @@ await Promise.all(Array.from({length:5},async()=>{
  await page.close();
 }));
 console.log('LIVE SUMMARY '+JSON.stringify({tested:pages.length,completed:observations.length,issues,external:[...external],observations:observations.filter(o=>['index.html','projects.html','people.html','publications.html','project-morfeo.html'].includes(o.name))}));
-if(issues.length)process.exitCode=1;
+if(issues.length||[...external].some(x=>x.startsWith('BROKEN IMAGE')))process.exitCode=1;
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

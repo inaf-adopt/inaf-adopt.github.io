@@ -459,6 +459,9 @@
     const firstMedia=page.querySelector('.shark-figures');
     if(contribution&&firstMedia&&contribution.parentElement===firstMedia.parentElement)firstMedia.before(contribution);
     const team=page.querySelector('.project-team h3');if(team)team.textContent='People involved';
+    const sourceNotes={shark:"<p class=\"source-caption\" data-image-source-note>For the location of SHARK-NIR within the telescope, see <a href=\"https://doi.org/10.3390/instruments9040024\">Figure 1 in LBT Italia: Current Achievements and Future Directions (2025) ↗</a>.</p>",ekarus:"<p class=\"source-caption\" data-image-source-note>For information and photographs of the host telescope, see the <a href=\"https://www.oapd.inaf.it/sede-di-asiago/telescopes-and-instrumentations/copernico-182cm-telescope\">INAF Padova Copernico telescope page ↗</a>.</p>"};
+    const gallery=page.querySelector('.shark-figures');
+    if(gallery&&sourceNotes[page.dataset.projectId]&&!gallery.querySelector('[data-image-source-note]'))gallery.insertAdjacentHTML('beforeend',sourceNotes[page.dataset.projectId]);
     page.querySelectorAll('.shark-figures:not(#nirvana-aiv-video)>h2').forEach(h=>{if(h.textContent.trim()==='Figures')h.textContent='Gallery';});
     const p=proj.find(x=>x.id===page.dataset.projectId);if(!p||!contribution)return;
     const target=contribution.querySelector('.project-knowledge-main')||contribution;

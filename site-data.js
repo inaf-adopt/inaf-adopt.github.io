@@ -73,14 +73,6 @@ window.ADOPT_PROJECTS = [
         "caption": "SHARK-NIR optical layout and principal opto-mechanical subsystems.",
         "credit": "LBT Italia / INAF",
         "source": "https://lbt.inaf.it/instruments.html"
-      },
-      {
-        "src": "https://www.mdpi.com/instruments/instruments-09-00024/article_deploy/html/images/instruments-09-00024-g001.png",
-        "alt": "The Large Binocular Telescope structure with labelled instrument locations including SHARK-NIR",
-        "caption": "Location of SHARK-NIR among the instruments of the Large Binocular Telescope.",
-        "credit": "LBT Italia: Current Achievements and Future Directions (2025), CC BY 4.0",
-        "shortCredit": "LBT Italia (2025) · CC BY 4.0",
-        "source": "https://www.mdpi.com/2410-390X/9/4/24"
       }
     ]
   },
@@ -304,14 +296,6 @@ window.ADOPT_PROJECTS = [
         "source": "https://indico.ict.inaf.it/event/3554/",
         "credit": "Observing with Adaptive Optics 2026 / INAF Indico",
         "shortCredit": "AO school / INAF"
-      },
-      {
-        "src": "https://web.oapd.inaf.it/adoni/aaof/files/copernico_2.jpg",
-        "alt": "The 1.82-m Copernico telescope in its dome at the Asiago Observatory",
-        "caption": "The 1.82-m Copernico telescope at Cima Ekar, host of the EKARUS adaptive-optics platform.",
-        "source": "https://web.oapd.inaf.it/adoni/aaof/",
-        "credit": "INAF Padova / Asiago Adaptive Optics Facility",
-        "shortCredit": "INAF Padova"
       }
     ]
   },

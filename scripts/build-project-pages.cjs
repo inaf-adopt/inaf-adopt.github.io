@@ -20,7 +20,7 @@ const renderPage=function renderPage(p,template){
  const fallback=`<section class="container inner-hero detail-hero"><a class="back-link" href="${back}">← All projects</a><p class="eyebrow">${esc(p.overline||'Research project')}</p><h1>${name}</h1><p class="page-lede">${description}</p><p>${esc(p.description||'')}</p>${p.contribution?`<h2>${esc(p.contributionHeading||'Our contribution')}</h2><p>${esc(p.contribution)}</p>`:''}<p><a class="text-link" href="${back}">Browse projects →</a></p></section>`;
  html=replaceOne(html,'<div data-project-detail></div>',`<div data-project-detail data-project-id="${p.id}">${fallback}</div>`);
  // Keep the shared script's layout-version key from the template; only normalize data-script keys.
- html=html.replace(/(<script src="(?:people-data|project-papers|member-publications|publication-catalogue|search-index|site-data|profile-live)\.js)(?:\?[^"]*)?"/g,'$1?v=20261101-audit"');
+ // Shared version keys are inherited from the project template.
  return html;
 };
 if (typeof require==='function' && require.main===module) {
@@ -32,6 +32,7 @@ if (typeof require==='function' && require.main===module) {
  // and a matching project container. Exact byte comparisons are unsuitable:
  // these static pages may contain richer, manually maintained project sections.
  const curated=new Set(['shark','nirvana','tdt']);
+ const preserveStatic=new Set(['morfeo']);
  for(const p of window.ADOPT_PROJECTS){
    const target=path.join(root,'project-'+p.id+'.html');
    if(check){
@@ -51,7 +52,7 @@ if (typeof require==='function' && require.main===module) {
        throw Error('Project page metadata or container mismatch: '+target);
      if(curated.has(p.id)&&(!html.includes('id="project-publications"')||(html.match(/class="shark-story-block"/g)||[]).length!==4))
        throw Error('Curated project page incomplete: '+target);
-   }else if(!curated.has(p.id)){
+   }else if(!curated.has(p.id)&&!preserveStatic.has(p.id)){
      fs.writeFileSync(target,renderPage(p,template));
    }
  }

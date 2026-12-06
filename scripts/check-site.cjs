@@ -29,7 +29,16 @@ for(const project of projects){
 }
 const records=window.ADOPT_SEARCH_INDEX||[];
 const indexedUrls=records.map(r=>r.url);
-for(const url of indexedUrls)assert(fs.existsSync(path.join(root,url)),'Missing search target: '+url);
+for(const url of indexedUrls){
+ const target=new URL(url,'https://inaf-adopt.github.io/');
+ assert.equal(target.origin,'https://inaf-adopt.github.io','External static search target: '+url);
+ const filename=path.join(root,decodeURIComponent(target.pathname));
+ assert(fs.existsSync(filename),'Missing search target: '+url);
+ if(target.hash){
+  const id=decodeURIComponent(target.hash.slice(1));
+  assert([...fs.readFileSync(filename,'utf8').matchAll(/\bid=["']([^"']+)["']/g)].some(match=>match[1]===id),'Missing search anchor: '+url);
+ }
+}
 assert.equal(new Set(indexedUrls).size,indexedUrls.length,'Duplicate search URLs');
 for(const url of indexedUrls)assert(!ids.has(url.replace(/\.html$/,''))&&!/^project-/.test(url),'Search index duplicates dynamic record: '+url);
 for(const pub of window.ADOPT_MEMBER_PUBLICATIONS||[]){

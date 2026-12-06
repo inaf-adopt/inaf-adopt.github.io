@@ -1,0 +1,15 @@
+name: Check website links and project membership
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check_site_discovery.py
+      - run: node --check script.js && node --check profile-live.js

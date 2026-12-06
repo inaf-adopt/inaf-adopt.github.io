@@ -1,0 +1,24 @@
+name: Live website browser audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check-live.cjs'
+      - '.github/workflows/check-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright
+      - run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - run: node scripts/check-live.cjs

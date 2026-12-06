@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
 const pages=['index.html','projects.html','people.html','publications.html','facilities.html','opportunities.html','news.html','contact.html','project-morfeo.html','project-ingot.html','project-nirvana.html','oleksandra-rebrysh.html'];
-const sizes=[[320,568],[390,844],[430,932],[768,1024],[820,1180],[1024,768],[1180,820]];
+const sizes=[[320,568],[390,844],[430,932],[844,390],[768,1024],[820,1180],[1024,768],[1180,820]];
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined,args:['--no-sandbox']});
  const issues=[];
@@ -35,6 +35,9 @@ const sizes=[[320,568],[390,844],[430,932],[768,1024],[820,1180],[1024,768],[118
       await menu.click();await page.locator('#mobile-menu').waitFor({state:'visible'});
       const links=await page.locator('#mobile-menu a').count();
       if(links!==8)issues.push(width+' '+name+' menu has '+links+' links');
+      const last=page.locator('#mobile-menu a').last();
+      await last.scrollIntoViewIfNeeded();
+      if(!(await last.isVisible()))issues.push(width+' '+name+' last menu link unavailable');
       await menu.click();
     }
     await page.locator('.header-search-toggle').click();

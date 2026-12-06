@@ -1040,3 +1040,52 @@ main p a:hover,main li a:hover{color:#145b64}
 @media(max-width:1000px){.publication-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.publication-controls>div:first-child{grid-column:1/-1}}
 @media(max-width:650px){.home-stats,.portfolio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-stats a,.portfolio-stat{padding:12px}.people-filters,.publication-controls{grid-template-columns:1fr}.section-header{gap:12px}.project-art{height:180px}}
 @media(prefers-reduced-motion:reduce){.project-card,.btn{transition:none!important}}
+
+/* Tablet and phone ergonomics: keep search, filters and navigation usable
+   at narrow widths and short landscape heights. */
+.team-toolbar{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;max-width:100%}
+.team-toolbar>.team-search-wrap{width:100%;max-width:640px}
+.team-toolbar>.people-filters{margin-top:8px;max-width:640px;width:100%}
+.people-filters>div,.publication-controls>div,.feedback-field-row>div{min-width:0}
+.people-filters label{margin-bottom:5px}
+.project-grid,.team-grid,.research-topics,.home-intro-grid,.contact-grid,.feedback-layout{min-width:0}
+.project-card,.team-card,.research-topics>section,.profile-layout>*,.contact-grid>*,.feedback-layout>*{min-width:0}
+.project-card-title h3,.team-card h3,.project-meta,.card-image-credit,.paper-byline,.paper-group-authors{overflow-wrap:anywhere;min-width:0}
+.project-card-title .circle-arrow{flex-shrink:0}
+.feedback-panel input,.feedback-panel select,.feedback-panel textarea{max-width:100%;min-width:0;font-size:16px}
+.project-figure-credit,.shark-figure-credit{white-space:normal;flex-wrap:wrap}
+.shark-figure-credit a{white-space:normal;overflow-wrap:anywhere}
+.mobile-nav{max-height:calc(100vh - 135px);max-height:calc(100dvh - 135px);overflow-y:auto;overscroll-behavior:contain}
+.header-search-panel{max-height:min(570px,calc(100vh - 145px));max-height:min(570px,calc(100dvh - 145px));overscroll-behavior:contain}
+@media(min-width:681px) and (max-width:1180px){
+  .project-grid,.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .project-art{height:clamp(170px,24vw,240px)}
+  .team-directory .team-portrait{height:clamp(230px,30vw,320px)}
+}
+@media(max-width:680px){
+  .project-grid,.team-grid{grid-template-columns:minmax(0,1fr)}
+  .home-intro h1{font-size:clamp(1.95rem,7.8vw,2.5rem);overflow-wrap:anywhere}
+  .people-filters{grid-template-columns:minmax(0,1fr)}
+  .home-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .home-stats a{padding:10px 8px;overflow-wrap:anywhere}
+  .home-stats span{font-size:.77rem;line-height:1.35}
+  .home-stats strong{font-size:1.65rem}
+  .portfolio-stats{gap:8px}
+  .portfolio-stat{min-height:74px}
+  .project-card-title h3{line-height:1.25}
+  .feedback-panel,.feedback-aside{padding:18px}
+  .contact-card{padding:18px}
+  .section-jumps a,.topic-links a{min-height:44px;display:inline-flex;align-items:center}
+  main [id]:is(section,article){scroll-margin-top:135px}
+  #research,#feedback{scroll-margin-top:135px!important}
+}
+@media(max-width:359px){
+  .home-stats span{font-size:.72rem}
+  .publication-controls{padding:12px}
+  .project-info{padding:15px}
+  .science-box{padding:16px}
+}
+@media(max-height:500px) and (max-width:1350px){
+  .mobile-nav{max-height:calc(100dvh - 100px);padding-bottom:12px}
+  .header-search-panel{max-height:calc(100dvh - 110px)}
+}

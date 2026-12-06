@@ -40,7 +40,10 @@ window.ADOPT_PROFILE_READY = (async function () {
       for(const li of section.querySelectorAll('.profile-projects li')){const a=li.querySelector('h3 a'),desc=li.querySelector('p');if(a&&desc)customDescriptions.set(a.getAttribute('href'),desc.textContent);}
     }
     if(section)section.remove();
-    const projects=(window.ADOPT_PROJECTS||[]).filter(p=>person.projects.includes(p.name));
+    const projects=(window.ADOPT_PROJECTS||[]).filter(p=>person.projects.includes(p.name)).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+    const mainColumn=document.querySelector('.profile-layout>div');
+    if(person.tag&&!mainColumn.querySelector('[data-profile-expertise]')){const e=document.createElement('section');e.className='profile-section';e.dataset.profileExpertise='';const h=document.createElement('h2');h.textContent='Expertise';const p=document.createElement('p');p.textContent=person.tag;e.append(h,p);mainColumn.append(e);}
     if(projects.length){section=document.createElement('section');section.className='profile-section';const h=document.createElement('h2');h.textContent='Projects';const ul=document.createElement('ul');ul.className='profile-projects';for(const project of projects){const li=document.createElement('li'),title=document.createElement('h3'),a=document.createElement('a'),desc=document.createElement('p');a.href='project-'+encodeURIComponent(project.id)+'.html';a.textContent=project.name;a.className='notranslate';a.setAttribute('translate','no');title.append(a);desc.textContent=customDescriptions.get(a.getAttribute('href'))||project.blurb;li.append(title,desc);ul.append(li);}section.append(h,ul);document.querySelector('.profile-layout>div').append(section);}
+    if(!mainColumn.querySelector('[data-profile-publications-link]')){const section=document.createElement('section');section.className='profile-section';section.dataset.profilePublicationsLink='';const h=document.createElement('h2');h.textContent='Publications';const a=document.createElement('a');a.className='text-link';a.href='publications.html?scope=member&member='+encodeURIComponent(person.id);a.textContent='Browse member publications →';section.append(h,a);mainColumn.append(section);}
   } catch { /* Retain the published static profile on network failure. */ }
 })();

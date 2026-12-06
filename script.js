@@ -54,8 +54,8 @@
     }
   }
   const path=location.pathname.split('/').pop()||'index.html';
-  const route=(name)=>(path===name||(name==='people.html'&&document.body.classList.contains('member-page'))) ? ' aria-current="page"' : '';
-  const navLinks=[['index.html','Home'],['news.html','News'],['projects.html','Projects'],['facilities.html','Facilities'],['opportunities.html','Opportunities'],['people.html','People'],['publications.html','Publications'],['contact.html','Contact']];
+  const route=(name)=>(path===name||(name==='people.html'&&document.body.classList.contains('member-page'))||(name==='projects.html'&&/^project(?:-|\.html)/.test(path))) ? ' aria-current="page"' : '';
+  const navLinks=[['index.html','Home'],['projects.html','Projects'],['people.html','People'],['publications.html','Publications'],['facilities.html','Facilities'],['opportunities.html','Opportunities'],['news.html','News'],['contact.html','Contact']];
   const header=document.querySelector('[data-header]');
   if(header) header.innerHTML=`<div class="nav-shell container"><a class="identity" href="index.html" aria-label="Home"><span class="brand-icon"><img src="assets/adopt-mark.svg" alt="" /></span><span class="identity-type"><strong class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></strong><small>INAF · PADOVA</small></span></a><nav class="desktop-nav" aria-label="Main navigation">${navLinks.map(([url,label])=>`<a href="${url}"${route(url)}>${label}</a>`).join('')}</nav><div class="nav-right"><div class="nav-tools"><button type="button" class="search-nav-link header-search-toggle" aria-label="Search this website" title="Search this website" aria-expanded="false" aria-controls="header-search-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="language-nav" role="group" aria-label="Automatic translation"><span class="translation-label">Auto-translate</span><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3.5 12h17M12 3c-5 5-5 13 0 18m0-18c5 5 5 13 0 18" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><div class="gtranslate_wrapper notranslate" translate="no"></div><span class="gtranslate-fallback" role="status" title="Automatic translation is temporarily unavailable">English</span></div></div><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></div></div><nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation" hidden>${navLinks.map(([url,label])=>`<a href="${url}"${route(url)}>${label} <span aria-hidden="true">↗</span></a>`).join('')}</nav>`;
   // A single accessible search field shared by desktop and mobile.
@@ -71,7 +71,7 @@
     '<p class="header-search-help" id="header-search-help">Search this website without leaving the page.</p>'+
     '<div class="header-search-results" aria-live="polite" aria-label="Search results"></div></div>');
   const footer=document.querySelector('[data-footer]');
-  if(footer)footer.innerHTML=`<div class="container"><div class="footer-top"><div><div class="footer-brand"><img src="assets/adopt-mark.svg" alt=""/><span class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></span></div><p>Adaptive Optics and Astronomical Instrumentation Group.<br/>INAF · Osservatorio Astronomico di Padova</p><a class="footer-inaf-mark" href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica"><img src="assets/logos/inaf-logo.webp" alt="INAF logo" width="130" height="125" loading="lazy" decoding="async"></a></div><div class="footer-links"><div><h4>Explore</h4><a href="news.html">News</a><a href="projects.html">Projects</a><a href="facilities.html">Facilities</a><a href="opportunities.html">Opportunities</a><a href="people.html">People</a></div><div><h4>Resources</h4><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="https://www.oapd.inaf.it/" target="_blank" rel="noopener noreferrer">INAF OAPd ↗</a></div></div></div><div class="footer-bottom"><span>ADOPT · INAF Osservatorio Astronomico di Padova</span><span><a href="member-login.html">Member profile updates</a> · <a href="credits.html">Credits &amp; sources</a><span data-visit-count hidden style="margin-inline-start:1rem;font-variant-numeric:tabular-nums;white-space:nowrap" title="Approximate visits since December 2026"></span></span></div></div>`;
+  if(footer)footer.innerHTML=`<div class="container"><div class="footer-top"><div><div class="footer-brand"><img src="assets/adopt-mark.svg" alt=""/><span class="notranslate" translate="no">ADOPT<span class="brand-period">.</span></span></div><p>Adaptive Optics and Astronomical Instrumentation Group.<br/>INAF · Osservatorio Astronomico di Padova</p><a class="footer-inaf-mark" href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica"><img src="assets/logos/inaf-logo.webp" alt="INAF logo" width="130" height="125" loading="lazy" decoding="async"></a></div><div class="footer-links"><div><h4>Explore</h4><a href="projects.html">Projects</a><a href="people.html">People</a><a href="facilities.html">Facilities</a><a href="opportunities.html">Opportunities</a><a href="news.html">News</a></div><div><h4>Resources</h4><a href="publications.html">Publications</a><a href="contact.html">Contact</a><a href="https://www.oapd.inaf.it/" target="_blank" rel="noopener noreferrer">INAF OAPd ↗</a></div></div></div><div class="footer-bottom"><span>ADOPT · INAF Osservatorio Astronomico di Padova</span><span><a href="member-login.html">Member profile updates</a> · <a href="credits.html">Credits &amp; sources</a><span data-visit-count hidden style="margin-inline-start:1rem;font-variant-numeric:tabular-nums;white-space:nowrap" title="Approximate visits since December 2026"></span></span></div></div>`;
   // A single public cumulative visit count; no analytics scripts or tracking cookies.
   (async function showVisitCount(){
     if(location.hostname!=='inaf-adopt.github.io'||!footer||/^(member-login|member-edit|admin)([.-]|$)/i.test(path))return;
@@ -141,10 +141,14 @@
     const initials=(name)=>name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('');
     const clean=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const projectNameToId=Object.fromEntries((window.ADOPT_PROJECTS||[]).map(p=>[p.name.toLocaleLowerCase('en'),p.id]));
+    const roleFilter=document.getElementById('people-role'), projectFilter=document.getElementById('people-project');
+    const roleGroup=p=>/doctoral researcher/i.test(p.role)?'doctoral':/technologist/i.test(p.role)?'technologist':/researcher/i.test(p.role)?'researcher':'other';
+    if(projectFilter) [...new Set(directoryPeople.flatMap(p=>p.projects||[]))].sort((a,b)=>a.localeCompare(b,'en')).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;projectFilter.append(option);});
     function personCard(p){
       const safeName=clean(p.name),letters=clean(initials(p.name));
       const photo=p.photo?`<img class="team-photo" src="${clean(p.directoryPhoto||p.photo)}" alt="Portrait of ${safeName}" loading="lazy" decoding="async"${p.photoPosition?` style="object-position:${clean(p.photoPosition)}"`:''} onerror="this.hidden=true;this.parentElement.classList.add('photo-unavailable')"/>`:'';
-      const chips=(p.projects||[]).slice(0,5).map(name=>{const id=projectNameToId[name.toLocaleLowerCase('en')];return id?`<a class="team-chip notranslate" translate="no" href="project-${encodeURIComponent(id)}.html">${clean(name)}</a>`:`<span class="team-chip notranslate" translate="no">${clean(name)}</span>`}).join('');
+      const projectNames=(p.projects||[]).slice().sort((a,b)=>a.localeCompare(b,'en')); const chipList=projectNames.map(name=>{const id=projectNameToId[name.toLocaleLowerCase('en')];return id?`<a class="team-chip notranslate" translate="no" href="project-${encodeURIComponent(id)}.html">${clean(name)}</a>`:`<span class="team-chip notranslate" translate="no">${clean(name)}</span>`});
+      const chips=chipList.slice(0,5).join('')+(chipList.length>5?`<details class="team-more-projects"><summary>Show ${chipList.length-5} more projects</summary><div class="team-projects">${chipList.slice(5).join('')}</div></details>`:'');
       const refs=(p.links||[]).slice(0,4).filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a class="team-reference" href="${clean(x.url)}" target="_blank" rel="noopener noreferrer">${clean(x.label)}<span aria-hidden="true"> ↗</span></a>`).join('');
       const orcidCard=p.orcid?`<a class="team-reference team-orcid-link" href="https://orcid.org/${clean(p.orcid)}" target="_blank" rel="noopener noreferrer" aria-label="ORCiD profile for ${safeName}">ORCiD <span aria-hidden="true">↗</span></a>`:'';
       const more=`<a class="team-profile-link" href="${encodeURIComponent(p.id)}.html">View profile <span aria-hidden="true">→</span></a>`;
@@ -153,38 +157,54 @@
     }
     function renderPeople(){
       const q=(peopleSearch?.value||'').trim().toLocaleLowerCase();
-      const matches=directoryPeople.filter(p=>[p.name,p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ').toLocaleLowerCase().includes(q));
+      const matches=directoryPeople.filter(p=>(!roleFilter||roleFilter.value==='all'||roleGroup(p)===roleFilter.value)&&(!projectFilter||projectFilter.value==='all'||(p.projects||[]).includes(projectFilter.value))&&q.split(/\s+/).every(term=>[p.name,p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ').toLocaleLowerCase().includes(term)));
       peopleGrid.innerHTML=matches.map(personCard).join('');
       peopleCount.textContent=matches.length+' of '+directoryPeople.length+' group members';
       peopleEmpty.hidden=matches.length>0;
       protectProperNames(peopleGrid);
     }
-    peopleSearch?.addEventListener('input',renderPeople);
+    peopleSearch?.addEventListener('input',renderPeople); roleFilter?.addEventListener('change',renderPeople); projectFilter?.addEventListener('change',renderPeople);
     renderPeople();
     if(location.hash){requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'}));}
   }
   const proj=(window.ADOPT_PROJECTS||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
   const currentProjects=proj.filter(p=>p.status!=='past');
   const pastProjects=proj.filter(p=>p.status==='past');
+  const lifecycleById={
+      shark:'delivered', cheops:'delivered',
+      mavis:'ongoing', morfeo:'ongoing', nirvana:'ongoing', plato:'ongoing',
+      vstpol:'ongoing', soxs:'ongoing', tdt:'rd', ekarus:'rd', mezzocielo:'ongoing',
+      matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'ongoing',
+      'linc-nirvana':'past', waterfall:'past'
+  };
+  const lifecycle=p=>lifecycleById[p.id]||(p.status==='past'?'past':'ongoing');
+  const lifecycleNames={ongoing:'On-going',delivered:'Delivered & working',rd:'R&D',past:'Past'};
+  const cardEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const projectImage=p=>p.id==='morfeo'?{src:'https://cdn.eso.org/images/screen/MAORY-2.jpg',alt:'ESO artist’s impression of the MORFEO relay on the ELT Nasmyth platform',credit:'ESO · CC BY 4.0'}:p.figures?.[0];
+  const projectImageMarkup=p=>{
+    const f=projectImage(p); if(!f)return '';
+    return `<img class="project-card-image" src="${cardEscape(f.src)}" alt="${cardEscape(f.alt||p.name)}" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.classList.add('image-unavailable')">`;
+  };
   function projectCard(p,i){
-    const pending=!!p.pending;
-    const projectPicture=p.id==='soxs'?'<img class="soxs-project-photo" src="assets/photos/soxs.jpg" alt="SOXS spectrograph installed on the New Technology Telescope at La Silla" width="1280" height="964" loading="lazy" decoding="async">':`<span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="art-core">${p.icon}</span>`;
-    return `<a class="project-card reveal${pending?' project-card-pending':''}" style="--stagger:${(i%6)*75}ms" href="project-${encodeURIComponent(p.id)}.html"><div class="project-art art-${p.accent}${p.id==='soxs'?' project-art-soxs':''}">${projectPicture}<span class="art-mini">${p.status==='past'?'PAST PROJECT':'RESEARCH PROJECT'}</span></div><div class="project-info"><span class="project-meta">${p.overline}</span><div class="project-card-title"><h3>${p.name}</h3><span class="circle-arrow" aria-hidden="true">↗</span></div><p>${p.blurb}</p></div></a>`;
+    const f=projectImage(p), pending=!!p.pending;
+    return `<a class="project-card reveal${pending?' project-card-pending':''}" style="--stagger:${(i%6)*35}ms" href="project-${encodeURIComponent(p.id)}.html"><div class="project-art art-${cardEscape(p.accent)}${f?' has-project-image':''}"><span class="art-core" aria-hidden="true">${cardEscape(p.icon)}</span>${projectImageMarkup(p)}</div><div class="project-info"><span class="project-meta">${cardEscape(p.telescope||p.category)}</span><div class="project-card-title"><h3>${cardEscape(p.name)}</h3><span class="circle-arrow" aria-hidden="true">↗</span></div><p>${cardEscape(p.blurb)}</p>${f?`<small class="card-image-credit">Image: ${cardEscape(f.shortCredit||f.credit||'See project page')}</small>`:''}</div></a>`;
   }
+  const portfolio=document.querySelector('[data-portfolio]');
+  if(portfolio) portfolio.innerHTML=Object.entries(lifecycleNames).map(([key,label])=>`<button type="button" class="portfolio-stat" data-portfolio-filter="${key}"><strong>${proj.filter(p=>lifecycle(p)===key).length}</strong><span>${cardEscape(label)}</span></button>`).join('');
+  const homeStats=document.querySelector('[data-home-stats]');
+  if(homeStats){
+    const stats=[[people.filter(p=>!p.hideFromDirectory).length,'Group members','people.html'],[proj.filter(p=>lifecycle(p)!=='past').length,'Current & delivered projects','projects.html'],[proj.filter(p=>lifecycle(p)==='past').length,'Past projects','projects.html#past-projects']];
+    homeStats.innerHTML=stats.map(([n,label,url])=>`<a href="${url}"><strong>${n}</strong><span>${cardEscape(label)}</span></a>`).join('');
+  }
+  document.querySelectorAll('[data-research-image]').forEach(target=>{
+    const p=proj.find(p=>p.id===target.dataset.researchImage),f=p&&projectImage(p);
+    if(f)target.innerHTML=`<a href="project-${encodeURIComponent(p.id)}.html">${projectImageMarkup(p)}</a><figcaption>${cardEscape(f.caption||f.alt)} · ${cardEscape(f.shortCredit||f.credit||'See project page')}</figcaption>`;
+  });
   const featured=document.querySelector('[data-featured-projects]');
   if(featured){featured.innerHTML=['mavis','morfeo','soxs'].map(id=>currentProjects.find(p=>p.id===id)).filter(Boolean).map(projectCard).join('');protectProperNames(featured);}
   // Lifecycle grouping is independent of historical group-involvement metadata.
   const lifecycleSections=document.querySelectorAll('[data-project-lifecycle]');
   if(lifecycleSections.length){
-    const lifecycleById={
-      shark:'delivered', cheops:'delivered',
-      mavis:'ongoing', morfeo:'ongoing', nirvana:'ongoing', plato:'ongoing',
-      vstpol:'ongoing', soxs:'ongoing',
-      tdt:'rd', ekarus:'rd', mezzocielo:'ongoing', matto:'rd', ingot:'rd', 'space-debris':'rd', lbcmos:'ongoing',
-      'linc-nirvana':'past', waterfall:'past'
-    };
-    const labels={ongoing:'ONGOING PROJECT',delivered:'DELIVERED INSTRUMENT',rd:'RESEARCH & DEVELOPMENT',past:'PAST PROJECT'};
-    const lifecycle=p=>lifecycleById[p.id]||(p.status==='past'?'past':'ongoing');
     const directory=document.querySelector('.projects-directory');
     const count=directory.querySelector('[data-project-count]');
     const topic=directory.querySelector('[data-project-topic]');
@@ -195,7 +215,7 @@
         const key=section.dataset.projectLifecycle;
         const entries=proj.filter(p=>lifecycle(p)===key && (active==='All'||active===key) && (!topic||topic.value==='All'||p.category===topic.value));
         const grid=section.querySelector('[data-lifecycle-grid]');
-        grid.innerHTML=entries.map((p,i)=>projectCard(p,i).replace(/(<span class="art-mini">)[^<]*(<\/span>)/, '$1'+labels[key]+'$2')).join('');
+        grid.innerHTML=entries.map(projectCard).join('');
         section.hidden=entries.length===0;
         section.querySelector('[data-lifecycle-total]').textContent=entries.length+' '+(entries.length===1?'project':'projects');
         total+=entries.length;
@@ -214,6 +234,9 @@
       });
       renderLifecycle();
     }));
+    portfolio?.querySelectorAll('[data-portfolio-filter]').forEach(button=>button.addEventListener('click',()=>directory.querySelector(`[data-lifecycle-filter="${button.dataset.portfolioFilter}"]`)?.click()));
+    if(location.hash==='#past-projects')active='past';
+    if(active!=='All')directory.querySelectorAll('[data-lifecycle-filter]').forEach(el=>{const selected=el.dataset.lifecycleFilter===active;el.classList.toggle('active',selected);el.setAttribute('aria-pressed',String(selected));});
     topic?.addEventListener('change',renderLifecycle);
     renderLifecycle();
   }
@@ -430,17 +453,30 @@
 
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const catalogue=window.ADOPT_CATALOGUE||[];
+  // Put the contribution and linked team ahead of media on every project layout.
+  document.querySelectorAll('[data-project-detail],.project-detail-static[data-project-id]').forEach(page=>{
+    const contribution=page.querySelector('.shark-contribution')||page.querySelector('.project-knowledge:not(.shark-superseded)');
+    const firstMedia=page.querySelector('.shark-figures');
+    if(contribution&&firstMedia&&contribution.parentElement===firstMedia.parentElement)firstMedia.before(contribution);
+    const team=page.querySelector('.project-team h3');if(team)team.textContent='People involved';
+    page.querySelectorAll('.shark-figures:not(#nirvana-aiv-video)>h2').forEach(h=>{if(h.textContent.trim()==='Figures')h.textContent='Gallery';});
+    const p=proj.find(x=>x.id===page.dataset.projectId);if(!p||!contribution)return;
+    const target=contribution.querySelector('.project-knowledge-main')||contribution;
+    if(!target.querySelector('.project-publication-link')){const a=document.createElement('a');a.className='text-link project-publication-link';a.href='publications.html?scope=all&project='+encodeURIComponent(p.id);a.textContent='Browse related publications →';target.append(a);}
+  });
   const publicationList=document.querySelector('[data-publication-list]');
   if(publicationList){
-    const search=document.getElementById('publication-search'),filter=document.getElementById('publication-project'),kind=document.getElementById('publication-kind'),memberFilter=document.getElementById('publication-member');
+    const search=document.getElementById('publication-search'),filter=document.getElementById('publication-project'),kind=document.getElementById('publication-kind'),memberFilter=document.getElementById('publication-member'),yearFilter=document.getElementById('publication-year');
+    if(yearFilter)[...new Set(catalogue.map(p=>String(p.year||'')).filter(y=>/^\d{4}$/.test(y)))].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{const o=document.createElement('option');o.value=year;o.textContent=year;yearFilter.append(o);});
     proj.filter(p=>catalogue.some(item=>item.projects.some(x=>x.id===p.id))).sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;filter.append(option)});
     people.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;memberFilter.append(option)});
     const views=[...document.querySelectorAll('[name="publication-view"]')];
     const params=new URLSearchParams(location.search);search.value=params.get('q')||'';
-    views.find(v=>v.value===(['member','all'].includes(params.get('scope'))?params.get('scope'):'group')).checked=true;
+    views.find(v=>v.value===(['group','member','all'].includes(params.get('scope'))?params.get('scope'):'member')).checked=true;
     if([...memberFilter.options].some(o=>o.value===params.get('member')))memberFilter.value=params.get('member');
     if([...filter.options].some(o=>o.value===params.get('project')))filter.value=params.get('project');
     if(['all','instrument','science'].includes(params.get('kind')))kind.value=params.get('kind');
+    if(yearFilter&&[...yearFilter.options].some(o=>o.value===params.get('year')))yearFilter.value=params.get('year');
     let visibleLimit=30;
     const moreButton=document.querySelector('[data-publication-more]');
     function renderPublications(event){
@@ -449,19 +485,19 @@
       const scope=views.find(v=>v.checked).value;
       const pool=scope==='all'?catalogue:scope==='member'?catalogue.filter(item=>item.memberIds?.length):catalogue.filter(item=>item.authorship?.members.length);
       memberFilter.disabled=false;
-      const matches=pool.filter(item=>(memberFilter.disabled||memberFilter.value==='all'||(scope==='group'?(item.authorship?.members||[]).some(m=>m.memberId===memberFilter.value):(item.memberIds||[]).includes(memberFilter.value)))&&(filter.value==='all'||item.projects.some(p=>p.id===filter.value))&&(kind.value==='all'||item.kinds.includes(kind.value))&&terms.every(term=>[item.title,item.authors,...(item.authorship?.firstTwo||[]),...(item.memberIds||[]).map(id=>people.find(p=>p.id===id)?.name||''),item.year,item.doi,...item.projects.map(p=>p.name)].join(' ').toLowerCase().includes(term)));
+      const matches=pool.filter(item=>(memberFilter.disabled||memberFilter.value==='all'||(scope==='group'?(item.authorship?.members||[]).some(m=>m.memberId===memberFilter.value):(item.memberIds||[]).includes(memberFilter.value)))&&(filter.value==='all'||item.projects.some(p=>p.id===filter.value))&&(kind.value==='all'||item.kinds.includes(kind.value))&&(!yearFilter||yearFilter.value==='all'||String(item.year)===yearFilter.value)&&terms.every(term=>[item.title,item.authors,...(item.authorship?.firstTwo||[]),...(item.memberIds||[]).map(id=>people.find(p=>p.id===id)?.name||''),item.year,item.doi,...item.projects.map(p=>p.name)].join(' ').toLowerCase().includes(term)));
       publicationList.innerHTML=matches.slice(0,visibleLimit).map(item=>`<li class="project-paper"><div class="paper-meta"><span class="paper-kind">${escapeHtml(item.type||'Research paper')}</span><span>${item.kinds.includes('science')?'Observational science':item.kinds.includes('research')&&!item.kinds.includes('instrument')?'Research paper':'Instrument research'}</span></div><h2><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a></h2><p class="paper-byline">${escapeHtml(item.authorship?item.authorship.firstTwo.join(', ')+', et al.':item.authors||'')}${item.authorship||item.authors?' · ':''}${escapeHtml(item.year||'Year not listed')}${item.journal?' · '+escapeHtml(item.journal):''}</p>${item.authorship?`<p class="paper-group-authors">${item.authorship.members.map(m=>`<a href="${encodeURIComponent(m.memberId)}.html">${escapeHtml(m.name)}</a> · ${m.position===1?'first':'second'} author`).join('; ')}</p>`:''}${item.memberIds?.length?`<p class="paper-group-authors">Group members: ${item.memberIds.map(id=>{const person=people.find(x=>x.id===id);return person?`<a href="${encodeURIComponent(id)}.html">${escapeHtml(person.name)}</a>`:''}).filter(Boolean).join(', ')}</p>`:''}${item.note?`<p class="paper-context">${escapeHtml(item.note)}</p>`:''}<div class="paper-projects">${item.projects.map(p=>`<a href="project-${encodeURIComponent(p.id)}.html">${escapeHtml(p.name)}</a>`).join(' ')}${item.doi?`<span class="paper-doi">DOI: ${escapeHtml(item.doi)}</span>`:''}</div></li>`).join('');
       document.querySelector('[data-publication-count]').textContent=`${matches.length} of ${pool.length} ${scope==='all'?'publications across projects and team':scope==='member'?'member publications':'selected first/second-author publications'} · newest first${matches.length>visibleLimit?` · showing ${visibleLimit}`:''}`;
       moreButton.hidden=matches.length<=visibleLimit;
       document.querySelector('[data-publication-empty]').hidden=matches.length>0;
-      const url=new URL(location.href);[['q',search.value.trim()],['project',filter.value],['kind',kind.value]].forEach(([key,value])=>value&&value!=='all'?url.searchParams.set(key,value):url.searchParams.delete(key));if(scope!=='group')url.searchParams.set('scope',scope);else url.searchParams.delete('scope');
+      const url=new URL(location.href);[['q',search.value.trim()],['project',filter.value],['kind',kind.value],['year',yearFilter?.value||'all']].forEach(([key,value])=>value&&value!=='all'?url.searchParams.set(key,value):url.searchParams.delete(key));if(scope!=='member')url.searchParams.set('scope',scope);else url.searchParams.delete('scope');
       if(!memberFilter.disabled&&memberFilter.value!=='all')url.searchParams.set('member',memberFilter.value);else url.searchParams.delete('member');
       history.replaceState(null,'',url.pathname+url.search);
       protectProperNames(publicationList);
     }
     moreButton.addEventListener('click',event=>{visibleLimit+=30;renderPublications(event)});
     views.forEach(view=>view.addEventListener('change',renderPublications));
-    search.addEventListener('input',renderPublications);filter.addEventListener('change',renderPublications);kind.addEventListener('change',renderPublications);memberFilter.addEventListener('change',renderPublications);renderPublications();
+    search.addEventListener('input',renderPublications);filter.addEventListener('change',renderPublications);kind.addEventListener('change',renderPublications);memberFilter.addEventListener('change',renderPublications);yearFilter?.addEventListener('change',renderPublications);renderPublications();
   }
 
   function observeReveals(){const elements=document.querySelectorAll('.reveal:not(.visible)');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){elements.forEach(e=>e.classList.add('visible'));return}if(!('IntersectionObserver' in window)){elements.forEach(e=>e.classList.add('visible'));return}const obs=new IntersectionObserver((items,o)=>{items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('visible');o.unobserve(item.target)}})},{threshold:.07});elements.forEach(e=>obs.observe(e))}

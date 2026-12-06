@@ -12,7 +12,7 @@ window.ADOPT_SEARCH_INDEX = [
     "section": "Contact",
     "url": "contact.html",
     "type": "Site page",
-    "text": "Contact For research enquiries, use the institutional profiles linked from our team directory. For general information, contact the Observatory. To share comments or suggestions about this website, use our private feedback form. INAF Padova Institution INAF — Osservatorio Astronomico di Padova Address Vicolo Osservatorio 5 35122 Padova, Italy Observatory switchboard +39 049 829 3411 Research enquiries Find a group member and their institutional profile → Official contact details and directions ↗ Public and school activities The Observatory’s communication and education teams provide information about events and activities. Public events comunicazione.oapd@inaf.it School activities didattica.oapd@inaf.it Contact details from the Observatory contact page , checked 31 October 2026."
+    "text": "Contact For research enquiries, use the institutional profiles linked from our team directory. For general information, contact the Observatory. To share comments or suggestions about this website, use the private feedback form on this page. INAF Padova Institution INAF — Osservatorio Astronomico di Padova Address Vicolo Osservatorio 5 35122 Padova, Italy Observatory switchboard +39 049 829 3411 Research enquiries Find a group member and their institutional profile → Official contact details and directions ↗ Public and school activities The Observatory’s communication and education teams provide information about events and activities. Public events comunicazione.oapd@inaf.it School activities didattica.oapd@inaf.it Contact details from the Observatory contact page , checked 31 October 2026."
   },
   {
     "title": "Credits and sources",
@@ -73,8 +73,8 @@ window.ADOPT_SEARCH_INDEX = [
   {
     "title": "Website feedback",
     "section": "Website feedback",
-    "url": "feedback.html",
-    "type": "Site page",
+    "url": "contact.html#feedback",
+    "type": "Site section",
     "text": "Website feedback Share your comments, corrections and suggestions about the ADOPT website. Report outdated names, project details, missing information, broken links, accessibility and mobile display problems. Choose feedback type and optional page or section. Name and email are optional; comments or suggestions are required. Feedback is submitted privately to website administrators using Formspree and is not published as a GitHub Issue."
   }
 ];

@@ -200,7 +200,7 @@ window.ADOPT_PROJECT_PAPERS = {
         "authors": "Greggio and Héritier",
         "year": 2026,
         "type": "ADONI 2026 conference abstract",
-        "url": "https://indico.ict.inaf.it/event/3479/attachments/11332/24569/ADONI_Abstract_Booklet%20final%20version.pdf",
+        "url": "https://indico.ict.inaf.it/event/3479/book-of-abstracts.pdf",
         "note": "Direct EKARUS project description, modular AO architecture and development plan. Workshop abstract."
       }
     ],
@@ -329,7 +329,7 @@ window.ADOPT_PROJECT_PAPERS = {
         "year": 2020,
         "type": "SPIE proceedings",
         "journal": "Proceedings of SPIE 11445, 1144534",
-        "url": "https://doi.org/10.1117/12.2560524",
+        "url": "https://www.research.unipd.it/handle/11577/3547059",
         "doi": "10.1117/12.2560524",
         "note": "Foundational monocentric liquid-optics concept."
       }
@@ -723,7 +723,7 @@ window.ADOPT_PROJECT_PAPERS = {
         "authors": "Di Cecco et al.",
         "year": 2024,
         "type": "Conference presentation",
-        "url": "https://www.iafastro.org/events/iac/iac-2024/",
+        "url": "https://www.iafastro.org/events/iac/international-astronautical-congress-2024/",
         "note": "Background on the wider ASI–INAF programme."
       }
     ]

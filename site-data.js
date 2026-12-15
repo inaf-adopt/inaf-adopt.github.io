@@ -271,8 +271,8 @@ window.ADOPT_PROJECTS = [
         "https://indico.ict.inaf.it/event/3554/"
       ],
       [
-        "Asiago adaptive-optics facility",
-        "https://web.oapd.inaf.it/adoni/aaof/"
+        "INAF Padova adaptive-optics facility (research overview)",
+        "https://www.oapd.inaf.it/attivit%C3%A0-di-ricerca/ricerca-tecnologica/tecnologie-avanzate-e-strumentazione"
       ]
     ],
     "status": "current",
@@ -1265,7 +1265,7 @@ window.ADOPT_PROJECTS = [
     "refs": [
       [
         "ESA CHEOPS mission",
-        "https://www.esa.int/Science_Exploration/Space_Science/Cheops"
+        "https://www.esa.int/missions/about-us/directorates/science/cheops/cheops"
       ],
       [
         "Italian contribution — ASI",
@@ -1280,7 +1280,7 @@ window.ADOPT_PROJECTS = [
         "https://cheops.space.unibe.ch/"
       ]
     ],
-    "source": "https://www.esa.int/Science_Exploration/Space_Science/Cheops",
+    "source": "https://www.esa.int/missions/about-us/directorates/science/cheops/cheops",
     "pending": false,
     "contributionHeading": "Our contribution",
     "phase": "Delivered instrument; ESA mission operational",

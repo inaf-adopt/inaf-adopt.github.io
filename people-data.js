@@ -626,7 +626,7 @@ window.ADOPT_PEOPLE = [
     "links": [
       {
         "label": "MATTO research booklet",
-        "url": "https://indico.ict.inaf.it/event/3479/attachments/11332/24569/ADONI_Abstract_Booklet%20final%20version.pdf"
+        "url": "https://indico.ict.inaf.it/event/3479/book-of-abstracts.pdf"
       }
     ],
     "photo": "",

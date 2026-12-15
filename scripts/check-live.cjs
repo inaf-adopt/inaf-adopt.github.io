@@ -70,7 +70,7 @@ await Promise.all(Array.from({length:5},async()=>{
  try{
   const assert=require('node:assert/strict');
   const go=async path=>{const response=await flow.goto(base+path,{waitUntil:'domcontentloaded'});assert(response?.ok(),'Failed navigation to '+path);await flow.locator('.nav-shell').waitFor();};
-  const search=async(query,target)=>{await flow.locator('.header-search-toggle').click();await flow.locator('#header-search-input').fill(query);const result=flow.locator('.header-search-result').filter({has:flow.locator('span.header-search-title')});const link=flow.locator('.header-search-result').filter({hasText:query}).and(flow.locator('a[href="'+target+'"]'));await link.waitFor({timeout:8000});await link.click();await flow.waitForURL(u=>u.pathname.endsWith(target.split('#')[0])&&(!target.includes('#')||u.hash==='#'+target.split('#')[1]));};
+  const search=async(query,target)=>{await flow.locator('.header-search-toggle').click();await flow.locator('#header-search-input').fill(query);const link=flow.locator('.header-search-result[href="'+target+'"]');await link.waitFor({timeout:8000});await link.click();await flow.waitForURL(u=>u.pathname.endsWith(target.split('#')[0])&&(!target.includes('#')||u.hash==='#'+target.split('#')[1]));};
   await go('index.html');
   await flow.locator('[data-home-stats] a[href="projects.html"]').click();
   await flow.locator('.project-card').first().waitFor();
@@ -95,7 +95,7 @@ await Promise.all(Array.from({length:5},async()=>{
   await go('project-tdt.html');await flow.locator('.project-publication-link').click();
   await flow.locator('[data-publication-list] .project-paper').first().waitFor();assert.equal(await flow.locator('#publication-project').inputValue(),'tdt');
   await go('index.html');await search('Research','index.html#research');
-  // A fragment-only navigation leaves the search panel open; reload before the next search.
+  assert.equal(await flow.locator('#header-search-panel').isVisible(),false,'Search closes after same-page navigation');
   await go('index.html');await search('Website feedback','contact.html#feedback');
   await flow.locator('#adopt-feedback-form').waitFor();assert.equal(await flow.locator('#feedback-submit').isEnabled(),true);
   for(const [from,to] of [['research.html','index.html#research'],['feedback.html','contact.html#feedback'],['project-plato-2-0.html','project-plato.html'],['project-einstein-telescope.html','projects.html'],['project-micado-science.html','projects.html'],['matteo-simioni.html','people.html']]){

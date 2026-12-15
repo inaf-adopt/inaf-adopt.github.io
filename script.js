@@ -576,6 +576,7 @@
         title.className='header-search-title';
         title.textContent=r.title;
         link.append(label,title);
+        link.addEventListener('click',()=>closeInlineSearch());
         group.append(link);
       });
       results.append(group);
@@ -604,7 +605,7 @@
     input.addEventListener('input',renderInlineSearch);
     form.addEventListener('submit',event=>{
       event.preventDefault();
-      if(currentResults[0])location.assign(currentResults[0].url);
+      if(currentResults[0]){closeInlineSearch();location.assign(currentResults[0].url);}
     });
     headerSearchPanel.addEventListener('keydown',event=>{
       if(event.key==='Escape'){

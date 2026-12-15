@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
     paths:
+      - '*.html'
+      - '*.js'
+      - '*.css'
+      - 'members/**'
+      - 'assets/**'
+      - 'sitemap.xml'
       - 'scripts/check-live.cjs'
       - '.github/workflows/check-live.yml'
   workflow_dispatch:

@@ -10,14 +10,15 @@ const expectedCSS=fs.readFileSync('index.html','utf8').match(/href="(styles\.css
 const issues=[], external=new Set(), observations=[];
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 async function waitForPublishedAssets(){
- const expected=hash(fs.readFileSync('site-data.js'));
+ const assets=['site-data.js','people-data.js','script.js','styles.css','search-index.js','assets/cv/Oleksandra_Rebrysh_CV.pdf'];
+ const expected=Object.fromEntries(assets.map(name=>[name,hash(fs.readFileSync(name))]));
  for(let attempt=0;attempt<24;attempt++){
-  try{const response=await fetch(base+'site-data.js?deployment-check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});
-   if(response.ok&&hash(Buffer.from(await response.arrayBuffer()))===expected){console.log('DEPLOYED site-data.js matches checkout');return;}
+  try{const matches=await Promise.all(assets.map(async name=>{const response=await fetch(base+name+'?deployment-check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});return response.ok&&hash(Buffer.from(await response.arrayBuffer()))===expected[name];}));
+   if(matches.every(Boolean)){console.log('DEPLOYED critical scripts, CSS, data and updated CV match checkout');return;}
   }catch(e){console.log('DEPLOYMENT RETRY '+e.message);}
   await new Promise(resolve=>setTimeout(resolve,5000));
  }
- throw Error('Public site-data.js does not match the repository checkout');
+ throw Error('Public critical assets do not match the repository checkout');
 }
 (async()=>{
 await waitForPublishedAssets();
@@ -63,6 +64,48 @@ await Promise.all(Array.from({length:5},async()=>{
  }
  await page.close();
 }));
+
+ // Exercise complete visitor journeys, without sending messages or incrementing visits.
+ const flow=await context.newPage();
+ try{
+  const assert=require('node:assert/strict');
+  const go=async path=>{const response=await flow.goto(base+path,{waitUntil:'domcontentloaded'});assert(response?.ok(),'Failed navigation to '+path);await flow.locator('.nav-shell').waitFor();};
+  const search=async(query,target)=>{await flow.locator('.header-search-toggle').click();await flow.locator('#header-search-input').fill(query);const result=flow.locator('.header-search-result').filter({has:flow.locator('span.header-search-title')});const link=flow.locator('.header-search-result').filter({hasText:query}).and(flow.locator('a[href="'+target+'"]'));await link.waitFor({timeout:8000});await link.click();await flow.waitForURL(u=>u.pathname.endsWith(target.split('#')[0])&&(!target.includes('#')||u.hash==='#'+target.split('#')[1]));};
+  await go('index.html');
+  await flow.locator('[data-home-stats] a[href="projects.html"]').click();
+  await flow.locator('.project-card').first().waitFor();
+  assert.equal(await flow.locator('.project-card').count(),17);
+  for(const [key,count] of [['ongoing',8],['delivered',2],['rd',5],['past',2]]){
+   await flow.locator('[data-lifecycle-filter="'+key+'"]').click();
+   assert.equal(await flow.locator('.project-card').count(),count,'Lifecycle '+key);
+  }
+  await flow.locator('[data-lifecycle-filter="All"]').click();
+  await flow.locator('.project-card[href="project-morfeo.html"]').click();
+  await flow.locator('.project-team li').first().waitFor();
+  assert.equal(await flow.locator('.project-team li').count(),13);
+  const member=flow.locator('.project-team li a').first();const memberPath=await member.getAttribute('href');
+  await member.click();await flow.waitForURL('**/'+memberPath);
+  await flow.locator('.profile-projects a[href="project-morfeo.html"]').waitFor();
+  await flow.locator('.profile-back').click();
+  await flow.locator('.team-card').first().waitFor();assert.equal(await flow.locator('.team-card').count(),26);
+  const names=await flow.locator('.team-card h3').allTextContents();assert.deepEqual(names,names.slice().sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
+  await flow.locator('#people-project').selectOption('MORFEO');assert.equal(await flow.locator('.team-card').count(),13);
+  await flow.locator('#people-project').selectOption('all');
+  await flow.locator('#people-search').fill('Federico Battaini');assert.equal(await flow.locator('.team-card').count(),1);assert.match(await flow.locator('.team-role').textContent(),/Technologist/);
+  await go('project-tdt.html');await flow.locator('.project-publication-link').click();
+  await flow.locator('[data-publication-list] .project-paper').first().waitFor();assert.equal(await flow.locator('#publication-project').inputValue(),'tdt');
+  await go('index.html');await search('Research','index.html#research');
+  // A fragment-only navigation leaves the search panel open; reload before the next search.
+  await go('index.html');await search('Website feedback','contact.html#feedback');
+  await flow.locator('#adopt-feedback-form').waitFor();assert.equal(await flow.locator('#feedback-submit').isEnabled(),true);
+  for(const [from,to] of [['research.html','index.html#research'],['feedback.html','contact.html#feedback'],['project-plato-2-0.html','project-plato.html'],['project-einstein-telescope.html','projects.html'],['project-micado-science.html','projects.html'],['matteo-simioni.html','people.html']]){
+   await flow.goto(base+from,{waitUntil:'domcontentloaded'});await flow.waitForURL(base+to,{timeout:10000});
+  }
+  await go('search.html?q=Website%20feedback');await flow.locator('.search-result[href="contact.html#feedback"]').waitFor({timeout:8000});
+  console.log('VISITOR FLOWS PASSED: portfolio filters, reciprocal project/member links, alphabetical People and filters, TDT publication link, search section results, contact form readiness and six legacy redirects.');
+ }catch(e){issues.push('VISITOR FLOW: '+e.message);console.log('VISITOR FLOW FAILED '+e.message);}
+ finally{await flow.close();}
+
 console.log('LIVE SUMMARY '+JSON.stringify({tested:pages.length,completed:observations.length,issues,external:[...external],observations:observations.filter(o=>['index.html','projects.html','people.html','publications.html','project-morfeo.html'].includes(o.name))}));
 if(issues.length||[...external].some(x=>x.startsWith('BROKEN IMAGE')))process.exitCode=1;
 }finally{await browser.close();}

@@ -533,7 +533,7 @@
     const seen=new Set();
     const records=rawRecords.filter(r=>{
       if(!r.title||!r.url||!/^[-a-z0-9_]+\.html(?:[?#].*)?$/i.test(r.url))return false;
-      const key=r.type==='Publication'?'paper:'+normal(r.title):r.url.split('#')[0];
+      const key=r.type==='Publication'?'paper:'+normal(r.title):r.url;
       if(seen.has(key))return false;
       seen.add(key);
       return true;
@@ -653,7 +653,7 @@
       })));
     const allRecordsRaw=[...(window.ADOPT_SEARCH_INDEX||[]),...proj.map(p=>({title:p.name,section:p.overline,url:'project-'+encodeURIComponent(p.id)+'.html',type:p.status==='past'?'Past project':'Project',text:[p.blurb,p.description,(p.science||[]).join(' '),p.technical,(p.specs||[]).flat().join(' '),p.contribution,p.telescope,p.category,(p.refs||[]).map(x=>x[0]).join(' '),p.status==='past'?'Past Projects':''].join(' ')})),...catalogue.map(p=>({title:p.title,section:p.projects.map(x=>x.name).join(', '),url:'publications.html?scope=all&q='+encodeURIComponent(p.doi||p.title),type:'Publication',text:[p.authors,p.year,p.doi,p.note].join(' ')})),...people.map(p=>({title:p.name,section:'People · '+p.tag,url:p.id+'.html',type:'Group member',text:[p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ')}))];
     const seenResults=new Set();
-    const allRecords=allRecordsRaw.filter(item=>{const key=item.type==='Publication'?'paper:'+normalize(item.title):item.url.split('#')[0];if(seenResults.has(key))return false;seenResults.add(key);return true;});
+    const allRecords=allRecordsRaw.filter(item=>{const key=item.type==='Publication'?'paper:'+normalize(item.title):item.url;if(seenResults.has(key))return false;seenResults.add(key);return true;});
     // Map normalized positions back to the original text (ellipsis/accents can change length).
     const normalizedMap=text=>{let normalized='',starts=[],ends=[],offset=0;for(const char of String(text)){const part=normalize(char);normalized+=part;for(let i=0;i<part.length;i++){starts.push(offset);ends.push(offset+char.length);}offset+=char.length;}return {normalized,starts,ends};};
     // Avoid regex on user strings; escape every snippet before adding highlight markup.

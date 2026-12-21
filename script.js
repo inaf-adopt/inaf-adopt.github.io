@@ -270,7 +270,9 @@
   const projectTeamEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const projectTeamMarkup=project=>{
     const members=projectTeamMembers(project);
-    return members.length?`<div class="project-team"><h3>People connected with this work</h3><ul>${members.map(person=>`<li><a href="${encodeURIComponent(person.id)}.html" class="notranslate" translate="no">${projectTeamEscape(person.name)}</a></li>`).join('')}</ul></div>`:'';
+    const collaborators=(project.externalCollaborators||[]).map(person=>`<li><span class="notranslate" translate="no">${projectTeamEscape(person.name)}</span> — ${projectTeamEscape(person.role)}</li>`);
+    const entries=[...collaborators,...members.map(person=>`<li><a href="${encodeURIComponent(person.id)}.html" class="notranslate" translate="no">${projectTeamEscape(person.name)}</a></li>`)];
+    return entries.length?`<div class="project-team"><h3>People involved</h3><ul>${entries.join('')}</ul></div>`:'';
   };
   document.querySelectorAll('.project-detail-static[data-project-id]').forEach(page=>{
     const project=proj.find(p=>p.id===page.dataset.projectId);

@@ -726,6 +726,12 @@ window.ADOPT_PROJECTS = [
   {
     "id": "ingot",
     "name": "INGOT",
+    "externalCollaborators": [
+      {
+        "name": "Elisa Portaluri",
+        "role": "Principal Investigator (PI) and close collaborator"
+      }
+    ],
     "category": "Wavefront sensing",
     "telescope": "INAF Padova optical laboratory; ELT-class telescope applications",
     "accent": "coral",

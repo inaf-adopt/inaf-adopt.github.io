@@ -181,13 +181,13 @@
   const lifecycleNames={ongoing:'On-going',delivered:'Delivered & working',rd:'R&D',past:'Past'};
   const cardEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const projectImage=p=>p.id==='morfeo'?{src:'https://cdn.eso.org/images/screen/MAORY-2.jpg',alt:'ESO artist’s impression of the MORFEO relay on the ELT Nasmyth platform',credit:'ESO · CC BY 4.0'}:p.figures?.[0];
-  const projectImageMarkup=p=>{
-    const f=projectImage(p); if(!f)return '';
-    return `<img class="project-card-image" src="${cardEscape(f.src)}" alt="${cardEscape(f.alt||p.name)}" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.classList.add('image-unavailable')">`;
+  const projectImageMarkup=(p,f=projectImage(p))=>{
+    if(!f)return '';
+    return `<img class="project-card-image${f.kind==='logo'?' project-card-logo':''}" src="${cardEscape(f.src)}" alt="${cardEscape(f.alt||p.name)}" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.classList.add('image-unavailable')">`;
   };
   function projectCard(p,i){
-    const f=projectImage(p), pending=!!p.pending;
-    return `<a class="project-card reveal${pending?' project-card-pending':''}" style="--stagger:${(i%6)*35}ms" href="project-${encodeURIComponent(p.id)}.html"><div class="project-art art-${cardEscape(p.accent)}${f?' has-project-image':''}"><span class="art-core" aria-hidden="true">${cardEscape(p.icon)}</span>${projectImageMarkup(p)}</div><div class="project-info"><span class="project-meta">${cardEscape(p.telescope||p.category)}</span><div class="project-card-title"><h3>${cardEscape(p.name)}</h3><span class="circle-arrow" aria-hidden="true">↗</span></div><p>${cardEscape(p.blurb)}</p>${f?`<small class="card-image-credit">Image: ${cardEscape(f.shortCredit||f.credit||'See project page')}</small>`:''}</div></a>`;
+    const f=p.cardImage||projectImage(p), pending=!!p.pending;
+    return `<a class="project-card reveal${pending?' project-card-pending':''}" style="--stagger:${(i%6)*35}ms" href="project-${encodeURIComponent(p.id)}.html"><div class="project-art art-${cardEscape(p.accent)}${f?' has-project-image':''}"><span class="art-core" aria-hidden="true">${cardEscape(p.icon)}</span>${projectImageMarkup(p,f)}</div><div class="project-info"><span class="project-meta">${cardEscape(p.telescope||p.category)}</span><div class="project-card-title"><h3>${cardEscape(p.name)}</h3><span class="circle-arrow" aria-hidden="true">↗</span></div><p>${cardEscape(p.blurb)}</p>${f?`<small class="card-image-credit">Image: ${cardEscape(f.shortCredit||f.credit||'See project page')}</small>`:''}</div></a>`;
   }
   const portfolio=document.querySelector('[data-portfolio]');
   if(portfolio) portfolio.innerHTML=Object.entries(lifecycleNames).map(([key,label])=>`<button type="button" class="portfolio-stat" data-portfolio-filter="${key}"><strong>${proj.filter(p=>lifecycle(p)===key).length}</strong><span>${cardEscape(label)}</span></button>`).join('');

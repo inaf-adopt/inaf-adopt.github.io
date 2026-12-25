@@ -1020,6 +1020,7 @@ main .news-links a, main .section-header > a.text-link {
 .research-figure figcaption{font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:8px}
 .project-art.has-project-image{background:#edf1ef}
 .project-art .project-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#edf1ef}
+.project-art .project-card-logo{padding:10px;box-sizing:border-box}
 .project-art.has-project-image:not(.image-unavailable) .art-core{visibility:hidden}
 .project-art.image-unavailable{background:#23536a}
 .project-art.image-unavailable .art-core{visibility:visible}

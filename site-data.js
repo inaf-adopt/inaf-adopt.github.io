@@ -476,6 +476,14 @@ window.ADOPT_PROJECTS = [
   {
     "id": "nirvana",
     "name": "NIRVANA-VIS",
+    "cardImage": {
+      "src": "assets/logos/nirvana-vis-logo.png",
+      "alt": "NirvanaVIS project logo with blue and red panels",
+      "kind": "logo",
+      "source": "https://doi.org/10.5281/zenodo.21128548",
+      "shortCredit": "NirvanaVIS team · CC BY 4.0",
+      "credit": "Bergomi et al., AO4ELT8 poster (Zenodo, 2026), CC BY 4.0"
+    },
     "category": "Instrumentation",
     "telescope": "Large Binocular Telescope (LBT)",
     "accent": "violet",

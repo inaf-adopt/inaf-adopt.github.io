@@ -568,9 +568,9 @@
     const team=new Map(people.map(person=>[person.id,person]));
     const normalize=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     const addOption=(select,value,label)=>select.add(new Option(label,value));
-    people.filter(p=>catalogue.some(item=>item.positions.some(([id])=>id===p.id)))
+    people.slice()
       .sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>addOption(memberFilter,p.id,p.name));
-    proj.filter(p=>catalogue.some(item=>item.projects.some(x=>x.id===p.id)))
+    proj.slice()
       .sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>addOption(projectFilter,p.id,p.name));
     [...new Set(catalogue.map(x=>x.year))].sort((a,b)=>b-a).forEach(y=>addOption(yearFilter,y,y));
     search.value=params.get('q')||'';
@@ -609,7 +609,20 @@
       count.textContent=`${matches.length} of ${catalogue.length} group-led publications · newest first${matches.length>limit?' · showing '+limit:''}`;
       moreButton.hidden=matches.length<=limit;
       moreButton.textContent='Show '+Math.min(30,Math.max(0,matches.length-limit))+' more publications';
-      document.querySelector('[data-publication-empty]').hidden=matches.length>0;
+      const empty=document.querySelector('[data-publication-empty]');
+      empty.hidden=matches.length>0;
+      if(!matches.length){
+        empty.textContent='No group-led publications match these filters. Try a broader search.';
+        const project=proj.find(p=>p.id===projectFilter.value);
+        if(project&&!catalogue.some(p=>p.projects.some(x=>x.id===project.id))){
+          empty.textContent='No group-led publications are currently listed for '+project.name+'. ';
+          const link=document.createElement('a');
+          link.className='text-link';
+          link.href='project-'+encodeURIComponent(project.id)+'.html#project-publications';
+          link.textContent='See references on the project page →';
+          empty.append(link);
+        }
+      }
       const url=new URL(location.href);
       url.searchParams.delete('scope');
       for(const select of filters){

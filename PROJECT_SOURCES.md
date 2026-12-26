@@ -153,13 +153,6 @@ Source review as of **30 October 2026**. Page descriptions paraphrase the linked
 - Max Planck LINC-NIRVANA instrument description: https://www.mpifr-bonn.mpg.de/393074/lincnirvana
 - MPIA LINC-NIRVANA instrument example: https://www.mpia.de/en/institute/technical-depts/eng-design/examples/LINC-NIRVANA
 
-## WaterFall
-
-- **Directory:** Past Projects
-- **Evidence status:** PUBLIC SOURCE FOUND
-- **Project page:** `project.html?id=waterfall`
-- University of Padova thesis describing WaterFall: https://www.research.unipd.it/handle/11577/3426297
-
 ## CHEOPS
 
 - **Directory:** Past Projects

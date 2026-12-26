@@ -233,10 +233,6 @@ These references describe the projects or related technology. They do not establ
 
 *LINC-NIRVANA is a past group project. The original Fizeau interferometric capability was a design goal and is not presented here as a routinely operational instrument mode.*
 
-## waterfall
-
-*Review note: An unambiguous bibliography for the intended WaterFall project has not been established from public sources.*
-
 ## cheops
 
 **Recent papers**

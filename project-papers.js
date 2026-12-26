@@ -867,11 +867,6 @@ window.ADOPT_PROJECT_PAPERS = {
       }
     ]
   },
-  "waterfall": {
-    "recent": [],
-    "foundational": [],
-    "note": "An unambiguous bibliography for the intended WaterFall project has not been established from public sources."
-  },
   "cheops": {
     "recent": [
       {

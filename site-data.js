@@ -1126,6 +1126,7 @@ window.ADOPT_PROJECTS = [
   },
   {
     "id": "linc-nirvana",
+    "cardImage": {"src":"assets/logos/linc-nirvana.png","kind":"logo","alt":"LINC-NIRVANA project logo","source":"https://www.mpifr-bonn.mpg.de/308587/LN-MPIFR-MAN-ASW-001.pdf","credit":"LINC-NIRVANA collaboration, Data Reduction Software Manual (2009)"},
     "name": "LINC-NIRVANA",
     "status": "past",
     "category": "Past projects",
@@ -1190,51 +1191,6 @@ window.ADOPT_PROJECTS = [
       "methods": "Each LBT arm has ground-layer and high-layer pyramid wavefront sensors. The ground-layer system can combine light from up to 12 natural guide stars in an annulus around the science field, driving the telescope’s 672-actuator adaptive secondary mirror. The high-layer sensor can use up to eight guide stars within the central two-arcminute field and drive a 349-actuator deformable mirror conjugated to about 7.1 km altitude. Commissioning demanded precise alignment of the large optical bench, multiple star probes, telescope interfaces and changing flexure.",
       "results": "First technical light was recorded in November 2016 and MCAO first light was reported in April 2018. Later on-sky ground-layer adaptive-optics tests demonstrated point-spread-function width improvements of up to a factor of three under the reported conditions. The project produced important experience in multi-pyramid wavefront sensing, alignment, calibration and commissioning. Its envisioned interferometric capability should not be presented as a routinely achieved observing mode, and LINC-NIRVANA is no longer in regular scientific use. Its existing platform also motivates the separately developed NIRVANA-VIS visible-channel upgrade."
     }
-  },
-  {
-    "id": "waterfall",
-    "name": "WaterFall",
-    "status": "past",
-    "category": "Past projects",
-    "telescope": "Ophthalmic optical metrology",
-    "accent": "blue",
-    "icon": "◇",
-    "overline": "Pyramid sensing beyond astronomy",
-    "blurb": "An optical metrology prototype applying pyramid wavefront sensing to ophthalmology.",
-    "description": "WaterFall is described in a University of Padova doctoral thesis as an application of pyramid wavefront-sensing principles to optical measurements in the human eye. The prototype was developed to measure the dioptric power of intraocular lenses.",
-    "science": [
-      "Transferring astronomical wavefront-sensor methods to ophthalmic measurements.",
-      "Measuring the optical properties of intraocular lenses.",
-      "Validating compact precision-sensing and calibration methods."
-    ],
-    "technical": "The published description identifies an optical prototype involving pyramid wavefront sensors at an approximately 8-mm pupil scale. Further commercial or performance claims are not made without an authoritative project specification.",
-    "specs": [
-      [
-        "Application",
-        "Ophthalmology / lens measurement"
-      ],
-      [
-        "Optical scale",
-        "Around 8-mm pupil"
-      ],
-      [
-        "Technique",
-        "Pyramid wavefront sensing"
-      ]
-    ],
-    "contribution": "This work applies pyramid wavefront-sensing methods from astronomical optics to measurements of the human eye.",
-    "refs": [
-      [
-        "University of Padova thesis describing WaterFall",
-        "https://www.research.unipd.it/handle/11577/3426297"
-      ]
-    ],
-    "source": "https://www.research.unipd.it/handle/11577/3426297",
-    "pending": false,
-    "contributionHeading": "Our contribution",
-    "phase": "Previous group involvement",
-    "reviewed": "31 October 2026",
-    "partial": false
   },
   {
     "id": "cheops",

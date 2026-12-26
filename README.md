@@ -7,7 +7,7 @@ A static HTML, CSS and JavaScript website for ADOPT at INAF Padova. GitHub Pages
 ## Editing
 
 - Edit HTML pages directly. `build_pages.py` now only refreshes the search index, so running it cannot overwrite the hand-edited pages.
-- `site-data.js` contains the 19 public project profiles (15 main entries and 4 previous-involvement entries). Keep project IDs stable.
+- `site-data.js` contains the 16 public project profiles (15 current or delivered projects and one past project). Keep project IDs stable.
 - `PROJECT_DRAFTS.json` preserves TRACE-AO, OSCAR, TDT and HAYDIN for future completion. These entries are not loaded or indexed by the website. Restore an entry only when its identity and description are supported by project information. This file is in the public repository; it is not private storage.
 - `people-data.js` contains 27 team members, short biographies, expanded profiles, project associations and source links. `PEOPLE_SOURCES.md` retains the research trail. Member roles should be kept current; the editorial revision does not certify appointments.
 - `project-papers.js` contains instrument research and foundational references; `instrument-science-papers.js` contains observational science. The Publications page deduplicates papers by DOI or URL and supports text, project and topic filtering. It is a project bibliography, not a claim that every paper was authored by group members.

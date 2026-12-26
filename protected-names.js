@@ -49,7 +49,6 @@ window.ADOPT_PROTECTED_NAMES = [
   "Einstein Telescope",
   "HAYDIN",
   "LBCmos",
-  "WaterFall",
   "CHEOPS",
   "PLATO 2.0",
   "HAYDN",

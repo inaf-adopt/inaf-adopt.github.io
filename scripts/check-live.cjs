@@ -63,7 +63,7 @@ await Promise.all(Array.from({length:5},async()=>{
    if(expectedCSS&&!info.css.includes(expectedCSS))found.push('Unexpected stylesheet version: '+info.css.join(', '));
    if(info.overflow)found.push('Horizontal overflow');
    if(info.nav.length!==8)found.push('Navigation has '+info.nav.length+' links');
-   if(name==='projects.html'&&info.cards!==17)found.push('Project count '+info.cards);
+   if(name==='projects.html'&&info.cards!==16)found.push('Project count '+info.cards);
    if(name==='project-morfeo.html'&&info.team!==13)found.push('MORFEO team count '+info.team);
    for(const img of info.broken){if(img.url.startsWith(origin))found.push('Broken local image '+img.url);else external.add('BROKEN IMAGE '+img.url+' ('+img.alt+')');}
    for(const url of info.pending)external.add('IMAGE TIMEOUT '+url);
@@ -85,8 +85,8 @@ await Promise.all(Array.from({length:5},async()=>{
   await go('index.html');
   await flow.locator('[data-home-stats] a[href="projects.html"]').click();
   await flow.locator('.project-card').first().waitFor();
-  assert.equal(await flow.locator('.project-card').count(),17);
-  for(const [key,count] of [['ongoing',8],['delivered',2],['rd',5],['past',2]]){
+  assert.equal(await flow.locator('.project-card').count(),16);
+  for(const [key,count] of [['ongoing',8],['delivered',2],['rd',5],['past',1]]){
    await flow.locator('[data-lifecycle-filter="'+key+'"]').click();
    assert.equal(await flow.locator('.project-card').count(),count,'Lifecycle '+key);
   }

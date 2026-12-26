@@ -441,7 +441,7 @@
             <p>${escapeText(p.technical||'A verified public technical description is not yet available.')}</p>${specs}
           </div>
           <aside class="project-knowledge-aside" aria-label="Project context and sources">
-            <h2>${escapeText(p.contributionHeading||"Our contribution")}</h2><p>${escapeText(p.contribution)}</p>${teamLinks}
+            <h2>${escapeText(p.contributionHeading||"Our contribution")}</h2><p>${escapeText(p.contribution)}</p>${isFeaturedProject?'':teamLinks}
             <h2>Learn more</h2>${links}
             <p class="project-source-note">Instrument specifications refer to the cited designs. Official project websites provide further information about the collaboration.</p>
           </aside>

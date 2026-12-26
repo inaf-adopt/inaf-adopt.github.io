@@ -314,7 +314,7 @@
         :p.partial
           ?'<p class="project-profile-note" role="note">Some links or project details are provisional. Any unconfirmed association is identified below.</p>'
           :'';
-      const facility=p.telescope?`<div class="fact-block"><span>Facility / context</span><strong>${escapeText(p.telescope)}</strong></div><div class="fact-block"><span>Project context</span><strong>${escapeText(p.phase)}</strong></div><p class="source-caption">Content reviewed ${escapeText(p.reviewed)}. Project context describes the referenced work; schedules may change.</p>`:'';
+      const facility=p.telescope?`<div class="fact-block"><span>Facility / context</span><strong>${escapeText(p.telescope)}</strong></div><p class="source-caption">Background reviewed ${escapeText(p.reviewed)}.</p>`:'';
       const science=Array.isArray(p.science)&&p.science.length
         ?`<ul class="project-science-list">${p.science.map(x=>`<li>${escapeText(x)}</li>`).join('')}</ul>`
         :'<p>The project science goals are being reviewed.</p>';
@@ -378,19 +378,19 @@
 
 
       // Featured projects share a concise four-section layout.
-      const isFeaturedProject=p.id==='tdt'||p.id==='shark'||p.id==='nirvana'||p.id==='mezzocielo'||p.id==='mavis'||p.id==='soxs'||p.id==='matto'||p.id==='ekarus'||p.id==='ingot'||p.id==='vstpol'||p.id==='plato'||p.id==='lbcmos'||p.id==='cheops';
-      const storySections=(p.id==='shark'||p.id==='soxs'||p.id==='ingot')
+      const isFeaturedProject=p.id==='linc-nirvana'||p.id==='tdt'||p.id==='shark'||p.id==='nirvana'||p.id==='mezzocielo'||p.id==='mavis'||p.id==='soxs'||p.id==='matto'||p.id==='ekarus'||p.id==='ingot'||p.id==='vstpol'||p.id==='plato'||p.id==='lbcmos'||p.id==='cheops';
+      const storySections=(p.id==='linc-nirvana'||p.id==='shark'||p.id==='soxs'||p.id==='ingot')
         ? [['context','Context'],['objectives','Objectives'],['methods','Methods'],['results','Results']]
-        : p.id==='mezzocielo' ? [['overview','Overview'],['science','Scientific objectives'],['optics','Optical concept and engineering'],['development','Development and status']]
-        : p.id==='mavis' ? [['context','Context'],['science','Scientific objectives'],['concept','Adaptive-optics system'],['development','Development and status']]
-        : p.id==='matto' ? [['overview','Overview'],['objectives','Objectives'],['architecture','Architecture and methods'],['status','Development and status']]
+        : p.id==='mezzocielo' ? [['overview','Overview'],['science','Scientific objectives'],['optics','Optical concept and engineering'],['development','Development milestones']]
+        : p.id==='mavis' ? [['context','Context'],['science','Scientific objectives'],['concept','Adaptive-optics system'],['development','Development milestones']]
+        : p.id==='matto' ? [['overview','Overview'],['objectives','Objectives'],['architecture','Architecture and methods'],['status','Development milestones']]
         : p.id==='ekarus' ? [['context','Context'],['objectives','Objectives'],['methods','System and methods'],['results','First light and outlook']]
-        : p.id==='vstpol' ? [['context','Context'],['objectives','Scientific objectives'],['design','Optical design and methods'],['status','Development and status']]
-        : p.id==='tdt' ? [['context','Context'],['objectives','Scientific objectives'],['design','Optical and spectroscopic architecture'],['development','Development and status']]
-        : p.id==='lbcmos' ? [['context','Context'],['objectives','Scientific objectives'],['design','Detector upgrade concept'],['status','Development and status']]
-        : p.id==='plato' ? [['context','Context'],['objectives','Scientific objectives'],['optics','Optical design and payload'],['development','Development and status']]
+        : p.id==='vstpol' ? [['context','Context'],['objectives','Scientific objectives'],['design','Optical design and methods'],['status','Development milestones']]
+        : p.id==='tdt' ? [['context','Context'],['objectives','Scientific objectives'],['design','Optical and spectroscopic architecture'],['development','Development milestones']]
+        : p.id==='lbcmos' ? [['context','Context'],['objectives','Scientific objectives'],['design','Detector upgrade concept'],['status','Development milestones']]
+        : p.id==='plato' ? [['context','Context'],['objectives','Scientific objectives'],['optics','Optical design and payload'],['development','Development milestones']]
         : p.id==='cheops' ? [['context','Context'],['objectives','Scientific objectives'],['methods','Optical design and AIV'],['results','Mission and results']]
-        : [['overview','Overview'],['concept','Adaptive optics and imaging'],['science','Scientific objectives'],['development','Development and status']];
+        : [['overview','Overview'],['concept','Adaptive optics and imaging'],['science','Scientific objectives'],['development','Development milestones']];
       const featuredOverview = (isFeaturedProject && p.overview) ? [
         '<section class="container shark-overview" aria-label="'+escapeText(p.name)+' project summary">',
         '<div class="shark-story">',
@@ -456,6 +456,49 @@
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const catalogue=window.ADOPT_CATALOGUE||[];
   // Put the contribution and linked team ahead of media on every project layout.
+  // Update the date, phase and milestone together for each project.
+  const projectStatus = {
+    "shark": ["2026-12","Science operations at the LBT","SHARK-NIR is observing with the Large Binocular Telescope. The 2026–27 Italian observing programme includes dedicated time for the instrument."],
+    "mavis": ["2026-12","Engineering development","Following the October 2025 Final Design Review, the team is refining the design and preparing for manufacture. ESO lists first light in 2031 as a planning target."],
+    "morfeo": ["2026-12","Final design and procurement","The consortium is finalising the adaptive optics relay for MICADO on the ELT. Procurement has begun for components with long delivery times."],
+    "ekarus": ["2026-12","On-sky testing","EKARUS achieved first light on the Copernico telescope at Asiago on the night of 31 August–1 September 2026. The team is using the system to test adaptive optics techniques."],
+    "mezzocielo": ["2026-12","Prototype development","The team is developing a metre-class demonstrator building on the 40 cm prototype. Laboratory work focuses on verifying the wide-field optical design."],
+    "matto": ["2026-12","Laboratory development","The team is developing a test bench to reproduce atmospheric turbulence and evaluate different adaptive optics configurations under controlled conditions."],
+    "nirvana": ["2026-12","Laboratory assembly, integration and verification (AIV)","The team carried out a laboratory flexure test in Padova on 17 December 2026. Installation at the LBT and on-sky commissioning are still ahead."],
+    "plato": ["2026-12","Pre-launch preparation","PLATO completed thermal-vacuum testing in April 2026. ESA plans to launch the spacecraft on Ariane 6 in April 2027."],
+    "vstpol": ["2026-12","Installation planned","INAF plans to install and test the polarimeter on the VLT Survey Telescope at Paranal. The installation date depends on the telescope shutdown schedule."],
+    "ingot": ["2026-12","Laboratory testing","The Padova team is testing the wavefront sensor with a simulated elongated laser guide star. On-sky validation is a future goal."],
+    "soxs": ["2026-12","Commissioning and preparation for science operations","SOXS is installed on the New Technology Telescope at La Silla. ESO announced successful on-sky observations in December 2025. The team is preparing for regular scientific use."],
+    "space-debris": ["2026-12","Optical surveillance research","The Padova group studies how measurements of position, brightness and polarisation can help track and characterise objects in Earth orbit."],
+    "lbcmos": ["2026-12","Proposed detector upgrade","The team is evaluating CMOS detectors for the Large Binocular Camera. The existing camera uses CCDs."],
+    "tdt": ["2026-12","Proposal development","The consortium published its letter of intent in November 2026. The telescope array and its proposed precursor remain at the concept stage."],
+    "linc-nirvana": ["2026-12","Past ADOPT involvement","The team demonstrated multi-conjugate adaptive optics at the LBT in 2018. The visible-light upgrade is a separate project, NIRVANA-VIS."],
+    "waterfall": ["2026-12","Past ADOPT involvement","The team developed a prototype that used pyramid wavefront sensing to measure the optical power of intraocular lenses."],
+    "cheops": ["2026-12","Science operations in orbit","The telescope was delivered in 2017. Since launch in December 2019, CHEOPS has been measuring planetary transits to determine the sizes of known exoplanets."],
+  };
+  const statusPage=document.querySelector('[data-project-detail],.project-detail-static[data-project-id]');
+  if(statusPage){
+    const key=statusPage.dataset.projectId||new URLSearchParams(location.search).get('id');
+    const entry=projectStatus[key==='plato-2-0'?'plato':key];
+    const story=statusPage.querySelector('.shark-story')||statusPage.querySelector('.detail-copy');
+    if(entry && story && !story.querySelector('#project-status')){
+      const [month,phase,summary]=entry;
+      const section=document.createElement('section');
+      section.className='shark-story-block';
+      section.id='project-status';
+      section.setAttribute('aria-labelledby','project-status-title');
+      section.innerHTML='<h2 id="project-status-title">Status</h2><p><strong></strong> <time class="source-caption"></time></p><p></p>';
+      section.querySelector('strong').textContent=phase;
+      const date=section.querySelector('time');
+      date.dateTime=month;
+      date.textContent='('+new Date(month+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})+')';
+      section.lastElementChild.textContent=summary;
+      story.prepend(section);
+      story.querySelectorAll('h2').forEach(h=>{
+        if(h.textContent==='Development and status')h.textContent='Development milestones';
+      });
+    }
+  }
   document.querySelectorAll('[data-project-detail],.project-detail-static[data-project-id]').forEach(page=>{
     const contribution=page.querySelector('.shark-contribution')||page.querySelector('.project-knowledge:not(.shark-superseded)');
     const firstMedia=page.querySelector('.shark-figures');

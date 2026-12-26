@@ -44,6 +44,17 @@ await Promise.all(Array.from({length:5},async()=>{
    if(name==='people.html')await page.locator('.team-card').first().waitFor({timeout:10000});
    if(name==='publications.html')await page.locator('[data-publication-list] .project-paper').first().waitFor({timeout:8000});
    if(name==='contact.html')await page.locator('#adopt-feedback-form').waitFor({timeout:8000});
+   if(/^project-[\w-]+\.html$/.test(name)){
+    const status=page.locator('#project-status');
+    await status.waitFor({state:'visible',timeout:8000});
+    if(!await status.locator('strong').innerText() || !await status.locator('time').getAttribute('datetime') || !await status.locator('p:last-child').innerText())found.push('Incomplete project status');
+    if(name==='project-linc-nirvana.html'){
+     const expected=await page.evaluate(()=>window.ADOPT_PEOPLE.filter(p=>p.projects.includes('LINC-NIRVANA')).map(p=>p.id+'.html').sort());
+     const links=await page.locator('.project-team li a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')).sort());
+     if(!expected.length || JSON.stringify(expected)!==JSON.stringify(links))found.push('LINC-NIRVANA membership mismatch');
+     console.log('LINC-NIRVANA members: '+links.join(', '));
+    }
+   }
    const info=await page.evaluate(async()=>{
     const imgs=[...document.images];imgs.forEach(img=>img.loading='eager');
     await Promise.race([Promise.all(imgs.map(img=>img.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,7000))]);

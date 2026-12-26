@@ -13,7 +13,8 @@ window.ADOPT_PEOPLE = [
       "Space Debris",
       "INGOT",
       "TDT",
-      "MezzoCielo"
+      "MezzoCielo",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -133,7 +134,8 @@ window.ADOPT_PEOPLE = [
       "MORFEO",
       "CHEOPS",
       "NIRVANA-VIS",
-      "INGOT"
+      "INGOT",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -326,7 +328,8 @@ window.ADOPT_PEOPLE = [
       "MezzoCielo",
       "Space Debris",
       "CHEOPS",
-      "NIRVANA-VIS"
+      "NIRVANA-VIS",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -421,7 +424,8 @@ window.ADOPT_PEOPLE = [
       "MezzoCielo",
       "TDT",
       "INGOT",
-      "LBCmos"
+      "LBCmos",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -564,7 +568,8 @@ window.ADOPT_PEOPLE = [
       "MORFEO",
       "MezzoCielo",
       "CHEOPS",
-      "VSTPol"
+      "VSTPol",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -594,7 +599,8 @@ window.ADOPT_PEOPLE = [
       "MAVIS",
       "CHEOPS",
       "NIRVANA-VIS",
-      "MezzoCielo"
+      "MezzoCielo",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -750,7 +756,8 @@ window.ADOPT_PEOPLE = [
       "INGOT",
       "CHEOPS",
       "MATTO",
-      "MezzoCielo"
+      "MezzoCielo",
+      "LINC-NIRVANA"
     ],
     "links": [
       {
@@ -778,7 +785,8 @@ window.ADOPT_PEOPLE = [
       "MORFEO",
       "MezzoCielo",
       "PLATO",
-      "CHEOPS"
+      "CHEOPS",
+      "LINC-NIRVANA"
     ],
     "links": [
       {

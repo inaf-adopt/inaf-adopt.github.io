@@ -1126,7 +1126,7 @@ window.ADOPT_PROJECTS = [
   },
   {
     "id": "linc-nirvana",
-    "cardImage": {"src":"assets/logos/linc-nirvana.png","kind":"logo","alt":"LINC-NIRVANA project logo","source":"https://www.mpifr-bonn.mpg.de/308587/LN-MPIFR-MAN-ASW-001.pdf","credit":"LINC-NIRVANA collaboration, Data Reduction Software Manual (2009)"},
+    "cardImage": {"src":"assets/logos/linc-nirvana.png?v=colour","kind":"logo","alt":"LINC-NIRVANA project logo","source":"https://www.adc.nao.ac.jp/adass2009/poster/files/FlorianBriegel.pdf","credit":"F. Briegel et al., MPIA, ADASS 2009 poster"},
     "name": "LINC-NIRVANA",
     "status": "past",
     "category": "Past projects",

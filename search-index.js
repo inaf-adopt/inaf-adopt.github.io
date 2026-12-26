@@ -61,7 +61,7 @@ window.ADOPT_SEARCH_INDEX = [
     "section": "Publications",
     "url": "publications.html",
     "type": "Site page",
-    "text": "Publications Selected first/second-author and wider coauthored publications by ADOPT members. The default view shows papers with a verified first or second author in the group. Choose “Member publications” to include the wider publication list. Filter by member to explore their publications. Browse publications Group first/second authors Member publications All literature Search publications Group member All members Project All projects Topic All topics Instrument research Observational science Show 30 more publications No publications match these filters. Try a broader search. Curated and checked 31 October 2026; not exhaustive or automatically synchronized with ORCID. Journal papers, conference contributions and preprints are distinguished. Project pages also include foundational references and related conference materials."
+    "text": "Publications. Research highlights and group-led publications. This list is not exhaustive. Only articles with a group member as first, second or third author are included. Search by title, author, project, journal, conference, year or DOI."
   },
   {
     "title": "Research",

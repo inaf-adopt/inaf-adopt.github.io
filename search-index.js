@@ -12,7 +12,7 @@ window.ADOPT_SEARCH_INDEX = [
     "section": "Contact",
     "url": "contact.html",
     "type": "Site page",
-    "text": "Contact the ADOPT group at INAF Padova. Research and projects, collaborations, theses, internships, open positions, website feedback and corrections. INAF – Osservatorio Astronomico di Padova, Vicolo Osservatorio 5, 35122 Padova, Italy. Official website, contacts and directions. ADOPT directory."
+    "text": "Contact the ADOPT group at INAF Padova. Interested in working with the ADOPT group at INAF Padova? We’re always keen to hear from people who would like to contribute to our projects, whether your background is in mechanical or optical engineering, computing, physics, astronomy or another field. Get in touch to ask about bachelor’s or master’s thesis projects, internships, research fellowships (assegni di ricerca or AdR), scholarships (borse di studio) or postdoctoral positions. We also welcome questions about our research, ideas for collaboration and feedback on this website. INAF – Osservatorio Astronomico di Padova, Vicolo Osservatorio 5, 35122 Padova, Italy. Official website, contacts and directions. ADOPT directory."
   },
   {
     "title": "Credits and sources",

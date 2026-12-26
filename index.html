@@ -1,8 +1,72 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10253b">
 <title>Adaptive Optics and Astronomical Instrumentation — ADOPT | INAF Padova</title><meta name="description" content="ADOPT is a research group at INAF’s Astronomical Observatory of Padova, working on adaptive optics, wavefront sensing and astronomical instruments."><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css?v=responsive-20261206">
-<meta property="og:type" content="website"><meta property="og:title" content="Adaptive Optics and Astronomical Instrumentation — ADOPT"><meta property="og:description" content="ADOPT is a research group at INAF’s Astronomical Observatory of Padova, working on adaptive optics, wavefront sensing and astronomical instruments."><meta property="og:image" content="https://inaf-adopt.github.io/assets/photos/soxs.jpg"><link rel="canonical" href="https://inaf-adopt.github.io/index.html"></head>
+<meta property="og:type" content="website"><meta property="og:title" content="Adaptive Optics and Astronomical Instrumentation — ADOPT"><meta property="og:description" content="ADOPT is a research group at INAF’s Astronomical Observatory of Padova, working on adaptive optics, wavefront sensing and astronomical instruments."><meta property="og:image" content="https://inaf-adopt.github.io/assets/photos/soxs.jpg"><link rel="canonical" href="https://inaf-adopt.github.io/index.html"><style>
+.latest{padding-block:30px 24px;border-bottom:1px solid #cadbd9}
+.latest header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.latest h2{margin:0;font-size:clamp(1.55rem,2.4vw,2rem);letter-spacing:-.03em}
+.latest a{color:#14646d;font-weight:650;text-decoration:none}
+.latest a:hover,.latest a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.latest-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.latest-list article{border-left:3px solid #25828a;padding:2px 0 2px 16px}
+.latest-list time{font-size:.875rem;color:#486270;font-weight:600}
+.latest-list h3{margin:5px 0 0;font-size:clamp(1.05rem,1.45vw,1.23rem);line-height:1.35;letter-spacing:-.015em}
+.latest-more{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:.96rem}
+.latest-more[hidden]{display:none}
+@media(max-width:760px){.latest-list{grid-template-columns:1fr;gap:16px}.latest-more{display:grid;gap:8px}.latest header a{font-size:.94rem}}
+</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-header></header><main id="main"><section class="home-intro"><div class="container home-intro-grid"><div><h1>Adaptive Optics and Astronomical Instrumentation</h1><p class="hero-lede">We are a research group at INAF’s Astronomical Observatory of Padova. We study how to measure and correct distortions in light, and develop instruments for astronomical observations.</p><p class="home-support">Our work connects optical design, laboratory experiments and telescope commissioning through national and international collaborations.</p><a class="btn btn-light" href="#research">Our research →</a></div><figure class="home-photo"><img src="assets/photos/soxs.jpg" width="1280" height="964" alt="The SOXS spectrograph mounted on the New Technology Telescope at La Silla" fetchpriority="high"><figcaption>SOXS at the New Technology Telescope, La Silla.<br>Credit: <a href="https://www.eso.org/public/images/ann25011b/">P. Schipani/INAF</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure></div></section>
+<section class="container latest" aria-labelledby="latest-title">
+<header><h2 id="latest-title">Latest news</h2><a href="news.html">All news →</a></header>
+<div class="latest-list">
+<article><time datetime="2026-12-17">17 December 2026</time><h3><a href="news.html#nirvana-vis-flexure-test">NIRVANA-VIS undergoes a laboratory flexure test</a></h3></article>
+<article><time datetime="2026-12-16">16 December 2026</time><h3><a href="news.html#tania-machado-phd-defence">Congratulations, Dr. Tania Machado — PhD awarded cum laude!</a></h3></article>
+<article><time datetime="2026-12-01">1 December 2026</time><h3><a href="news.html#news-section-launch">A dedicated News section for ADOPT</a></h3></article>
+</div>
+<div class="latest-more"><strong>More project milestones</strong><a href="news.html#ekarus-first-light">EKARUS first light →</a><a href="news.html#soxs-first-observations">SOXS first observations →</a></div>
+</section>
+<script>
+// Keep server-rendered links available offline and refresh them from the News archive.
+(async () => {
+  const section = document.querySelector('.latest');
+  try {
+    const response = await fetch('news.html', {cache:'no-cache'});
+    if (!response.ok) return;
+    const template = document.createElement('template');
+    template.innerHTML = await response.text();
+    const stories = Array.from(template.content.querySelectorAll('article.news-article[id]')).map(article => ({
+      id:article.id, title:article.querySelector('h3')?.textContent.trim(),
+      date:article.querySelector('time')?.dateTime, milestone:article.dataset.milestone
+    })).filter(s => s.title && s.date && Number.isFinite(Date.parse(s.date)))
+      .sort((a,b) => Date.parse(b.date)-Date.parse(a.date));
+    if (stories.length < 3) return;
+    const top = stories.slice(0,3);
+    const more = stories.slice(3).filter(s=>s.milestone).slice(0,3);
+    const links = [...section.querySelectorAll('a[href^="news.html#"]')];
+    if (links.length === top.length + more.length && [...top,...more].every((s,i) =>
+        links[i].hash === '#' + s.id && links[i].textContent === (i<3?s.title:s.milestone+' →') &&
+        (i>=3 || links[i].closest('article').querySelector('time').dateTime===s.date))) return;
+    function link(s,label) {
+      const a = document.createElement('a');
+      a.href='news.html#'+encodeURIComponent(s.id);
+      a.textContent=label;
+      return a;
+    }
+    const format = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    section.querySelector('.latest-list').replaceChildren(...top.map(s=>{
+      const item=document.createElement('article'), date=document.createElement('time'), heading=document.createElement('h3');
+      date.dateTime=s.date;
+      date.textContent=format.format(new Date(s.date));
+      heading.append(link(s,s.title));
+      item.append(date,heading);
+      return item;
+    }));
+    const extra=section.querySelector('.latest-more');
+    extra.replaceChildren(extra.querySelector('strong'),...more.map(s=>link(s,s.milestone+' →')));
+    extra.hidden=!more.length;
+  } catch { /* The static headlines remain available. */ }
+})();
+</script>
 <section class="container home-stats" aria-label="ADOPT in numbers" data-home-stats></section>
 <section class="section" id="research" aria-labelledby="home-research-title" style="scroll-margin-top:110px;padding-bottom:0"><div class="container"><h2 id="home-research-title">Our research</h2><p class="section-intro">We combine optical physics, laboratory experiments and systems engineering to develop and test astronomical instruments.</p></div><div class="container research-topics"><section id="adaptive-optics"><figure class="research-figure" data-research-image="mavis"></figure><h2>Adaptive optics</h2><p>Adaptive optics measures changes in incoming light and corrects them in real time. We work on optical design, calibration and performance, including systems that use several guide stars and correcting mirrors to improve images across a wider field.</p><p class="topic-links"><a href="project-mavis.html">MAVIS</a><a href="project-morfeo.html">MORFEO</a><a href="project-matto.html">MATTO</a></p></section><section id="wavefront-sensing"><figure class="research-figure" data-research-image="ingot"></figure><h2>Wavefront sensing</h2><p>A wavefront sensor measures distortions in light. Our work includes pyramid sensors, artificial guide stars, optical modelling and laboratory tests. These measurements help determine the corrections an adaptive-optics system should apply.</p><p class="topic-links"><a href="project-ingot.html">INGOT</a><a href="project-ekarus.html">EKARUS</a></p></section><section id="instrumentation"><figure class="research-figure" data-research-image="soxs"></figure><h2>Astronomical instrumentation</h2><p>We develop optical systems and help turn designs into working instruments. Our activities include alignment, calibration, systems engineering, assembly, integration and verification (AIV), and commissioning at telescopes.</p><p class="topic-links"><a href="project-soxs.html">SOXS</a><a href="project-shark.html">SHARK-NIR</a><a href="project-nirvana.html">NIRVANA-VIS</a><a href="project-plato.html">PLATO</a><a href="facilities.html">Laboratory facilities</a></p></section></div><section class="container science-box" aria-labelledby="ao-title"><h2 id="ao-title">What does adaptive optics change?</h2><p>Atmospheric turbulence spreads a star’s light over a larger area. Adaptive optics measures the distortion and adjusts a mirror to help concentrate that light.</p><div class="comparison"><div class="comparison-viewport" role="img" aria-label="Conceptual comparison of blurred and sharper star images"><div class="star-field"></div><div class="star-field before" id="ao-before"></div><span class="comparison-label left">UNCORRECTED</span><span class="comparison-label right">CORRECTED</span></div><div class="comparison-control"><label for="ao-range">Move the correction boundary</label><input type="range" id="ao-range" min="0" max="100" value="50"><p id="ao-score" class="compare-status" aria-live="polite"></p><p class="hint">Conceptual illustration, not simulated performance data. The improvement depends on the telescope, atmosphere, target and instrument.</p></div></div></section></section>
 <section class="section projects-section"><div class="container"><div class="section-header"><div><h2>Selected projects</h2><p>Examples of our work within wider instrument collaborations.</p></div><a class="text-link" href="projects.html">All projects →</a></div><div class="project-grid" data-featured-projects></div></div></section>
@@ -10,4 +74,4 @@
   <div><p class="eyebrow"><span class="small-line"></span> STUDY &amp; RESEARCH WITH US</p><h2 id="home-opportunity-title">Opportunities</h2><p>Explore possible Master’s theses, PhD research and internships connected with adaptive optics and astronomical instrumentation.</p></div>
   <a class="btn btn-dark" href="opportunities.html">Explore opportunities <span aria-hidden="true">↗</span></a>
 </div></section>
-<section class="section"><div class="container home-team"><div><h2>People</h2><p>Researchers, technologists, and doctoral researchers in the ADOPT group.</p></div><div><a class="btn btn-dark" href="people.html">Meet the team →</a><a class="text-link" href="publications.html">Browse publications →</a><a class="text-link" href="facilities.html">Explore our facilities →</a></div></div></section></main><footer class="site-footer" data-footer></footer><script src="protected-names.js" defer></script><script src="site-data.js?v=adopt-discovery-20261206" defer></script><script src="people-data.js?v=adopt-discovery-20261206" defer></script><script src="project-papers.js?v=tdt-20261205" defer></script><script src="instrument-science-papers.js" defer></script><script src="member-publications.js?v=20261101-audit" defer></script><script src="publication-catalogue.js?v=20261101-audit" defer></script><script src="search-index.js?v=adopt-discovery-20261206" defer></script><script src="profile-live.js?v=adopt-discovery-20261206" defer></script><script src="script.js?v=flow-20261215" defer></script><script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script></body></html>
+<section class="section"><div class="container home-team"><div><h2>People</h2><p>Researchers, technologists, and doctoral researchers in the ADOPT group.</p></div><div><a class="btn btn-dark" href="people.html">Meet the team →</a><a class="text-link" href="publications.html">Browse publications →</a><a class="text-link" href="facilities.html">Explore our facilities →</a></div></div></section></main><footer class="site-footer" data-footer></footer><script src="protected-names.js" defer></script><script src="site-data.js?v=adopt-discovery-20261206" defer></script><script src="people-data.js?v=adopt-discovery-20261206" defer></script><script src="project-papers.js?v=tdt-20261205" defer></script><script src="instrument-science-papers.js" defer></script><script src="member-publications.js?v=20261101-audit" defer></script><script src="publication-catalogue.js?v=20261101-audit" defer></script><script src="search-index.js?v=news-20261226" defer></script><script src="profile-live.js?v=adopt-discovery-20261206" defer></script><script src="script.js?v=flow-20261215" defer></script><script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script></body></html>

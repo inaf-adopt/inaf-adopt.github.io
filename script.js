@@ -499,7 +499,8 @@
   }
 
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const catalogue=window.ADOPT_CATALOGUE||[];
+  // Use the same curated papers for the directory and site search.
+  const catalogue=window.ADOPT_GROUP_PAPERS||[];
   // Put the contribution and linked team ahead of media on every project layout.
   // Update the date, phase and milestone together for each project.
   const projectStatus = {
@@ -554,56 +555,86 @@
     page.querySelectorAll('.shark-figures:not(#nirvana-aiv-video)>h2').forEach(h=>{if(h.textContent.trim()==='Figures')h.textContent='Gallery';});
     const p=proj.find(x=>x.id===page.dataset.projectId);if(!p||!contribution)return;
     const target=contribution.querySelector('.project-knowledge-main')||contribution;
-    if(!target.querySelector('.project-publication-link')){const a=document.createElement('a');a.className='text-link project-publication-link';a.href='publications.html?scope=all&project='+encodeURIComponent(p.id);a.textContent='Browse related publications →';target.append(a);}
+    if(!target.querySelector('.project-publication-link')){const a=document.createElement('a');a.className='text-link project-publication-link';a.href='publications.html?project='+encodeURIComponent(p.id);a.textContent='Browse group-led publications →';target.append(a);}
   });
   const publicationList=document.querySelector('[data-publication-list]');
   if(publicationList){
-    const search=document.getElementById('publication-search'),filter=document.getElementById('publication-project'),kind=document.getElementById('publication-kind'),memberFilter=document.getElementById('publication-member'),yearFilter=document.getElementById('publication-year');
-    if(yearFilter)[...new Set(catalogue.map(p=>String(p.year||'')).filter(y=>/^\d{4}$/.test(y)))].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{const o=document.createElement('option');o.value=year;o.textContent=year;yearFilter.append(o);});
-    proj.filter(p=>catalogue.some(item=>item.projects.some(x=>x.id===p.id))).sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;filter.append(option)});
-    people.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;memberFilter.append(option)});
-    const views=[...document.querySelectorAll('[name="publication-view"]')];
-    const params=new URLSearchParams(location.search);search.value=params.get('q')||'';
-    views.find(v=>v.value===(['group','member','all'].includes(params.get('scope'))?params.get('scope'):'group')).checked=true;
-    if([...memberFilter.options].some(o=>o.value===params.get('member')))memberFilter.value=params.get('member');
-    if([...filter.options].some(o=>o.value===params.get('project')))filter.value=params.get('project');
-    if(['all','instrument','science'].includes(params.get('kind')))kind.value=params.get('kind');
-    if(yearFilter&&[...yearFilter.options].some(o=>o.value===params.get('year')))yearFilter.value=params.get('year');
-    let visibleLimit=30;
+    const search=document.getElementById('publication-search');
+    const filters=['member','project','year','kind'].map(key=>document.getElementById('publication-'+key));
+    const [memberFilter,projectFilter,yearFilter,kindFilter]=filters;
     const moreButton=document.querySelector('[data-publication-more]');
-    function publicationByline(item){
-      const authors=item.doiAuthors;
-      const preview=authors ? authors.slice(0,4).join(', ')+(authors.length>4?', et al.':'')
-        : (item.authorship?.firstTwo?.length ? item.authorship.firstTwo.join(', ')+', et al.' : item.authors || 'Author list unavailable');
-      const citation=[item.year,item.journal].filter(Boolean).map(escapeHtml).join(' · ');
-      const expanded=authors?.length>4
-        ? '<details class="author-list"><summary>All '+authors.length+' authors</summary><p class="notranslate" translate="no" tabindex="0">'+escapeHtml(item.authors)+'</p></details>' : '';
-      return '<p class="paper-byline"><span class="notranslate" translate="no">'+escapeHtml(preview)+'</span>'+(citation?' · '+citation:'')+'</p>'+expanded;
+    const count=document.querySelector('[data-publication-count]');
+    const params=new URLSearchParams(location.search);
+    const team=new Map(people.map(person=>[person.id,person]));
+    const normalize=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const addOption=(select,value,label)=>select.add(new Option(label,value));
+    people.filter(p=>catalogue.some(item=>item.positions.some(([id])=>id===p.id)))
+      .sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>addOption(memberFilter,p.id,p.name));
+    proj.filter(p=>catalogue.some(item=>item.projects.some(x=>x.id===p.id)))
+      .sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>addOption(projectFilter,p.id,p.name));
+    [...new Set(catalogue.map(x=>x.year))].sort((a,b)=>b-a).forEach(y=>addOption(yearFilter,y,y));
+    search.value=params.get('q')||'';
+    for(const select of filters){
+      const value=params.get(select.id.slice(12));
+      if([...select.options].some(o=>o.value===value))select.value=value;
     }
-    function renderPublications(event){
-      if(event?.target!==moreButton)visibleLimit=30;
-      const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const scope=views.find(v=>v.checked).value;
-      const pool=scope==='all'?catalogue:scope==='member'?catalogue.filter(item=>item.memberIds?.length):catalogue.filter(item=>item.authorship?.members.length);
-      memberFilter.disabled=false;
-      const matches=pool.filter(item=>(memberFilter.disabled||memberFilter.value==='all'||(scope==='group'?(item.authorship?.members||[]).some(m=>m.memberId===memberFilter.value):(item.memberIds||[]).includes(memberFilter.value)))&&(filter.value==='all'||item.projects.some(p=>p.id===filter.value))&&(kind.value==='all'||item.kinds.includes(kind.value))&&(!yearFilter||yearFilter.value==='all'||String(item.year)===yearFilter.value)&&terms.every(term=>[item.title,item.authors,...(item.authorship?.firstTwo||[]),...(item.memberIds||[]).map(id=>people.find(p=>p.id===id)?.name||''),item.year,item.doi,...item.projects.map(p=>p.name)].join(' ').toLowerCase().includes(term)));
-      publicationList.innerHTML=matches.slice(0,visibleLimit).map(item=>`<li class="project-paper"><div class="paper-meta"><span class="paper-kind">${escapeHtml(item.type||'Research paper')}</span><span>${item.kinds.includes('science')?'Observational science':item.kinds.includes('research')&&!item.kinds.includes('instrument')?'Research paper':'Instrument research'}</span></div><h2><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a></h2>${publicationByline(item)}${item.authorship?`<p class="paper-group-authors">${item.authorship.members.map(m=>`<a href="${encodeURIComponent(m.memberId)}.html">${escapeHtml(m.name)}</a> · ${m.position===1?'first':'second'} author`).join('; ')}</p>`:''}${item.memberIds?.length?`<p class="paper-group-authors">Group members: ${item.memberIds.map(id=>{const person=people.find(x=>x.id===id);return person?`<a href="${encodeURIComponent(id)}.html">${escapeHtml(person.name)}</a>`:''}).filter(Boolean).join(', ')}</p>`:''}${item.note?`<p class="paper-context">${escapeHtml(item.note)}</p>`:''}<div class="paper-projects">${item.projects.map(p=>`<a href="project-${encodeURIComponent(p.id)}.html">${escapeHtml(p.name)}</a>`).join(' ')}${item.doi?`<span class="paper-doi">DOI: ${escapeHtml(item.doi)}</span>`:''}</div></li>`).join('');
-      document.querySelector('[data-publication-count]').textContent=`${matches.length} of ${pool.length} ${scope==='all'?'publications across projects and team':scope==='member'?'member publications':'selected first/second-author publications'} · newest first${matches.length>visibleLimit?` · showing ${visibleLimit}`:''}`;
-      moreButton.hidden=matches.length<=visibleLimit;
+    const searchText=new Map(catalogue.map(p=>[p,normalize([p.title,...p.authors,p.journal,p.year,p.doi,
+      ...p.positions.map(([id])=>team.get(id)?.name),...p.projects.map(project=>project.name)].join(' '))]));
+    function citation(p){
+      const doiURL='https://doi.org/'+p.doi.split('/').map(encodeURIComponent).join('/');
+      const external='target="_blank" rel="noopener noreferrer"';
+      const names=p.authors.map((name,i)=>{
+        const member=p.positions.find(([,position])=>position===i+1);
+        return member ? '<a href="'+encodeURIComponent(member[0])+'.html">'+escapeHtml(name)+'</a>' : escapeHtml(name);
+      }).join(', ')+(p.more?', et al.':'');
+      const projects=p.projects.map(project=>'<a href="project-'+encodeURIComponent(project.id)+'.html">'+escapeHtml(project.name)+'</a>').join(' ');
+      return `<li class="project-paper">
+        <h3><a href="${doiURL}" ${external}>${escapeHtml(p.title)} <span aria-hidden="true">↗</span></a></h3>
+        <p class="paper-byline notranslate" translate="no">${names}</p>
+        <p class="paper-venue"><cite>${escapeHtml(p.journal)}</cite> · <time datetime="${p.year}">${p.year}</time></p>
+        <div class="paper-projects"><a class="citation-doi notranslate" translate="no" href="${doiURL}" ${external}>DOI: ${escapeHtml(p.doi)}</a>${projects}</div>
+      </li>`;
+    }
+    let limit=30;
+    function render(event){
+      limit=event?.currentTarget===moreButton?limit+30:30;
+      const terms=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+      const matches=catalogue.filter(p=>
+        (memberFilter.value==='all'||p.positions.some(([id])=>id===memberFilter.value))&&
+        (projectFilter.value==='all'||p.projects.some(x=>x.id===projectFilter.value))&&
+        (yearFilter.value==='all'||String(p.year)===yearFilter.value)&&
+        (kindFilter.value==='all'||p.kinds.includes(kindFilter.value))&&
+        terms.every(term=>searchText.get(p).includes(term)));
+      publicationList.innerHTML=matches.slice(0,limit).map(citation).join('');
+      count.textContent=`${matches.length} of ${catalogue.length} group-led publications · newest first${matches.length>limit?' · showing '+limit:''}`;
+      moreButton.hidden=matches.length<=limit;
+      moreButton.textContent='Show '+Math.min(30,Math.max(0,matches.length-limit))+' more publications';
       document.querySelector('[data-publication-empty]').hidden=matches.length>0;
-      const url=new URL(location.href);[['q',search.value.trim()],['project',filter.value],['kind',kind.value],['year',yearFilter?.value||'all']].forEach(([key,value])=>value&&value!=='all'?url.searchParams.set(key,value):url.searchParams.delete(key));if(scope!=='group')url.searchParams.set('scope',scope);else url.searchParams.delete('scope');
-      if(!memberFilter.disabled&&memberFilter.value!=='all')url.searchParams.set('member',memberFilter.value);else url.searchParams.delete('member');
-      history.replaceState(null,'',url.pathname+url.search);
+      const url=new URL(location.href);
+      url.searchParams.delete('scope');
+      for(const select of filters){
+        const key=select.id.slice(12);
+        if(select.value==='all')url.searchParams.delete(key);else url.searchParams.set(key,select.value);
+      }
+      if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');
+      history.replaceState(null,'',url.pathname+url.search+url.hash);
       protectProperNames(publicationList);
     }
-    moreButton.addEventListener('click',event=>{visibleLimit+=30;renderPublications(event)});
-    views.forEach(view=>view.addEventListener('change',renderPublications));
-    search.addEventListener('input',renderPublications);filter.addEventListener('change',renderPublications);kind.addEventListener('change',renderPublications);memberFilter.addEventListener('change',renderPublications);yearFilter?.addEventListener('change',renderPublications);renderPublications();
+    moreButton.addEventListener('click',render);
+    filters.forEach(select=>select.addEventListener('change',render));
+    search.addEventListener('input',render);
+    render();
   }
 
   function observeReveals(){const elements=document.querySelectorAll('.reveal:not(.visible)');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){elements.forEach(e=>e.classList.add('visible'));return}if(!('IntersectionObserver' in window)){elements.forEach(e=>e.classList.add('visible'));return}const obs=new IntersectionObserver((items,o)=>{items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('visible');o.unobserve(item.target)}})},{threshold:.07});elements.forEach(e=>obs.observe(e))}
   observeReveals();
   const aoSlider=document.getElementById('ao-range');if(aoSlider){const before=document.getElementById('ao-before');const score=document.getElementById('ao-score');aoSlider.addEventListener('input',()=>{const v=Number(aoSlider.value);before.style.clipPath=`inset(0 ${v}% 0 0)`;score.textContent=v>=75?'Adaptive correction dominant':v<=25?'Atmospheric blur dominant':'Compare the correction';});aoSlider.dispatchEvent(new Event('input'))}
+  if(!window.ADOPT_GROUP_PAPERS){
+    try{
+      await import('./group-publications.js?v=group3-20261226');
+      catalogue.push(...(window.ADOPT_GROUP_PAPERS||[]));
+    }catch{ /* Navigation and page search remain usable without paper results. */ }
+  }
   // In-header site search stays on the current page until a result is selected.
   const headerSearchToggle=header?.querySelector('.header-search-toggle');
   const headerSearchPanel=header?.querySelector('#header-search-panel');
@@ -613,9 +644,7 @@
     const results=headerSearchPanel.querySelector('.header-search-results');
     const closeButton=headerSearchPanel.querySelector('.header-search-close');
     const normal=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const fallbackPapers=Object.entries(window.ADOPT_PROJECT_PAPERS||{}).flatMap(([id,entry])=>
-      ['recent','foundational','papers'].flatMap(key=>(entry[key]||[]).map(p=>({...p,projectId:id}))));
-    const papers=catalogue.length?catalogue:(window.ADOPT_MEMBER_PUBLICATIONS||[]).concat(fallbackPapers);
+    const papers=catalogue;
     const rawRecords=[
       ...(window.ADOPT_SEARCH_INDEX||[]),
       ...proj.map(p=>({title:p.name,url:'project-'+encodeURIComponent(p.id)+'.html',
@@ -624,7 +653,7 @@
       ...people.map(p=>({title:p.name,url:encodeURIComponent(p.id)+'.html',
         type:'Team member',section:p.tag||'',text:[p.role,p.bio,p.longBio,...(p.projects||[])].join(' ')})),
       ...papers.filter(p=>p.title).map(p=>({title:p.title,
-        url:'publications.html?scope=all&q='+encodeURIComponent(p.doi||p.title),
+        url:'publications.html?q='+encodeURIComponent(p.doi||p.title),
         type:'Publication',section:(p.projects||[]).map(x=>x.name).join(', ')||'Publications',
         text:[p.authors,p.year,p.doi,p.note].join(' ')}))
     ];
@@ -750,7 +779,7 @@
         url:'project-'+encodeURIComponent(id)+'.html#instrument-science-papers',type:'Observational science paper',
         text:[p.authors,p.year,p.journal,p.note,entry.instrument].join(' ')
       })));
-    const allRecordsRaw=[...(window.ADOPT_SEARCH_INDEX||[]),...proj.map(p=>({title:p.name,section:p.overline,url:'project-'+encodeURIComponent(p.id)+'.html',type:p.status==='past'?'Past project':'Project',text:[p.blurb,p.description,(p.science||[]).join(' '),p.technical,(p.specs||[]).flat().join(' '),p.contribution,p.telescope,p.category,(p.refs||[]).map(x=>x[0]).join(' '),p.status==='past'?'Past Projects':''].join(' ')})),...catalogue.map(p=>({title:p.title,section:p.projects.map(x=>x.name).join(', '),url:'publications.html?scope=all&q='+encodeURIComponent(p.doi||p.title),type:'Publication',text:[p.authors,p.year,p.doi,p.note].join(' ')})),...people.map(p=>({title:p.name,section:'People · '+p.tag,url:p.id+'.html',type:'Group member',text:[p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ')}))];
+    const allRecordsRaw=[...(window.ADOPT_SEARCH_INDEX||[]),...proj.map(p=>({title:p.name,section:p.overline,url:'project-'+encodeURIComponent(p.id)+'.html',type:p.status==='past'?'Past project':'Project',text:[p.blurb,p.description,(p.science||[]).join(' '),p.technical,(p.specs||[]).flat().join(' '),p.contribution,p.telescope,p.category,(p.refs||[]).map(x=>x[0]).join(' '),p.status==='past'?'Past Projects':''].join(' ')})),...catalogue.map(p=>({title:p.title,section:p.projects.map(x=>x.name).join(', '),url:'publications.html?q='+encodeURIComponent(p.doi||p.title),type:'Publication',text:[p.authors,p.year,p.doi,p.note].join(' ')})),...people.map(p=>({title:p.name,section:'People · '+p.tag,url:p.id+'.html',type:'Group member',text:[p.role,p.bio,p.longBio||'',p.tag,...(p.projects||[])].join(' ')}))];
     const seenResults=new Set();
     const allRecords=allRecordsRaw.filter(item=>{const key=item.type==='Publication'?'paper:'+normalize(item.title):item.url;if(seenResults.has(key))return false;seenResults.add(key);return true;});
     // Map normalized positions back to the original text (ellipsis/accents can change length).

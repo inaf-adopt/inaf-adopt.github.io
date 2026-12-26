@@ -87,7 +87,15 @@
         previous = index + match[0].length;
       }
       if(previous < text.length)fragment.append(document.createTextNode(text.slice(previous)));
-      node.replaceWith(fragment);
+      // A flex or grid link must lay out the label as one item. Otherwise
+      // protected names split the line into items that trim spaces or add gaps.
+      if (node.parentElement.matches('a, button') && fragment.childNodes.length > 1) {
+        const label = document.createElement('span');
+        label.append(fragment);
+        node.replaceWith(label);
+      } else {
+        node.replaceWith(fragment);
+      }
     }
   }
   const path=location.pathname.split('/').pop()||'index.html';
@@ -187,7 +195,7 @@
       const projectNames=(p.projects||[]).slice().sort((a,b)=>a.localeCompare(b,'en')); const chipList=projectNames.map(name=>{const id=projectNameToId[name.toLocaleLowerCase('en')];return id?`<a class="team-chip notranslate" translate="no" href="project-${encodeURIComponent(id)}.html">${clean(name)}</a>`:`<span class="team-chip notranslate" translate="no">${clean(name)}</span>`});
       const chips=chipList.slice(0,5).join('')+(chipList.length>5?`<details class="team-more-projects"><summary>Show ${chipList.length-5} more projects</summary><div class="team-projects">${chipList.slice(5).join('')}</div></details>`:'');
       const refs=(p.links||[]).slice(0,4).filter(x=>/^https:\/\//i.test(x.url)).map(x=>`<a class="team-reference" href="${clean(x.url)}" target="_blank" rel="noopener noreferrer">${clean(x.label)}<span aria-hidden="true"> ↗</span></a>`).join('');
-      const orcidCard=p.orcid?`<a class="team-reference team-orcid-link" href="https://orcid.org/${clean(p.orcid)}" target="_blank" rel="noopener noreferrer" aria-label="ORCiD profile for ${safeName}">ORCiD <span aria-hidden="true">↗</span></a>`:'';
+      const orcidCard=p.orcid?`<a class="team-reference team-orcid-link" href="https://orcid.org/${clean(p.orcid)}" target="_blank" rel="noopener noreferrer" aria-label="ORCiD profile for ${safeName}"><span>ORCiD <span aria-hidden="true">↗</span></span></a>`:'';
       const more=`<a class="team-profile-link" href="${encodeURIComponent(p.id)}.html">View profile <span aria-hidden="true">→</span></a>`;
       
       return `<article class="team-card" id="${clean(p.id)}"><div class="team-portrait${p.photo?' has-photo':' photo-unavailable'}"><span class="team-initials" aria-hidden="true">${letters}</span>${photo}</div><div class="team-card-content"><h3 class="notranslate" translate="no"><a href="${encodeURIComponent(p.id)}.html">${safeName}</a></h3><p class="team-role">${clean(p.role)}</p><p class="team-bio">${clean(p.bio)}</p>${more}${orcidCard}${chips?`<div class="team-projects" aria-label="Associated research projects">${chips}</div>`:''}</div></article>`;

@@ -103,8 +103,18 @@ await Promise.all(Array.from({length:5},async()=>{
   await flow.locator('#people-project').selectOption('MORFEO');assert.equal(await flow.locator('.team-card').count(),13);
   await flow.locator('#people-project').selectOption('all');
   await flow.locator('#people-search').fill('Federico Battaini');assert.equal(await flow.locator('.team-card').count(),1);assert.match(await flow.locator('.team-role').textContent(),/Technologist/);
+  // A project with no eligible bylines must not fall back to all publications.
   await go('project-tdt.html');await flow.locator('.project-publication-link').click();
-  await flow.locator('[data-publication-list] .project-paper').first().waitFor();assert.equal(await flow.locator('#publication-project').inputValue(),'tdt');
+  await flow.locator('[data-publication-empty] a[href="project-tdt.html#project-publications"]').waitFor({timeout:8000});
+  assert.equal(await flow.locator('#publication-project').inputValue(),'tdt');
+  assert.equal(await flow.locator('[data-publication-list] .project-paper').count(),0);
+  // A third-author match must survive the project and member filters.
+  await go('project-ekarus.html');await flow.locator('.project-publication-link').click();
+  await flow.locator('[data-publication-list] .project-paper').first().waitFor();
+  assert.equal(await flow.locator('#publication-project').inputValue(),'ekarus');
+  await flow.locator('#publication-member').selectOption('alessandro-ballone');
+  await flow.locator('[data-publication-list] a[href="https://doi.org/10.1117/12.3103375"]').first().waitFor({timeout:8000});
+  assert.equal(await flow.locator('[name="publication-view"]').count(),0);
   await go('index.html');await search('Research','index.html#research');
   assert.equal(await flow.locator('#header-search-panel').isVisible(),false,'Search closes after same-page navigation');
   await go('index.html');await search('Website feedback','contact.html#feedback');
@@ -113,7 +123,7 @@ await Promise.all(Array.from({length:5},async()=>{
    await flow.goto(base+from,{waitUntil:'domcontentloaded'});await flow.waitForURL(base+to,{timeout:10000});
   }
   await go('search.html?q=Website%20feedback');await flow.locator('.search-result[href="contact.html#feedback"]').waitFor({timeout:8000});
-  console.log('VISITOR FLOWS PASSED: portfolio filters, reciprocal project/member links, alphabetical People and filters, TDT publication link, search section results, contact form readiness and six legacy redirects.');
+  console.log('VISITOR FLOWS PASSED: portfolio filters, reciprocal project/member links, alphabetical People and filters, TDT empty selection and EKARUS third-author publication link, search section results, contact form readiness and six legacy redirects.');
  }catch(e){issues.push('VISITOR FLOW: '+e.message);console.log('VISITOR FLOW FAILED '+e.message);}
  finally{await flow.close();}
 

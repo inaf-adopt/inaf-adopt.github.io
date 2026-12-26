@@ -1,3 +1,40 @@
+// Keep external web destinations separate from the current ADOPT page.
+(function () {
+  const selector = 'a[href], area[href]';
+  const previousTargets = new WeakMap();
+  function updateLink(link) {
+    if (!link.matches('a, area')) return;
+    let url;
+    try {
+      if (link.hasAttribute('href')) url = new URL(link.getAttribute('href'), document.baseURI);
+    } catch { /* Leave invalid destinations alone. */ }
+    if (url && /^https?:$/.test(url.protocol) && url.origin !== location.origin) {
+      if (!previousTargets.has(link)) previousTargets.set(link, link.getAttribute('target'));
+      link.setAttribute('target', '_blank');
+      link.relList.add('noopener', 'noreferrer');
+    } else if (previousTargets.has(link)) {
+      const original = previousTargets.get(link);
+      if (original === null) link.removeAttribute('target');
+      else link.setAttribute('target', original);
+      previousTargets.delete(link);
+    }
+  }
+  function scan(root) {
+    if (root.nodeType === 1 && root.matches(selector)) updateLink(root);
+    root.querySelectorAll(selector).forEach(updateLink);
+  }
+  scan(document);
+  // Results, publications and profiles can be rendered after initial page load.
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') updateLink(record.target);
+      else for (const node of record.addedNodes) if (node.nodeType === 1) scan(node);
+    }
+  }).observe(document.documentElement, {
+    subtree: true, childList: true, attributes: true, attributeFilter: ['href']
+  });
+})();
+
 (async function(){
   // Source content is English. Machine translation is optional and provided by GTranslate.
   window.gtranslateSettings={default_language:'en',native_language_names:true,languages:["en","it","af","sq","am","ar","hy","az","eu","be","bn","bs","bg","ca","ceb","ny","zh-CN","zh-TW","co","hr","cs","da","nl","eo","et","tl","fi","fr","fy","gl","ka","de","el","gu","ht","ha","haw","iw","hi","hmn","hu","is","ig","id","ga","ja","jw","kn","kk","km","ko","ku","ky","lo","la","lv","lt","lb","mk","mg","ms","ml","mt","mi","mr","mn","my","ne","no","ps","fa","pl","pt","pa","ro","ru","sm","gd","sr","st","sn","sd","si","sk","sl","so","es","su","sw","sv","tg","ta","te","th","tr","uk","ur","uz","vi","cy","xh","yi","yo","zu"],wrapper_selector:'.gtranslate_wrapper',select_language_label:'Translate (automatic)',horizontal_position:'inline'};
@@ -649,7 +686,7 @@
     input.addEventListener('input',renderInlineSearch);
     form.addEventListener('submit',event=>{
       event.preventDefault();
-      if(currentResults[0]){closeInlineSearch();location.assign(currentResults[0].url);}
+      results.querySelector('a.header-search-result')?.click();
     });
     headerSearchPanel.addEventListener('keydown',event=>{
       if(event.key==='Escape'){

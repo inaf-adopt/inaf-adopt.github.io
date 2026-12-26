@@ -161,7 +161,7 @@ window.ADOPT_PROJECTS = [
     "source": "https://www.eso.org/sci/facilities/develop/instruments/MAVIS.html",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Development after the 2025 Final Design Review",
+    "phase": "Consolidation of the Final Design Review (FDR)",
     "reviewed": "4 November 2026",
     "partial": false
   },
@@ -210,7 +210,7 @@ window.ADOPT_PROJECTS = [
     "source": "https://elt.eso.org/instrument/MORFEO/",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Instrument development",
+    "phase": "Phased final design review and AIV",
     "reviewed": "31 October 2026",
     "partial": false
   },
@@ -356,7 +356,7 @@ window.ADOPT_PROJECTS = [
     "source": "https://doi.org/10.1117/12.3019730",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Ongoing development, R&D and demonstrator verification",
+    "phase": "Prototype testing",
     "reviewed": "4 November 2026",
     "partial": false,
     "figures": [
@@ -445,14 +445,14 @@ window.ADOPT_PROJECTS = [
     "source": "https://indico.ict.inaf.it/event/3498/attachments/11754/24322/Poster_STILES.pdf",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Design and early implementation",
+    "phase": "Final tests of MiniMATTO",
     "reviewed": "4 November 2026",
     "partial": false,
     "overview": {
       "overview": "MATTO (Multi-conjugate Adaptive Techniques Test Optics) is a modular, wide-field adaptive-optics test bench being developed at INAF–Osservatorio Astronomico di Padova through the STILES programme. Rather than being a telescope instrument, it is intended as a controlled laboratory environment for assessing concepts relevant to multi-conjugate adaptive optics (MCAO) on large and extremely large telescopes.",
       "objectives": "The facility is designed to compare wavefront-sensing, tomographic reconstruction and control approaches while varying the distribution of atmospheric turbulence and the geometry of guide stars. Its reconfigurable architecture is intended to support repeatable experiments, feasibility studies and validation of future MCAO techniques before they are considered for telescope deployment.",
       "architecture": "The published design separates MATTO into four configurable modules: sources, telescope/atmosphere simulation, MCAO correction and wavefront sensing. Up to three natural- and three laser-guide-star-like sources feed a simulator of telescope beam geometry and atmospheric perturbations. Three deformable mirrors, designed with approximately 800, 450 and 200 actuators, emulate correction at different turbulence heights. Pupil- and focal-plane sensor arrangements can be explored; DAO4MATTO provides the real-time control development framework based on Durham's DAO toolkit.",
-      "status": "Presentations in 2024 described the detailed design, while an April 2026 ADONI workshop contribution reported design and early implementation. Integration, alignment, calibration and real-time control are development activities, and the different simulated configurations still require experimental validation. The published material does not establish routine operation or verified on-sky performance; MATTO should therefore be described as a facility in development."
+      "status": "The team presented the detailed design in 2024 and reported on early implementation at the April 2026 ADONI workshop. MiniMATTO allows the team to test the approach before integrating the full laboratory system."
     },
     "figures": [
       {
@@ -543,13 +543,13 @@ window.ADOPT_PROJECTS = [
     "source": "https://doi.org/10.1117/12.3105002",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Design finalisation, laboratory AIV and installation planning",
+    "phase": "Laboratory assembly, integration and verification (AIV)",
     "reviewed": "4 November 2026",
     "overview": {
       "overview": "NIRVANA-VIS is a planned visible-wavelength imaging upgrade of LINC-NIRVANA, the adaptive-optics-assisted near-infrared imager at the Large Binocular Telescope (LBT) in Arizona. It aims to extend LINC-NIRVANA’s capabilities into the 600–1000 nm range, combining ground-layer adaptive optics (GLAO) with speckle holography. The upgrade is developed within the Italian PNRR STILES programme and is intended to make use of existing LINC-NIRVANA infrastructure while preserving its near-infrared capabilities.",
       "concept": "LINC-NIRVANA uses pyramid wavefront sensors and natural guide stars to correct atmospheric turbulence with the LBT adaptive secondary mirror. Its GLAO mode has demonstrated on-sky point-spread-function improvements of up to a factor of three. NIRVANA-VIS is designed to exploit that correction through short-exposure imaging and speckle holographic reconstruction. The proposed visible channel uses a fast-frame 8K CMOS detector and includes Hα observations. Its design field of view is 52 × 52 arcseconds, sampled at 6.5 milliarcseconds per pixel; near-diffraction-limited reconstructed images are a project objective, not an achieved NIRVANA-VIS performance result.",
       "science": "The intended science includes resolving close stellar companions and crowded stellar populations; tracing jets and outflows from young stellar objects through Hα emission; studying dense globular clusters; and investigating stellar environments in nearby galaxies such as M31 and M33. Combining AO-assisted image sharpening with reconstruction should make high-resolution visible imaging possible across a field larger than that of many conventional diffraction-limited modes.",
-      "development": "The project involves INAF, the Max Planck Institute for Astronomy and the wider LBT collaboration. Work includes opto-mechanical design, detector characterisation, laboratory assembly, integration and verification, optical alignment, non-common-path aberration calibration, control-software integration and data-reduction preparation. The 2026 design work targets possible on-sky operation in 2027, subject to installation approval and successful integration and commissioning. NIRVANA-VIS should therefore be described as under development, not as an instrument already producing routine science results."
+      "development": "The project involves INAF, the Max Planck Institute for Astronomy and the wider LBT collaboration. Work includes opto-mechanical design, detector characterisation, laboratory assembly, integration and verification, optical alignment, non-common-path aberration calibration, control-software integration and data-reduction preparation. The 2026 design work targets possible on-sky operation in 2027, subject to installation approval and successful integration and commissioning."
     },
     "figures": []
   },
@@ -677,14 +677,14 @@ window.ADOPT_PROJECTS = [
       ],
       [
         "Status",
-        "Installation and testing planned; dates being rescheduled"
+        "Arrival at Paranal"
       ]
     ],
     "overview": {
       "context": "VSTPol is an INAF-led upgrade for the 2.6-m VLT Survey Telescope (VST) at ESO’s Paranal Observatory in Chile. Its OmegaCAM visible-light camera images about one square degree of sky per pointing. VSTPol adds a complementary measurement: the direction and degree of linear polarization of incoming light, revealing physical information that ordinary brightness images cannot provide.",
       "objectives": "Polarization probes magnetic fields, dust scattering and the geometry of emitting regions. VSTPol’s wide field is attractive for extended targets, surveys and simultaneous measurements of many sources. Its science goals include optical follow-up of blazars, active galactic nuclei, gamma-ray bursts and other energetic transients in synergy with the Cherenkov Telescope Array Observatory (CTAO), as well as interstellar dust, extragalactic systems and minor bodies in the Solar System.",
       "design": "VSTPol introduces a large rotatable linear polarizer into a new field-corrector assembly. A mechanism exchanges this assembly with the standard imaging corrector, keeping OmegaCAM and the telescope’s wide-field capabilities. The development requires optical and opto-mechanical interfaces, motorized positioning, PLC-based control electronics, software, calibration and verification. The published design envisages systematic polarization calibration at approximately the 10⁻³ level using reference stars in each field; this is a target, not a verified commissioning result.",
-      "status": "Development is progressing toward telescope installation, integration, testing and commissioning. INAF’s VST observing notice anticipates installation and testing by the end of 2026, while the telescope shutdown interval is currently marked for rescheduling. VSTPol is therefore presented as a planned capability rather than an instrument with published on-sky science results. The upgrade is supported by the CTA+ programme under Italy’s PNRR."
+      "status": "The upgrade is supported by the CTA+ programme under Italy’s PNRR. At Paranal, the team will integrate the polarimeter with the telescope and test its performance on the sky."
     },
     "figures": [
       {
@@ -727,7 +727,7 @@ window.ADOPT_PROJECTS = [
     "source": "https://vst.inaf.it/observingvst",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Development and planned commissioning",
+    "phase": "Arrival at Paranal",
     "reviewed": "4 November 2026",
     "partial": false
   },
@@ -768,7 +768,7 @@ window.ADOPT_PROJECTS = [
       ],
       [
         "Project stage",
-        "Simulation and laboratory validation"
+        "Laboratory testing and prototype procurement"
       ]
     ],
     "contribution": "Researchers at INAF Padova and collaborators have worked on the concept, optical design, numerical simulations, laboratory bench, opto-mechanical alignment, pupil-signal calibration and sensitivity tests. Recent work also studies sodium-layer profile variability and preparations for further validation.",
@@ -798,14 +798,14 @@ window.ADOPT_PROJECTS = [
     "source": "https://www.oapd.inaf.it/attivit%C3%A0-di-ricerca/ricerca-tecnologica/ingot-wavefront-sensor",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Simulations and laboratory characterization; on-sky validation proposed",
+    "phase": "Laboratory testing and prototype procurement",
     "reviewed": "5 November 2026",
     "partial": false,
     "overview": {
       "context": "Laser guide stars (LGSs) make adaptive optics possible without a sufficiently bright natural star nearby. However, sodium beacons originate in an atmospheric layer roughly 90 km above the telescope and appear elongated when viewed from large apertures, especially with side-launched lasers. This creates difficulties for conventional wavefront sensors. Developed by researchers in Padova and collaborators, INGOT explores a pupil-plane approach whose optical geometry is matched to the beacon’s three-dimensional extent.",
       "objectives": "The project investigates whether a sensor designed specifically for elongated LGSs can recover useful wavefront information more effectively and robustly than approaches adapted from point-source sensing. Key questions include sensitivity to atmospheric aberrations, the effects of varying sodium-layer brightness profiles, the accuracy of prism alignment and the suitability of different pupil configurations for ELT-class adaptive-optics systems. These are research objectives, not yet proven gains in on-sky telescope performance.",
       "methods": "In the baseline three-pupil design, a reflective roof-shaped prism is placed near the focal volume of the elongated LGS. It separates light into three re-imaged telescope pupils, whose intensity distributions encode wavefront gradients; broader ingot concepts also consider six pupils. At INAF Padova, a laboratory bench simulates the beacon, uses precision positioning to align the prism and introduces known low-order aberrations with a deformable lens. Ray-tracing, end-to-end simulations, automatic optical-feedback alignment and variable sodium profiles support the measurements.",
-      "results": "Published studies established the optical concept and three- and six-pupil layouts and reported laboratory alignment and sensitivity tests. Work in 2020–2022 demonstrated methods to align the prototype and characterize its response to imposed low-order aberrations. The 2024 laboratory study examined improved alignment searches and time-varying sodium profiles; a separate 2024 journal article compared the possible sensing characteristics of ingot variants. Further closed-loop and on-sky validation is a development goal. INGOT is not an operational telescope wavefront sensor, and future performance advantages remain to be established."
+      "results": "Published studies established the optical concept and three- and six-pupil layouts and reported laboratory alignment and sensitivity tests. Work in 2020–2022 demonstrated methods to align the prototype and characterize its response to imposed low-order aberrations. The 2024 laboratory study examined improved alignment searches and time-varying sodium profiles; a separate 2024 journal article compared the possible sensing characteristics of ingot variants. The next step is to compare laboratory measurements with the predictions of the simulations before on-sky validation."
     },
     "figures": [
       {
@@ -864,7 +864,7 @@ window.ADOPT_PROJECTS = [
       "context": "SOXS (Son Of X-Shooter) is a medium-resolution, wide-band spectrograph at ESO’s 3.58-m New Technology Telescope (NTT) at La Silla, Chile. Built by an international consortium led by INAF, it has two complementary spectrograph arms and an acquisition and guiding camera. SOXS covers 350–2000 nm simultaneously, connecting the visible and near-infrared views of rapidly changing sources.",
       "objectives": "The instrument provides prompt spectroscopic follow-up of alerts from wide-field surveys, telescopes and space missions. Its science programme includes supernovae, gamma-ray bursts, kilonovae, tidal disruption events and other transient or variable sources. Rapid observations and broad spectral coverage help classify events, measure redshifts and study their physical conditions while they are observable.",
       "methods": "A common-path optical system feeds the UV–VIS and cryogenic near-infrared spectrographs, with resolving power typically around R ≈ 4,500, depending on wavelength and slit. Acquisition and guiding, wavelength and flat-field calibration, instrument control software, flexible scheduling and a data-reduction pipeline support efficient observations. End-to-end assembly, integration, verification and commissioning establish the instrument’s on-sky performance.",
-      "results": "SOXS was installed at the NTT in March 2025, followed by commissioning observations. ESO announced successful first observations in December 2025, including a 350–2000 nm spectrum of the supernova SN 2025advo recorded on 14 December 2025. User documentation and observing tools are available as the project transitions through commissioning towards regular scientific use. The illustrated supernova spectrum is a first-light demonstration, not a claim of a refereed discovery."
+      "results": "SOXS was installed at the NTT in March 2025, followed by commissioning observations. ESO announced successful first observations in December 2025, including a 350–2000 nm spectrum of the supernova SN 2025advo recorded on 14 December 2025. User documentation and observing tools are available for planning observations."
     },
     "figures": [
       {
@@ -899,7 +899,7 @@ window.ADOPT_PROJECTS = [
     "source": "https://www.eso.org/public/teles-instr/lasilla/ntt/soxs/",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Commissioning and operations preparation",
+    "phase": "Final verification at La Silla",
     "reviewed": "4 November 2026",
     "partial": false
   },
@@ -975,7 +975,7 @@ window.ADOPT_PROJECTS = [
       ],
       [
         "Project stage",
-        "2026 instrumentation concept; no verified CMOS first light"
+        "COSMOS camera testing"
       ]
     ],
     "contribution": "Federico Battaini and Jacopo Farinato, members of ADOPT, are named co-authors of the 2026 LBCmos instrumentation paper. Their co-authorship connects the group with the wider multi-institute upgrade study; specific engineering work packages are not inferred here.",
@@ -1001,14 +1001,14 @@ window.ADOPT_PROJECTS = [
     "source": "https://doi.org/10.1117/12.3100633",
     "pending": false,
     "contributionHeading": "Our contribution",
-    "phase": "Upgrade concept and development",
+    "phase": "COSMOS camera testing",
     "reviewed": "4 November 2026",
     "partial": false,
     "overview": {
       "context": "LBCmos is a proposed modernization of the Large Binocular Cameras (LBC) at the Large Binocular Telescope (LBT) on Mount Graham, Arizona. The existing instrument comprises two wide-field prime-focus cameras, LBC-Blue and LBC-Red, which operate together to image different optical wavelength ranges. Their current focal planes use CCD arrays. LBCmos investigates how CMOS detector technology could help sustain and extend this established imaging facility.",
       "objectives": "Wide-field imaging and photometry support studies ranging from stellar populations and distant galaxies to time-variable and transient astronomical sources. LBCmos is intended to preserve the scientific value of the LBT's wide optical field while exploring detector and readout improvements for future observing programmes. Faster or more flexible observations are potential motivations, rather than demonstrated new observing modes.",
       "design": "The concept focuses on replacing or upgrading the existing CCD-based focal-plane and readout technology with modern CMOS-based detectors and the electronics and interfaces required to use them. Detector selection, camera integration, calibration, data acquisition and image quality must be assessed together: a change of sensor affects more than the pixel array. The present LBC cameras cover approximately 23 × 25 arcmin at 0.225 arcsec per pixel; these are existing-camera characteristics, not verified specifications for a completed CMOS upgrade.",
-      "status": "Lombini and collaborators presented the LBCmos development concept in a 2026 SPIE instrumentation paper. Publicly verified sources document the proposal and the existing LBC facility, but do not establish completed deployment, commissioning or on-sky CMOS performance. LBCmos is therefore described here as an upgrade in study and development; any eventual hardware configuration and observing capabilities require further confirmation."
+      "status": "Lombini and colleagues presented the LBCmos concept at SPIE in 2026. The current COSMOS tests assess the camera for the proposed upgrade. The specifications of the existing LBC describe its CCD configuration."
     },
     "figures": [
       {

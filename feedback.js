@@ -25,9 +25,11 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+    const topic = document.getElementById('feedback-category');
+    if (topic) form.elements.namedItem('_subject').value = 'ADOPT – ' + topic.value;
     button.disabled = true;
     status.dataset.state = 'pending';
-    status.textContent = 'Sending your feedback…';
+    status.textContent = 'Sending your message…';
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -37,10 +39,10 @@
       if (!response.ok) throw new Error('Submission was not accepted');
       form.reset();
       status.dataset.state = 'success';
-      status.textContent = 'Thank you. Your feedback has been submitted successfully.';
+      status.textContent = 'Thank you. Your message has been submitted.';
     } catch (error) {
       status.dataset.state = 'error';
-      status.textContent = 'We could not send your feedback. Please try again later. Your message is still in the form.';
+      status.textContent = 'We could not send your message. Please try again later. Your message is still in the form.';
     } finally {
       button.disabled = false;
     }

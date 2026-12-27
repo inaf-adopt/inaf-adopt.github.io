@@ -37,7 +37,7 @@
 
 (async function(){
   // Source content is English. Machine translation is optional and provided by GTranslate.
-  window.gtranslateSettings={default_language:'en',native_language_names:true,languages:["en","it","af","sq","am","ar","hy","az","eu","be","bn","bs","bg","ca","ceb","ny","zh-CN","zh-TW","co","hr","cs","da","nl","eo","et","tl","fi","fr","fy","gl","ka","de","el","gu","ht","ha","haw","iw","hi","hmn","hu","is","ig","id","ga","ja","jw","kn","kk","km","ko","ku","ky","lo","la","lv","lt","lb","mk","mg","ms","ml","mt","mi","mr","mn","my","ne","no","ps","fa","pl","pt","pa","ro","ru","sm","gd","sr","st","sn","sd","si","sk","sl","so","es","su","sw","sv","tg","ta","te","th","tr","uk","ur","uz","vi","cy","xh","yi","yo","zu"],wrapper_selector:'.gtranslate_wrapper',select_language_label:'Translate (automatic)',horizontal_position:'inline'};
+  window.gtranslateSettings={default_language:'en',native_language_names:true,languages:["en","fr","de","ja","es","it","pt","zh-CN","hi"],wrapper_selector:'.gtranslate_wrapper',select_language_label:'Translate (automatic)',horizontal_position:'inline'};
   // GTranslate honors .notranslate. Wrap proper names in inline spans, leaving
   // the surrounding sentence available for automatic translation.
   // Team member names can also be listed in ADOPT_PEOPLE or tagged data-person-name.
@@ -151,6 +151,8 @@
       translateContainer.querySelectorAll('select').forEach(select=>{
         select.setAttribute('aria-label','Choose language — automatic translation');
         select.setAttribute('title','Choose language — automatic translation');
+        const mandarin=select.querySelector('option[value="en|zh-CN"],option[value="zh-CN"]');
+        if(mandarin && mandarin.textContent!=='普通话 (Mandarin)') mandarin.textContent='普通话 (Mandarin)';
       });
     };
     labelTranslationControl();

@@ -446,7 +446,7 @@ window.ADOPT_PEOPLE = [
   {
     "id": "tania-sofia-gomes-machado",
     "name": "Tania Sofia Gomes Machado",
-    "role": "Doctoral researcher · University of Padova · INAF-Padova",
+    "role": "Technologist · INAF Padova",
     "tag": "Wavefront sensing",
     "bio": "Research on the Ingot laser-guide-star wavefront sensor, alongside SHARK-NIR instrumentation and science communication.",
     "projects": [
@@ -510,7 +510,7 @@ window.ADOPT_PEOPLE = [
     "id": "kalyan-kumar-radhakrishnan-santhakumari",
     "name": "Kalyan Kumar Radhakrishnan Santhakumari",
     "role": "Technologist · INAF Padova | SOXS AIV Lead & Deputy System Engineer",
-    "tag": "Adaptive optics · Systems engineering",
+    "tag": "AIV · Systems engineering · Adaptive optics",
     "bio": "Adaptive-optics and astronomical-instrument researcher and engineer at INAF Padova. SOXS AIV Lead and Deputy System Engineer, contributing to MAVIS adaptive-optics calibration, MORFEO integration planning and advanced wavefront-sensing systems.",
     "projects": [
       "SHARK-NIR",
@@ -552,7 +552,7 @@ window.ADOPT_PEOPLE = [
     "photo": "assets/people/kalyan-radhakrishnan.jpg",
     "directoryPhoto": "assets/people/kalyan-radhakrishnan-centered.svg",
     "photoCredit": "Photo supplied by the member (2026)",
-    "longBio": "Kalyan is a technologist at the INAF Astronomical Observatory of Padova, specialising in adaptive optics, systems engineering and the assembly, integration and verification of ground-based astronomical instruments. He completed his PhD in Astronomy and Astrophysics at Heidelberg University in 2017, working at the Max Planck Institute for Astronomy on the LINC-NIRVANA multi-conjugate adaptive-optics system for the Large Binocular Telescope. He leads AIV activities and serves as Deputy System Engineer for SOXS, including its integration, installation and commissioning at ESO's La Silla Observatory. His work also spans MAVIS adaptive-optics calibration, MORFEO instrument integration planning, NIRVANA-VIS system engineering, and laboratory development of the Ingot wavefront sensor. His experience bridges optical alignment, system verification, observatory commissioning and science-enabling instrumentation.",
+    "longBio": "Kalyan is a technologist at the INAF Astronomical Observatory of Padova, specialising in assembly, integration and verification (AIV), systems engineering and adaptive optics for ground-based astronomical instruments. He completed his PhD in Astronomy and Astrophysics at Heidelberg University in 2017, working at the Max Planck Institute for Astronomy on the LINC-NIRVANA multi-conjugate adaptive-optics system for the Large Binocular Telescope. He leads AIV activities and serves as Deputy System Engineer for SOXS, including its integration, installation and commissioning at ESO's La Silla Observatory. His work also spans MAVIS adaptive-optics calibration, MORFEO instrument integration planning, NIRVANA-VIS system engineering, and laboratory development of the Ingot wavefront sensor. His experience bridges optical alignment, system verification, observatory commissioning and science-enabling instrumentation.",
     "photoPosition": "center 35%",
     "orcid": "0000-0003-2674-1504",
     "orcidSource": "https://doi.org/10.1117/1.JATIS.12.2.024005"
